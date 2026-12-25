@@ -1,0 +1,36 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as ButtonStories from './Button.stories';
+
+<Meta of={ButtonStories} />
+
+# Button
+
+Triggers an action. One **primary** button per view; use **secondary** or **ghost** for the rest.
+
+<Canvas of={ButtonStories.Primary} />
+<Controls of={ButtonStories.Primary} />
+
+## Variants
+
+<Canvas of={ButtonStories.Variants} />
+
+| Variant       | Use for                        | Tokens                                           |
+| ------------- | ------------------------------ | ------------------------------------------------ |
+| `primary`     | The main action (Submit, Save) | `background-brand`, `text-brand-inverted`        |
+| `secondary`   | Alternative actions            | `border-brand`, `text-brand`                     |
+| `ghost`       | Low emphasis, toolbars, inline | `text-brand`, hover `background-default-hover`   |
+| `destructive` | Irreversible removal           | `background-alert-bold`, `text-default-inverted` |
+
+## Sizes, icons and states
+
+<Canvas of={ButtonStories.Sizes} />
+<Canvas of={ButtonStories.WithIcons} />
+<Canvas of={ButtonStories.Loading} />
+<Canvas of={ButtonStories.Disabled} />
+
+## Accessibility
+
+- Renders a native `<button type="button">`; pass `type="submit"` inside forms.
+- **Loading** keeps focus (`aria-disabled`, `aria-busy`) and announces a localized label (`locale="sv"` → "Laddar").
+- Icons are decorative (`aria-hidden`). Icon-only buttons need `aria-label`.
+- `small` is 32px on pointer devices and 44px on touch (`pointer: coarse`), meeting WCAG 2.5.8.

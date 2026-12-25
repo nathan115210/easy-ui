@@ -10,9 +10,28 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  web:
-    name: Lint · build · test · exports · a11y
+  shared:
+    name: Repo lint · shared packages
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm exec turbo run typecheck check:exports test --filter="./shared/*"
+      - run: node --test "scripts/*.test.mjs"
+
+  platform:
+    name: ${{ matrix.platform }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [web, react-native]
     # Playwright image: Chromium and its system libraries for the a11y and interaction suites.
     container: mcr.microsoft.com/playwright:v1.66.1-noble
     steps:
@@ -23,23 +42,18 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: before-push-check (lint, build:storybook, check:exports, test)
-        run: pnpm before-push-check
-      - name: Accessibility (axe WCAG 2.2 AA + target size)
-        run: pnpm test:a11y
-      - name: Interactions (play functions)
-        run: pnpm test:interactions
+      - run: pnpm check:${{ matrix.platform }}
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: playwright-report
-          path: apps/storybook/test-results
+          name: playwright-report-${{ matrix.platform }}
+          path: platforms/${{ matrix.platform }}/test-results
 
-  swift:
-    name: Swift package
+  ios:
+    name: ios
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - run: swift test --package-path packages/swiftui
+      - run: swift test --package-path platforms/ios
       - run: xcodebuild -scheme EasyUI -destination 'generic/platform=iOS Simulator' build
-        working-directory: packages/swiftui
+        working-directory: platforms/ios

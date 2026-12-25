@@ -1,71 +1,21 @@
 # Easy Design System
 
-Design tokens and components for the `easy-*` product family: one token source, three platforms (Web, React Native,
-SwiftUI), WCAG 2.2 AA in Light and Dark.
+Design tokens and components for the `easy-*` product family: one token source, three independent platforms (Web,
+React Native, SwiftUI), WCAG 2.2 AA in Light and Dark.
 
-## Packages
+## Platforms
 
-| Package            | Platform          | What it gives you                                                       |
-| ------------------ | ----------------- | ----------------------------------------------------------------------- |
-| `@easy-ui/tokens`  | All               | Design tokens (W3C DTCG) compiled to CSS variables, RN themes and Swift |
-| `@easy-ui/web`     | React 19          | Components for Next.js App Router (RSC/SSR), TanStack Start and Vite    |
-| `@easy-ui/native`  | React Native      | Components and `ThemeProvider` for Expo and bare React Native           |
-| `@easy-ui/icons`   | React · RN        | One SVG source compiled to React and React Native (`react-native-svg`)  |
-| `@easy-ui/core`    | Platform-neutral  | Variant enums and assistive labels (`t()`) shared by every platform     |
-| `@easy-ui/codemod` | Tooling           | `jscodeshift` migrations for breaking changes                           |
-| `EasyUI` (Swift)   | iOS 17 · macOS 14 | Swift package with `EasyUI`, `EasyUITokens` and `EasyUIIcons` libraries |
+Each platform is maintained on its own: open its folder and everything is there. A component exists only where it is
+needed.
 
-All packages share one version (see [Governance](docs/GOVERNANCE.md)).
+| Folder                                                        | Package           | For                                             |
+| ------------------------------------------------------------- | ----------------- | ----------------------------------------------- |
+| [`platforms/web/`](platforms/web/README.md)                   | `@easy-ui/web`    | React 19: Next.js, TanStack Start, Vite         |
+| [`platforms/react-native/`](platforms/react-native/README.md) | `@easy-ui/native` | Expo and bare React Native                      |
+| [`platforms/ios/`](platforms/ios/README.md)                   | `EasyUI` (Swift)  | SwiftUI, iOS 17 and macOS 14                    |
+| `shared/`                                                     | several           | Design tokens, icons, codemods and repo tooling |
 
-## Quick start
-
-### Web
-
-```tsx
-// Root layout once, before your app CSS. Includes the tokens.
-import '@easy-ui/web/styles.css';
-import { Button } from '@easy-ui/web';
-
-export const Save = () => <Button variant="primary">Save</Button>;
-```
-
-### React Native
-
-```tsx
-import { Button, ThemeProvider } from '@easy-ui/native';
-
-export const App = () => (
-  <ThemeProvider mode="system">
-    <Button variant="primary">Save</Button>
-  </ThemeProvider>
-);
-```
-
-### SwiftUI
-
-```swift
-// Package.swift
-.package(url: "<easy-ui-swift mirror>", from: "0.1.0")
-```
-
-```swift
-import EasyUI
-```
-
-### Icons and migrations
-
-```tsx
-import { CheckIcon } from '@easy-ui/icons/react'; // React Native: '@easy-ui/icons/native'
-```
-
-```bash
-npx @easy-ui/codemod text-inverted-to-on src/
-```
-
-## Components
-
-`Badge` · `Button` · `Card` · `Divider` · `TextField`, with the same API on Web, React Native and SwiftUI.
-Browse them in Storybook (`pnpm dev`, then <http://localhost:6006>).
+Each package has its own version and changelog (see [Governance](docs/GOVERNANCE.md)).
 
 ## Documentation
 
@@ -85,10 +35,13 @@ Requires Node 22+ and pnpm (version pinned in `package.json#packageManager`).
 
 ```bash
 pnpm install
-pnpm dev                 # tokens + web in watch mode, Storybook on :6006
-pnpm before-push-check   # lint, build Storybook, export checks, unit + contrast tests
-pnpm gen:component Name  # scaffold a component on all three platforms
+cd platforms/web         # or platforms/react-native, or platforms/ios
+pnpm dev                 # Storybook, or the gallery in the iOS Simulator
+pnpm gen:component Name  # scaffold a component on this platform only
+pnpm check               # everything CI checks for this platform
 ```
+
+iOS work needs only Xcode: drag `platforms/ios/` into it.
 
 Visual changes are reviewed on the pull request: the `Visual` check compares screenshots of the PR against its base
 branch and fails on any difference until a reviewer adds the `visual-accepted` label. The full command list is in

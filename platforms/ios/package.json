@@ -1,0 +1,15 @@
+{
+  "name": "@easy-ui/ios",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Version, changelog and commands for the EasyUI Swift package. Swift itself needs only Package.swift.",
+  "scripts": {
+    "dev": "node scripts/run-gallery.mjs",
+    "check": "swift test",
+    "gen:component": "node ../../shared/dev-tools/gen-component.mjs ios"
+  },
+  "dependencies": {
+    "@easy-ui/icons": "workspace:^",
+    "@easy-ui/tokens": "workspace:^"
+  }
+}

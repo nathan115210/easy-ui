@@ -4,12 +4,11 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", "!**/*.test.*", "!tests/**"],
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.test.*", "!stories/**", "!.storybook/**"],
       "outputs": ["dist/**"]
     },
     "@easy-ui/tokens#build": {
-      "cache": false,
-      "outputs": ["dist/**"]
+      "outputs": ["dist/**", "$TURBO_ROOT$/platforms/ios/Sources/EasyUITokens/**"]
     },
     "test": {
       "dependsOn": ["^build"],
@@ -20,7 +19,7 @@
       "outputs": []
     },
     "typecheck": {
-      "dependsOn": ["^build"],
+      "dependsOn": ["build"],
       "outputs": []
     },
     "check:exports": {
@@ -35,18 +34,26 @@
       ],
       "outputs": []
     },
-    "dev": {
-      "dependsOn": ["^build"],
-      "cache": false,
-      "persistent": true
-    },
     "@easy-ui/icons#build": {
-      "cache": false,
-      "outputs": ["dist/**"]
+      "outputs": ["dist/**", "$TURBO_ROOT$/platforms/ios/Sources/EasyUIIcons/**"]
     },
     "@easy-ui/icons#test": {
       "dependsOn": ["build"],
       "outputs": []
+    },
+    "watch": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "persistent": true
+    },
+    "storybook": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "persistent": true
+    },
+    "build:storybook": {
+      "dependsOn": ["build"],
+      "outputs": ["storybook-static/**"]
     }
   }
 }

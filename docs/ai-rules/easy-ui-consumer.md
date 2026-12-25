@@ -12,12 +12,12 @@ knows about Feature repos.
 
 ## Start here
 
-| Department  | Team                | Repo                                        | Owns                                                     | Never owns                                                              |
-| ----------- | ------------------- | ------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------- |
-| **Core**    | UI Team             | `easy-ui`                                   | Tokens, reusable UI components, Storybook, visual + a11y | Product logic, domain copy, product-named components (`MealCard`)       |
-| **Core**    | API Team (future)   | `easy-api` (reserved)                       | Shared API clients, auth SDKs, schemas                   | Product UI, single-app workflows                                        |
-| **Core**    | Tools Team (future) | `easy-tools` (reserved)                     | Shared CLIs, scaffolds, lint/CI tooling                  | Product logic                                                           |
-| **Feature** | Feature Teams       | `easy-meal*`, `easy-order`, `easy-radar`, … | Product features, domain logic, flows, page compositions | Forked or copied Core code, raw design values, bypassed Core components |
+| Department  | Team                | Repo                                        | Owns                                                        | Never owns                                                              |
+| ----------- | ------------------- | ------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Core**    | UI Team             | `easy-ui`                                   | Tokens, UI components per platform, previews, visual + a11y | Product logic, domain copy, product-named components (`MealCard`)       |
+| **Core**    | API Team (future)   | `easy-api` (reserved)                       | Shared API clients, auth SDKs, schemas                      | Product UI, single-app workflows                                        |
+| **Core**    | Tools Team (future) | `easy-tools` (reserved)                     | Shared CLIs, scaffolds, lint/CI tooling                     | Product logic                                                           |
+| **Feature** | Feature Teams       | `easy-meal*`, `easy-order`, `easy-radar`, … | Product features, domain logic, flows, page compositions    | Forked or copied Core code, raw design values, bypassed Core components |
 
 Your role follows the repo you are in: in a Feature repo, ship product value by consuming Core; in a Core repo, meet
 Core's quality gates. Announce every switch (§6).
@@ -162,8 +162,10 @@ Do not add anything to `easy-ui`.
 1. Tell the user which component lacks what, and propose the smallest backwards-compatible API.
 2. Announce `[Role Switch: Feature (<repo>) → Core / UI Team (easy-ui)]` and create the branch
    `feat/<component>-<capability>` in `~/dev/easy-ui`.
-3. Read the root `AGENTS.md` there and implement to its Core PR quality gates.
-4. Run the gates, add a changeset (`pnpm changeset`) and open the PR in `easy-ui`.
+3. Work only in the folder of the platform you came from: `platforms/web/`, `platforms/react-native/` or
+   `platforms/ios/` (in Xcode). Read the root `AGENTS.md` and that folder's `AGENTS.md`, and implement to the Core PR
+   quality gates.
+4. Run `pnpm check` in that folder, add a changeset (`pnpm changeset`) for that package only and open the PR in `easy-ui`.
 5. Announce `[Role Switch: Core / UI Team (easy-ui) → Feature (<repo>)]`, link the change locally
    (`docs/LINKING-GUIDE.md`) and finish the feature. Switch to the released version before the Feature PR merges.
 
@@ -181,13 +183,15 @@ A missing token, icon or label, or a bug in Core, follows Case B too.
    States:    default, hover, focus, disabled, loading, error, …
    A11y:      role, accessible name, keyboard, VoiceOver / TalkBack
    Tokens:    semantic tokens per part
-   Platforms: Web · React Native · SwiftUI
+   Platform:  the one that needs it now (web, react-native or ios)
    ```
 
 2. Announce the role switch, create the branch `feat/add-<component>` in `~/dev/easy-ui`, scaffold with
-   `pnpm gen:component <Name>` and build an interactive **Storybook preview** (Light + Dark, mobile + desktop).
+   `pnpm gen:component <Name>` **in that platform's folder**, and build an interactive preview (Light + Dark): Storybook,
+   or `#Preview`s and the gallery for iOS. Do not build the other platforms.
 3. **Stop and wait for the user's visual sign-off.**
-4. Complete the implementation and tests to the Core PR quality gates, add a changeset and open the PR in `easy-ui`.
+4. Complete the implementation and tests to the Core PR quality gates, add a changeset for that package only and
+   open the PR in `easy-ui`.
 5. Switch back and consume it, as in Case B step 5.
 
 Never vendor the change into the Feature repo while the PR is open. Commits, pushes and PRs need the user's approval

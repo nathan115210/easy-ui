@@ -1,7 +1,7 @@
 # Figma Setup — Easy Design System
 
 The Figma side mirrors the code side with exactly **two files**. There is no legacy or deprecated library:
-every variable and style maps 1:1 to a token in `packages/tokens/src/`.
+every variable and style maps 1:1 to a token in `shared/tokens/src/`.
 
 ```text
 Easy Foundation  ──(published library: variables + styles)──▶  Easy Design System
@@ -34,7 +34,7 @@ Create the collections in this order (later collections alias earlier ones):
 1. **`Colour - Primitives`** (single mode `Value`, hidden from publishing)
    - Groups: `brand/0…100`, `accent/10…100`, `grey/0…100` + `grey/white`, `green/10…100`, `yellow/10…100`,
      `red/10…100`, `clear/0`, `clear/50`.
-   - Values: exactly the hex values in `packages/tokens/src/primitives/colors.json`.
+   - Values: exactly the hex values in `shared/tokens/src/primitives/colors.json`.
 2. **`Colour - Semantics`** (modes `Light`, `Dark`)
    - Groups `background/*`, `text/*`, `icon/*`, `border/*`, each variable aliasing a primitive per mode, exactly as
      `colors.light.json` / `colors.dark.json`.
@@ -106,6 +106,6 @@ Each component page contains one Figma **Section** named `❖ <Component>` holdi
 
 ## Keeping Figma and code in sync
 
-- Token changes start in `packages/tokens/src/*.json`; update the matching Figma variable in the same release.
+- Token changes start in `shared/tokens/src/*.json`; update the matching Figma variable in the same release.
 - Export variables with a DTCG-compatible plugin and diff against the JSON before publishing the library.
 - A rebrand changes only `Colour - Primitives` (Figma) and `primitives/colors.json` (code).
