@@ -2,10 +2,33 @@
 
 Authoritative rules for any AI agent or human doing UI/UX work in a **Feature** repo of the `easy-*` product line
 (`~/dev/easy-order`, `~/dev/easy-meal*`, `~/dev/easy-radar`, and every future non-Core `easy-*` repo).
-Read this file before touching UI. It is the only Easy Design System document a Feature task needs.
+Read this file before touching UI. It is the only Easy Design System document a Feature task needs up front; open the
+guides it links to only when a step calls for them.
 
 Dependency direction is one way: **Feature → Core**. Feature repos consume `@easy-ui/*` and `EasyUI`; Core never
 knows about Feature repos.
+
+---
+
+## Start here
+
+| Department  | Team                | Repo                                        | Owns                                                     | Never owns                                                              |
+| ----------- | ------------------- | ------------------------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Core**    | UI Team             | `easy-ui`                                   | Tokens, reusable UI components, Storybook, visual + a11y | Product logic, domain copy, product-named components (`MealCard`)       |
+| **Core**    | API Team (future)   | `easy-api` (reserved)                       | Shared API clients, auth SDKs, schemas                   | Product UI, single-app workflows                                        |
+| **Core**    | Tools Team (future) | `easy-tools` (reserved)                     | Shared CLIs, scaffolds, lint/CI tooling                  | Product logic                                                           |
+| **Feature** | Feature Teams       | `easy-meal*`, `easy-order`, `easy-radar`, … | Product features, domain logic, flows, page compositions | Forked or copied Core code, raw design values, bypassed Core components |
+
+Your role follows the repo you are in: in a Feature repo, ship product value by consuming Core; in a Core repo, meet
+Core's quality gates. Announce every switch (§6).
+
+**Three-question gate — answer before writing UI code:**
+
+1. Does it contain one product's domain rules, copy or layout? → Keep it in the Feature repo (§6, Case A).
+2. Is it a foundational primitive, or will two or more products reuse it? → Contribute it to Core (§6, Case B or C).
+3. Is the boundary unclear? → Stop and ask the user. Never guess.
+
+If the request itself is vague, converge first (§8).
 
 ---
 
@@ -16,9 +39,9 @@ knows about Feature repos.
 | Raw design values: hex/rgb/hsl colors, px spacing, font sizes, shadows, radii, z-index numbers                             | Tier 2 tokens: `var(--easy-color-*)`, `var(--easy-space-*)`, `.easy-text-*`, `var(--easy-elevation-*)`, `var(--easy-z-index-*)` |
 | Tier 1 primitives (`palette`, `--easy-palette-*`, `palette.brand[40]`)                                                     | The semantic token that names the intent                                                                                        |
 | Copying, forking or re-styling a Core component locally (`MyButton` wrapping internal classes, copied `Button.module.css`) | The Core component + its props, `asChild`, or Tier 3 variables (`--easy-button-*`)                                              |
-| Overriding internal class names (`.easy-button--primary { … }`)                                                            | Tier 3 variables set through the component's own `className`, or a Core change (§5)                                             |
+| Overriding internal class names (`.easy-button--primary { … }`)                                                            | Tier 3 variables set through the component's own `className`, or a Core change (§6)                                             |
 | `!important` against Easy Design System styles                                                                             | Unlayered app CSS already wins over `@layer easy.*`                                                                             |
-| Native modules for UI in RN (custom shadows, blur libraries) without Core review                                           | Ask Core (§5)                                                                                                                   |
+| Native modules for UI in RN (custom shadows, blur libraries) without Core review                                           | Ask Core (§6)                                                                                                                   |
 | Product names in a Core contribution (`OrderCard`, `mealTone`)                                                             | Generic names (`Card`, `tone`)                                                                                                  |
 
 ## 2. Web — Next.js App Router (RSC) and TanStack Start
@@ -125,21 +148,62 @@ Pick the surface first, then the foreground named `on-<surface>`. Never mix pair
 in Core. If a product needs its own brand palette or a compact density (e.g. a POS terminal), request it through §6
 with the concrete palette or sizes.
 
-## 6. When Core is missing something — role switch
+## 6. When Core does not cover a need
 
-Trigger a role switch when the need is **reusable** (another product could want it) and Core lacks it: a new
-component, variant, token, icon, label, or a bug in Easy Design System. Do **not** hack around it locally.
+Run the gate in "Start here" first, then follow the matching case.
 
-1. Announce: `[Role Switch: Feature (<repo>) → Core / UI Team (easy-ui)]`.
-2. In `~/dev/easy-ui`, read its root `AGENTS.md`, implement under Core standards (all three platforms, stories,
-   tests, contrast), and run `pnpm before-push-check`. Add a changeset.
-3. Open the PR in `easy-ui`; do not vendor the change into the Feature repo.
-4. Announce: `[Role Switch: Core / UI Team (easy-ui) → Feature (<repo>)]` and consume the released version.
+### Case A — product-specific composition → stay in the Feature repo
 
-Product-specific composition (an order summary layout, a meal tile with business rules) stays in the Feature repo,
-built from Core components.
+Compose `@easy-ui/*` components and semantic tokens locally (an order summary layout, a meal tile with business rules).
+Do not add anything to `easy-ui`.
+
+### Case B — the component exists but lacks a reusable prop, variant or state → Core PR
+
+1. Tell the user which component lacks what, and propose the smallest backwards-compatible API.
+2. Announce `[Role Switch: Feature (<repo>) → Core / UI Team (easy-ui)]` and create the branch
+   `feat/<component>-<capability>` in `~/dev/easy-ui`.
+3. Read the root `AGENTS.md` there and implement to its Core PR quality gates.
+4. Run the gates, add a changeset (`pnpm changeset`) and open the PR in `easy-ui`.
+5. Announce `[Role Switch: Core / UI Team (easy-ui) → Feature (<repo>)]`, link the change locally
+   (`docs/LINKING-GUIDE.md`) and finish the feature. Switch to the released version before the Feature PR merges.
+
+A missing token, icon or label, or a bug in Core, follows Case B too.
+
+### Case C — a reusable component does not exist → spec, preview, Core PR
+
+1. Propose a **Component Mini-Spec** of at most 15 lines, with a generic name:
+
+   ```text
+   Name:      Component name (generic, no product words)
+   Purpose:   One sentence, and which products need it
+   Props:     name: type = default
+   Variants:  …
+   States:    default, hover, focus, disabled, loading, error, …
+   A11y:      role, accessible name, keyboard, VoiceOver / TalkBack
+   Tokens:    semantic tokens per part
+   Platforms: Web · React Native · SwiftUI
+   ```
+
+2. Announce the role switch, create the branch `feat/add-<component>` in `~/dev/easy-ui`, scaffold with
+   `pnpm gen:component <Name>` and build an interactive **Storybook preview** (Light + Dark, mobile + desktop).
+3. **Stop and wait for the user's visual sign-off.**
+4. Complete the implementation and tests to the Core PR quality gates, add a changeset and open the PR in `easy-ui`.
+5. Switch back and consume it, as in Case B step 5.
+
+Never vendor the change into the Feature repo while the PR is open. Commits, pushes and PRs need the user's approval
+in every case.
 
 ## 7. Upgrades
 
 Follow `docs/GOVERNANCE.md` in easy-ui: read the changeset notes, run the listed codemod
 (`npx @easy-ui/codemod <transform> src`), fix deprecation warnings before the next major.
+
+## 8. Low-token design loop
+
+The user drives design by prompt and is not a designer. Full guide: `docs/DESIGN-WORKFLOW.md`.
+
+1. **Converge before building.** For an open-ended or ambiguous UI request, do not build a full screen or touch a design
+   canvas. First ask at most 3 sharp questions, or show 2–3 layout options in text or ASCII.
+2. **Iterate in the browser** (Storybook or the app's dev server: Light/Dark, mobile/desktop, all states), never on a
+   Penpot or Figma canvas.
+3. **Archive only after sign-off**, if the user asks for it: one sync of the finalized result to Penpot.
