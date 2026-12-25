@@ -69,13 +69,15 @@ Browse them in Storybook (`pnpm dev`, then <http://localhost:6006>).
 
 ## Documentation
 
-| Read                                                | When                                                  |
-| --------------------------------------------------- | ----------------------------------------------------- |
-| [Consumer guide](docs/ai-rules/easy-ui-consumer.md) | Building UI in a Feature repo with Easy Design System |
-| [Development standards](DEVELOPMENT-STANDARDS.md)   | Changing tokens, components or tooling in this repo   |
-| [Governance](docs/GOVERNANCE.md)                    | Versioning, deprecations, breaking changes, releases  |
-| [Figma setup](docs/FIGMA-SETUP.md)                  | Keeping the Figma libraries in sync with the tokens   |
-| [AGENTS.md](AGENTS.md)                              | Working in this repo with an AI agent                 |
+| Read                                                | When                                                      |
+| --------------------------------------------------- | --------------------------------------------------------- |
+| [Consumer guide](docs/ai-rules/easy-ui-consumer.md) | Building UI in a Feature repo with Easy Design System     |
+| [Development standards](DEVELOPMENT-STANDARDS.md)   | Changing tokens, components or tooling in this repo       |
+| [Linking guide](docs/LINKING-GUIDE.md)              | Using an unreleased or released version in a Feature repo |
+| [Design workflow](docs/DESIGN-WORKFLOW.md)          | Going from a prompt to approved UI                        |
+| [Governance](docs/GOVERNANCE.md)                    | Versioning, deprecations, breaking changes, releases      |
+| [Figma setup](docs/FIGMA-SETUP.md)                  | Keeping the Figma libraries in sync with the tokens       |
+| [AGENTS.md](AGENTS.md)                              | Working in this repo with an AI agent                     |
 
 ## Development
 

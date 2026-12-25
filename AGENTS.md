@@ -1,4 +1,8 @@
-# AGENTS.md — Easy Design System (Core / UI Team)
+# AGENTS.md — Easy Design System
+
+**Code Factory — Core / UI Team.** This repo is a shared platform: Feature repos depend on it, never the other way
+around. Work arriving from a Feature repo follows `docs/ai-rules/easy-ui-consumer.md` §6 and must pass the
+[Core PR quality gates](#core-pr-quality-gates).
 
 Provider-neutral router for AI agents (Claude Code, Codex, Antigravity, Ollama-driven tools) and humans.
 Read this file, then **only** the scoped file for the area you edit — do not load the others.
@@ -11,6 +15,8 @@ Read this file, then **only** the scoped file for the area you edit — do not l
 | `packages/swiftui/**`                                          | `packages/swiftui/AGENTS.md`             |
 | `packages/core/**`, `packages/icons/**`, `packages/codemod/**` | `DEVELOPMENT-STANDARDS.md` §5, §9        |
 | A **Feature** repo (`easy-order`, `easy-meal*`, …)             | `docs/ai-rules/easy-ui-consumer.md` only |
+| Linking or releasing to Feature repos                          | `docs/LINKING-GUIDE.md`                  |
+| Open-ended design work, previews, Penpot                       | `docs/DESIGN-WORKFLOW.md`                |
 | Releases, deprecations, breaking changes                       | `docs/GOVERNANCE.md`                     |
 
 ## Repository map
@@ -36,8 +42,20 @@ Read this file, then **only** the scoped file for the area you edit — do not l
 3. **No raw colors or `!important` in components** — enforced by Stylelint (`easy/semantic-color-only`) and ESLint.
 4. **One API on three platforms.** Variant arrays live in `@easy-ui/core`; SwiftUI enums must match
    (`pnpm --filter @easy-ui/dev-tools check:api-parity`). Change one platform → change all three + stories + tests.
+   Exception: work the parity check does not cover may ship on one platform if the PR links a GitHub issue for each
+   missing one.
 5. **WCAG 2.2 AA in Light and Dark.** New pairings go into `packages/dev-tools/check-contrast.mjs`.
 6. **Core has zero product logic or product names** (Code Factory one-way rule: Feature → Core).
+
+## Core PR quality gates
+
+- Smallest backwards-compatible API; generic names, no product rules or copy.
+- Semantic tokens only, Light + Dark, WCAG 2.2 AA.
+- Unit tests, plus a Storybook story and docs page for every new variant and state.
+- All three platforms, or a linked parity issue (golden rule 4).
+- `pnpm before-push-check` and, for web changes, `pnpm test:a11y` and `pnpm test:interactions` pass; `pnpm test:swift`
+  for SwiftUI changes. Full list of merge blockers: `docs/GOVERNANCE.md` §6.
+- A changeset (`pnpm changeset`) for every change to a published package.
 
 ## Commands (pnpm + Turborepo)
 
@@ -54,6 +72,7 @@ Read this file, then **only** the scoped file for the area you edit — do not l
 | API parity            | `pnpm check:api-parity`                                          |
 | Swift                 | `pnpm test:swift`                                                |
 | New component         | `pnpm gen:component <Name>`                                      |
+| Feature repo pointer  | `node scripts/sync-feature-repo-rules.mjs <repo> [--dry-run]`    |
 
 Visual changes: the PR check `Visual` screenshots base and PR in CI and fails on any diff (report in the
 `visual-diff` artifact). A human accepts it with the `visual-accepted` label; screenshots are never committed.
