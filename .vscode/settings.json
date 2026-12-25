@@ -1,0 +1,8 @@
+{
+  "editor.formatOnSave": true,
+  "prettier.requireConfig": true,
+  "prettier.configPath": "",
+  "[javascript][javascriptreact][typescript][typescriptreact][json][jsonc][css][markdown][mdx][yaml]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}
