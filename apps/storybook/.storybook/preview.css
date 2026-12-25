@@ -1,0 +1,10 @@
+/* Storybook canvas follows the active theme. */
+html,
+body {
+  background-color: var(--easy-color-background-base);
+  color: var(--easy-color-text-default);
+}
+
+.sb-show-main.sb-main-padded {
+  padding: var(--easy-space-xl);
+}

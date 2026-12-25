@@ -1,0 +1,16 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "xs": { "$value": { "value": 2, "unit": "px" } },
+    "s": { "$value": { "value": 4, "unit": "px" } },
+    "default": { "$value": { "value": 8, "unit": "px" } },
+    "m": { "$value": { "value": 12, "unit": "px" } },
+    "l": { "$value": { "value": 16, "unit": "px" } },
+    "xl": { "$value": { "value": 20, "unit": "px" } },
+    "pill": { "$value": { "value": 999, "unit": "px" } },
+    "rounded": {
+      "$value": "50%",
+      "$description": "Circle. Web only; native platforms use size / 2."
+    }
+  }
+}

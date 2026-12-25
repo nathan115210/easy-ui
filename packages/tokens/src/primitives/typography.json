@@ -1,0 +1,43 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "base": {
+        "$value": ["Inter", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
+        "$description": "Web stack. React Native and SwiftUI use the system font."
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": { "$value": 400 },
+      "medium": { "$value": 500 },
+      "bold": { "$value": 700 }
+    },
+    "size": {
+      "$type": "dimension",
+      "12": { "$value": { "value": 12, "unit": "px" } },
+      "14": { "$value": { "value": 14, "unit": "px" } },
+      "16": { "$value": { "value": 16, "unit": "px" } },
+      "18": { "$value": { "value": 18, "unit": "px" } },
+      "22": { "$value": { "value": 22, "unit": "px" } },
+      "26": { "$value": { "value": 26, "unit": "px" } },
+      "30": { "$value": { "value": 30, "unit": "px" } },
+      "36": { "$value": { "value": 36, "unit": "px" } },
+      "42": { "$value": { "value": 42, "unit": "px" } },
+      "48": { "$value": { "value": 48, "unit": "px" } }
+    },
+    "line-height": {
+      "$type": "dimension",
+      "16": { "$value": { "value": 16, "unit": "px" } },
+      "20": { "$value": { "value": 20, "unit": "px" } },
+      "24": { "$value": { "value": 24, "unit": "px" } },
+      "26": { "$value": { "value": 26, "unit": "px" } },
+      "30": { "$value": { "value": 30, "unit": "px" } },
+      "32": { "$value": { "value": 32, "unit": "px" } },
+      "36": { "$value": { "value": 36, "unit": "px" } },
+      "44": { "$value": { "value": 44, "unit": "px" } },
+      "50": { "$value": { "value": 50, "unit": "px" } },
+      "56": { "$value": { "value": 56, "unit": "px" } }
+    }
+  }
+}

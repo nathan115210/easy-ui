@@ -1,0 +1,39 @@
+{
+  "gradient": {
+    "$type": "gradient",
+    "skeleton-loading": {
+      "$description": "Shimmer for skeleton placeholders (animated via background-position).",
+      "$extensions": {
+        "com.easy-ui.angle": "90deg",
+        "com.easy-ui.modes": {
+          "dark": [
+            { "color": "{palette.grey.20}", "position": 0 },
+            { "color": "{palette.grey.30}", "position": 0.5 },
+            { "color": "{palette.grey.20}", "position": 1 }
+          ]
+        }
+      },
+      "$value": [
+        { "color": "{palette.grey.90}", "position": 0 },
+        { "color": "{palette.grey.100}", "position": 0.5 },
+        { "color": "{palette.grey.90}", "position": 1 }
+      ]
+    },
+    "accent": {
+      "$description": "Fjord → Glacier accent for hero / promo surfaces. Decorative only; never carries text contrast.",
+      "$extensions": {
+        "com.easy-ui.angle": "135deg",
+        "com.easy-ui.modes": {
+          "dark": [
+            { "color": "{palette.brand.70}", "position": 0 },
+            { "color": "{palette.accent.70}", "position": 1 }
+          ]
+        }
+      },
+      "$value": [
+        { "color": "{palette.brand.40}", "position": 0 },
+        { "color": "{palette.accent.40}", "position": 1 }
+      ]
+    }
+  }
+}

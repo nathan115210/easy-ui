@@ -1,0 +1,26 @@
+name: Sync Swift mirror
+
+# Publishes packages/swiftui to the standalone `easy-ui-swift` repository so apps resolve a small
+# Swift package instead of cloning this monorepo. Runs for every release tag.
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Split packages/swiftui history
+        run: git subtree split --prefix=packages/swiftui -b swift-mirror
+      - name: Push branch and tag to easy-ui-swift
+        env:
+          # Fine-grained token with contents:write on the mirror repository only.
+          MIRROR_TOKEN: ${{ secrets.EASY_UI_SWIFT_TOKEN }}
+          MIRROR_REPO: ${{ vars.EASY_UI_SWIFT_REPO }} # e.g. my-org/easy-ui-swift
+        run: |
+          remote="https://x-access-token:${MIRROR_TOKEN}@github.com/${MIRROR_REPO}.git"
+          git push "$remote" swift-mirror:main --force
+          git push "$remote" "swift-mirror:refs/tags/${GITHUB_REF_NAME}"

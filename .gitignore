@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+coverage/
+apps/storybook/test-results/
+apps/storybook/playwright-report/
+apps/storybook/tests/__screenshots__/
+apps/storybook/storybook-static/
+packages/swiftui/.build/
+packages/swiftui/.swiftpm/
+*.log
+
+# pnpm
+.turbo/

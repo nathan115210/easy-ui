@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Documentation/Contributing" />
+
+# Contributing
+
+The Easy Design System is a Core library: it holds no product logic and no product names. When a product needs
+something reusable that is missing, add it here.
+
+## Add or change a component
+
+1. Scaffold all three platforms: `pnpm gen:component <Name>`.
+2. Keep one API: variant arrays live in `@easy-ui/core`, and SwiftUI enums match them (`pnpm check:api-parity`).
+3. Use Tier 2 tokens or the component's own Tier 3 variables; no raw colors, no `!important`.
+4. Write a story with Light and Dark coverage, a `play()` test if it is interactive, and an `.mdx` page.
+5. Run `pnpm before-push-check`, then record the change with `pnpm changeset`.
+
+## Review on the pull request
+
+| Check             | What it guards                                                                     |
+| ----------------- | ---------------------------------------------------------------------------------- |
+| CI                | Lint, build, unit and contrast tests, package exports, accessibility, interactions |
+| Visual            | Screenshots of the PR against its base branch; any difference fails the check      |
+| `visual-accepted` | A reviewer adds this label to accept the visual changes of the current commit      |
+
+## Where the rules live
+
+`AGENTS.md` (commands and golden rules), `DEVELOPMENT-STANDARDS.md` (architecture and token tiers) and
+`docs/GOVERNANCE.md` (versioning, deprecation and breaking changes) in the repository.

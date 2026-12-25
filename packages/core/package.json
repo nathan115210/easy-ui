@@ -1,0 +1,37 @@
+{
+  "name": "@easy-ui/core",
+  "version": "0.1.0",
+  "description": "Platform-neutral Easy Design System contracts: canonical variant enums and assistive labels shared by web and native.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./labels": {
+      "types": "./dist/labels.d.ts",
+      "default": "./dist/labels.js"
+    },
+    "./variants": {
+      "types": "./dist/variants.d.ts",
+      "default": "./dist/variants.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check:exports": "publint --strict && attw --pack . --profile esm-only"
+  },
+  "devDependencies": {
+    "vitest": "catalog:"
+  }
+}

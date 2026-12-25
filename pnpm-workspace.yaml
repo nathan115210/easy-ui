@@ -1,0 +1,30 @@
+packages:
+  - packages/*
+  - '!packages/swiftui'
+  - apps/*
+
+# One version for shared tooling across every workspace package (`"dep": "catalog:"`).
+catalog:
+  react: ^19.3.1
+  react-dom: ^19.3.1
+  '@types/react': ^19.3.4
+  '@types/react-dom': ^19.3.0
+  prettier: ^3.10.3
+  vite: ^8.4.6
+  vitest: ^5.1.2
+  '@vitejs/plugin-react': ^6.4.0
+  # TypeScript 7 provides `tsc`; the TS 6 API stays under the `typescript` name for typescript-eslint.
+  '@typescript/native': npm:typescript@^7.1.2
+  '@typescript/typescript6': npm:@typescript/typescript6@^6.0.2
+
+# pnpm 11+ `allowBuilds` (successor of `onlyBuiltDependencies`): every install script is decided here,
+# so installs are deterministic and never silently skip or run a script.
+allowBuilds:
+  esbuild: true
+  fsevents: true
+  '@parcel/watcher': false # ships prebuilt binaries; no source build needed
+
+engineStrict: true
+
+minimumReleaseAgeExclude:
+  - vite@8.4.6

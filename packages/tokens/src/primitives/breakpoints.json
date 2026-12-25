@@ -1,0 +1,13 @@
+{
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Mobile-first min-width breakpoints. Emitted in em (px / 16) for zoom-safe media queries.",
+    "xs": { "$value": { "value": 414, "unit": "px" } },
+    "s": { "$value": { "value": 536, "unit": "px" } },
+    "m": { "$value": { "value": 768, "unit": "px" }, "$description": "Tablet." },
+    "l": { "$value": { "value": 1024, "unit": "px" } },
+    "xl": { "$value": { "value": 1200, "unit": "px" }, "$description": "Desktop." },
+    "xxl": { "$value": { "value": 1440, "unit": "px" } },
+    "xxxl": { "$value": { "value": 1920, "unit": "px" } }
+  }
+}

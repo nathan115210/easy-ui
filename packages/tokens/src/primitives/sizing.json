@@ -1,0 +1,22 @@
+{
+  "size": {
+    "$type": "dimension",
+    "touch-target": {
+      "$value": { "value": 44, "unit": "px" },
+      "$description": "Minimum interactive touch target (44px / 44pt)."
+    },
+    "target-min": {
+      "$value": { "value": 24, "unit": "px" },
+      "$description": "WCAG 2.5.8 minimum target size for pointer-only contexts."
+    },
+    "icon-s": { "$value": { "value": 16, "unit": "px" } },
+    "icon-m": { "$value": { "value": 20, "unit": "px" } },
+    "icon-l": { "$value": { "value": 24, "unit": "px" } },
+    "icon-xl": { "$value": { "value": 32, "unit": "px" } },
+    "icon-grid": { "$value": { "value": 32, "unit": "px" }, "$description": "Icon design grid." },
+    "button-max-width": { "$value": { "value": 343, "unit": "px" } },
+    "form-max-width": { "$value": { "value": 480, "unit": "px" } },
+    "border-width-default": { "$value": { "value": 1, "unit": "px" } },
+    "border-width-strong": { "$value": { "value": 2, "unit": "px" } }
+  }
+}

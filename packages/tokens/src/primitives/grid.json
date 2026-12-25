@@ -1,0 +1,14 @@
+{
+  "grid": {
+    "columns": { "$type": "number", "$value": 12 },
+    "gap-mobile": { "$type": "dimension", "$value": "{space.m}", "$description": "< 768px." },
+    "gap-desktop": { "$type": "dimension", "$value": "{space.xl}", "$description": ">= 768px." },
+    "margin-mobile": { "$type": "dimension", "$value": "{space.l}" },
+    "margin-desktop": { "$type": "dimension", "$value": "{space.xl}" },
+    "fixed-max-width": {
+      "$type": "dimension",
+      "$value": { "value": 1200, "unit": "px" },
+      "$description": "Fixed Desktop container."
+    }
+  }
+}

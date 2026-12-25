@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+package-lock.json
+packages/swiftui
+apps/storybook/test-results
+apps/storybook/playwright-report
+apps/storybook/tests/__screenshots__
+.changeset/*.md
+pnpm-lock.yaml
+.turbo

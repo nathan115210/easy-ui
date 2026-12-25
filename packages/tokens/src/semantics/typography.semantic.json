@@ -1,0 +1,239 @@
+{
+  "typography": {
+    "$type": "typography",
+    "$description": "15 semantic text styles (Figma: Display/*, Heading/*, Body/*, Caption).",
+    "display": {
+      "xlarge": {
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.48}",
+          "lineHeight": "{font.line-height.56}",
+          "fontWeight": "{font.weight.bold}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$extensions": {
+          "com.easy-ui.textDecoration": "none"
+        }
+      },
+      "medium": {
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.42}",
+          "lineHeight": "{font.line-height.50}",
+          "fontWeight": "{font.weight.bold}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$extensions": {
+          "com.easy-ui.textDecoration": "none"
+        }
+      },
+      "small": {
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.36}",
+          "lineHeight": "{font.line-height.44}",
+          "fontWeight": "{font.weight.bold}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$extensions": {
+          "com.easy-ui.textDecoration": "none"
+        }
+      }
+    },
+    "heading": {
+      "xlarge": {
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.30}",
+          "lineHeight": "{font.line-height.36}",
+          "fontWeight": "{font.weight.bold}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$extensions": {
+          "com.easy-ui.textDecoration": "none"
+        }
+      },
+      "large": {
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.26}",
+          "lineHeight": "{font.line-height.32}",
+          "fontWeight": "{font.weight.bold}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$extensions": {
+          "com.easy-ui.textDecoration": "none"
+        }
+      },
+      "medium": {
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.22}",
+          "lineHeight": "{font.line-height.30}",
+          "fontWeight": "{font.weight.medium}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$extensions": {
+          "com.easy-ui.textDecoration": "none"
+        }
+      },
+      "small": {
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.18}",
+          "lineHeight": "{font.line-height.26}",
+          "fontWeight": "{font.weight.medium}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$extensions": {
+          "com.easy-ui.textDecoration": "none"
+        }
+      },
+      "xsmall": {
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.16}",
+          "lineHeight": "{font.line-height.24}",
+          "fontWeight": "{font.weight.bold}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$extensions": {
+          "com.easy-ui.textDecoration": "none"
+        }
+      }
+    },
+    "body": {
+      "medium": {
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.16}",
+          "lineHeight": "{font.line-height.24}",
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$extensions": {
+          "com.easy-ui.textDecoration": "none"
+        }
+      },
+      "medium-strong": {
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.16}",
+          "lineHeight": "{font.line-height.24}",
+          "fontWeight": "{font.weight.medium}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$extensions": {
+          "com.easy-ui.textDecoration": "none"
+        }
+      },
+      "medium-link": {
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.16}",
+          "lineHeight": "{font.line-height.24}",
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$extensions": {
+          "com.easy-ui.textDecoration": "underline"
+        }
+      },
+      "small": {
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.20}",
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$extensions": {
+          "com.easy-ui.textDecoration": "none"
+        }
+      },
+      "small-strong": {
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.20}",
+          "fontWeight": "{font.weight.medium}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$extensions": {
+          "com.easy-ui.textDecoration": "none"
+        }
+      },
+      "small-link": {
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.14}",
+          "lineHeight": "{font.line-height.20}",
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$extensions": {
+          "com.easy-ui.textDecoration": "underline"
+        }
+      }
+    },
+    "caption": {
+      "default": {
+        "$value": {
+          "fontFamily": "{font.family.base}",
+          "fontSize": "{font.size.12}",
+          "lineHeight": "{font.line-height.16}",
+          "fontWeight": "{font.weight.regular}",
+          "letterSpacing": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        "$extensions": {
+          "com.easy-ui.textDecoration": "none"
+        }
+      }
+    }
+  }
+}

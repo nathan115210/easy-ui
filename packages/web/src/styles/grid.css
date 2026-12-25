@@ -1,0 +1,204 @@
+/*
+ * 12-column responsive grid. Mobile-first: gap 12px (space-m) below 768px, 24px (space-xl) from 768px (48em).
+ * Containers: .easy-container (Fluid Mobile / Fluid Desktop), .easy-container--fixed (Fixed Desktop, 1200px max).
+ * Container queries: .easy-container is also an inline-size query container named `easy`. Components inside
+ * (Card) adapt to the slot they are placed in rather than the viewport; .easy-cq makes any element a container.
+ */
+.easy-container,
+.easy-cq {
+  container: easy / inline-size;
+}
+
+.easy-container {
+  inline-size: 100%;
+  margin-inline: auto;
+  padding-inline: var(--easy-grid-margin-mobile);
+}
+
+.easy-container--fixed {
+  max-inline-size: calc(var(--easy-grid-fixed-max-width) + 2 * var(--easy-grid-margin-desktop));
+}
+
+.easy-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--easy-grid-gap-mobile);
+}
+
+.easy-col-full {
+  grid-column: 1 / -1;
+}
+
+.easy-col-span-1 {
+  grid-column: span 1 / span 1;
+}
+
+.easy-col-span-2 {
+  grid-column: span 2 / span 2;
+}
+
+.easy-col-span-3 {
+  grid-column: span 3 / span 3;
+}
+
+.easy-col-span-4 {
+  grid-column: span 4 / span 4;
+}
+
+.easy-col-span-5 {
+  grid-column: span 5 / span 5;
+}
+
+.easy-col-span-6 {
+  grid-column: span 6 / span 6;
+}
+
+.easy-col-span-7 {
+  grid-column: span 7 / span 7;
+}
+
+.easy-col-span-8 {
+  grid-column: span 8 / span 8;
+}
+
+.easy-col-span-9 {
+  grid-column: span 9 / span 9;
+}
+
+.easy-col-span-10 {
+  grid-column: span 10 / span 10;
+}
+
+.easy-col-span-11 {
+  grid-column: span 11 / span 11;
+}
+
+.easy-col-span-12 {
+  grid-column: span 12 / span 12;
+}
+
+/* Auto-fit grid: as many columns of ≥ --easy-grid-min (default 16rem) as the container fits. */
+.easy-grid--auto {
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--easy-grid-min, 16rem), 100%), 1fr));
+}
+
+/* Container-relative spans: same breakpoints, measured against the nearest query container. */
+@container (min-width: 48em) {
+  .easy-col-cq-m-half {
+    grid-column: span 6 / span 6;
+  }
+
+  .easy-col-cq-m-third {
+    grid-column: span 4 / span 4;
+  }
+}
+
+/* Tablet and up (768px) */
+@media (min-width: 48em) {
+  .easy-container {
+    padding-inline: var(--easy-grid-margin-desktop);
+  }
+
+  .easy-grid {
+    gap: var(--easy-grid-gap-desktop);
+  }
+
+  .easy-col-m-span-1 {
+    grid-column: span 1 / span 1;
+  }
+
+  .easy-col-m-span-2 {
+    grid-column: span 2 / span 2;
+  }
+
+  .easy-col-m-span-3 {
+    grid-column: span 3 / span 3;
+  }
+
+  .easy-col-m-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
+  .easy-col-m-span-5 {
+    grid-column: span 5 / span 5;
+  }
+
+  .easy-col-m-span-6 {
+    grid-column: span 6 / span 6;
+  }
+
+  .easy-col-m-span-7 {
+    grid-column: span 7 / span 7;
+  }
+
+  .easy-col-m-span-8 {
+    grid-column: span 8 / span 8;
+  }
+
+  .easy-col-m-span-9 {
+    grid-column: span 9 / span 9;
+  }
+
+  .easy-col-m-span-10 {
+    grid-column: span 10 / span 10;
+  }
+
+  .easy-col-m-span-11 {
+    grid-column: span 11 / span 11;
+  }
+
+  .easy-col-m-span-12 {
+    grid-column: span 12 / span 12;
+  }
+}
+
+/* Desktop and up (1200px) */
+@media (min-width: 75em) {
+  .easy-col-xl-span-1 {
+    grid-column: span 1 / span 1;
+  }
+
+  .easy-col-xl-span-2 {
+    grid-column: span 2 / span 2;
+  }
+
+  .easy-col-xl-span-3 {
+    grid-column: span 3 / span 3;
+  }
+
+  .easy-col-xl-span-4 {
+    grid-column: span 4 / span 4;
+  }
+
+  .easy-col-xl-span-5 {
+    grid-column: span 5 / span 5;
+  }
+
+  .easy-col-xl-span-6 {
+    grid-column: span 6 / span 6;
+  }
+
+  .easy-col-xl-span-7 {
+    grid-column: span 7 / span 7;
+  }
+
+  .easy-col-xl-span-8 {
+    grid-column: span 8 / span 8;
+  }
+
+  .easy-col-xl-span-9 {
+    grid-column: span 9 / span 9;
+  }
+
+  .easy-col-xl-span-10 {
+    grid-column: span 10 / span 10;
+  }
+
+  .easy-col-xl-span-11 {
+    grid-column: span 11 / span 11;
+  }
+
+  .easy-col-xl-span-12 {
+    grid-column: span 12 / span 12;
+  }
+}

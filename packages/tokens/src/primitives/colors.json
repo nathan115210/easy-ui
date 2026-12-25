@@ -1,0 +1,229 @@
+{
+  "palette": {
+    "$description": "Tier 1 primitives. NEVER referenced by components; only by Tier 2 semantic tokens.",
+    "brand": {
+      "0": {
+        "$value": "#041A2B"
+      },
+      "10": {
+        "$value": "#072B47"
+      },
+      "20": {
+        "$value": "#003E6B"
+      },
+      "30": {
+        "$value": "#004B80"
+      },
+      "40": {
+        "$value": "#005E9E"
+      },
+      "50": {
+        "$value": "#0F7AC2"
+      },
+      "60": {
+        "$value": "#339BE0"
+      },
+      "70": {
+        "$value": "#64C2FF"
+      },
+      "80": {
+        "$value": "#8FD4FF"
+      },
+      "90": {
+        "$value": "#CBEAFF"
+      },
+      "100": {
+        "$value": "#EEF8FF"
+      },
+      "$type": "color",
+      "$description": "Fjord Blue — 11-step scale, 0 darkest → 100 lightest."
+    },
+    "accent": {
+      "10": {
+        "$value": "#04292B"
+      },
+      "20": {
+        "$value": "#064245"
+      },
+      "30": {
+        "$value": "#005C60"
+      },
+      "40": {
+        "$value": "#00767A"
+      },
+      "50": {
+        "$value": "#0D969B"
+      },
+      "60": {
+        "$value": "#2CB7BC"
+      },
+      "70": {
+        "$value": "#52D1D6"
+      },
+      "80": {
+        "$value": "#93E4E7"
+      },
+      "90": {
+        "$value": "#D1F5F6"
+      },
+      "100": {
+        "$value": "#EFFBFB"
+      },
+      "$type": "color",
+      "$description": "Glacier Teal — 11-step scale, 0 darkest → 100 lightest."
+    },
+    "grey": {
+      "0": {
+        "$value": "#0C1218"
+      },
+      "10": {
+        "$value": "#141D26"
+      },
+      "20": {
+        "$value": "#1D2936"
+      },
+      "30": {
+        "$value": "#2B3948"
+      },
+      "40": {
+        "$value": "#465567"
+      },
+      "50": {
+        "$value": "#6A7C8F"
+      },
+      "60": {
+        "$value": "#738496"
+      },
+      "70": {
+        "$value": "#9FB0C2"
+      },
+      "80": {
+        "$value": "#CBD5E0"
+      },
+      "90": {
+        "$value": "#E5ECF2"
+      },
+      "100": {
+        "$value": "#F6F8FA"
+      },
+      "$type": "color",
+      "$description": "Frost Slate — 11-step scale, 0 darkest → 100 lightest.",
+      "white": {
+        "$value": "#FFFFFF"
+      }
+    },
+    "green": {
+      "10": {
+        "$value": "#06241C"
+      },
+      "20": {
+        "$value": "#0D2E25"
+      },
+      "30": {
+        "$value": "#0A523F"
+      },
+      "40": {
+        "$value": "#0E6B52"
+      },
+      "50": {
+        "$value": "#148A6B"
+      },
+      "60": {
+        "$value": "#22AE88"
+      },
+      "70": {
+        "$value": "#54D6B0"
+      },
+      "80": {
+        "$value": "#93E8CE"
+      },
+      "90": {
+        "$value": "#D3F5EA"
+      },
+      "100": {
+        "$value": "#E6F6F1"
+      },
+      "$type": "color",
+      "$description": "Spruce Green — 11-step scale, 0 darkest → 100 lightest."
+    },
+    "yellow": {
+      "10": {
+        "$value": "#291D06"
+      },
+      "20": {
+        "$value": "#33250B"
+      },
+      "30": {
+        "$value": "#5C3A00"
+      },
+      "40": {
+        "$value": "#7C4D00"
+      },
+      "50": {
+        "$value": "#A66800"
+      },
+      "60": {
+        "$value": "#D98A00"
+      },
+      "70": {
+        "$value": "#F2AE2E"
+      },
+      "80": {
+        "$value": "#F7C55F"
+      },
+      "90": {
+        "$value": "#FCE4A8"
+      },
+      "100": {
+        "$value": "#FEF6E4"
+      },
+      "$type": "color",
+      "$description": "Cloudberry Amber — 11-step scale, 0 darkest → 100 lightest."
+    },
+    "red": {
+      "10": {
+        "$value": "#2D0B10"
+      },
+      "20": {
+        "$value": "#3B1218"
+      },
+      "30": {
+        "$value": "#8F1826"
+      },
+      "40": {
+        "$value": "#C02636"
+      },
+      "50": {
+        "$value": "#DC3848"
+      },
+      "60": {
+        "$value": "#F25C6B"
+      },
+      "70": {
+        "$value": "#FF8591"
+      },
+      "80": {
+        "$value": "#FFB3BA"
+      },
+      "90": {
+        "$value": "#FAD5DA"
+      },
+      "100": {
+        "$value": "#FDECEF"
+      },
+      "$type": "color",
+      "$description": "Lingonberry Red — 11-step scale, 0 darkest → 100 lightest."
+    },
+    "clear": {
+      "0": {
+        "$value": "rgba(0, 0, 0, 0)",
+        "$description": "Fully transparent."
+      },
+      "50": {
+        "$value": "rgba(12, 18, 24, 0.5)",
+        "$description": "Backdrop scrim (grey-0 @ 50%)."
+      },
+      "$type": "color"
+    }
+  }
+}

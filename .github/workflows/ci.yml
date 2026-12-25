@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Lint · build · test · exports · a11y
+    runs-on: ubuntu-latest
+    # Playwright image: Chromium and its system libraries for the a11y and interaction suites.
+    container: mcr.microsoft.com/playwright:v1.66.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: before-push-check (lint, build:storybook, check:exports, test)
+        run: pnpm before-push-check
+      - name: Accessibility (axe WCAG 2.2 AA + target size)
+        run: pnpm test:a11y
+      - name: Interactions (play functions)
+        run: pnpm test:interactions
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: apps/storybook/test-results
+
+  swift:
+    name: Swift package
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test --package-path packages/swiftui
+      - run: xcodebuild -scheme EasyUI -destination 'generic/platform=iOS Simulator' build
+        working-directory: packages/swiftui

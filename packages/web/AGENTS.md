@@ -1,0 +1,44 @@
+# AGENTS.md — `@easy-ui/web` (and `apps/storybook`)
+
+Scope: React 19 components for Next.js App Router (RSC/SSR), TanStack Start, and Vite. Read the root `AGENTS.md` first.
+
+## Component folder (easy deletion principle)
+
+```text
+src/components/<Name>/
+  <Name>.tsx         # 'use client' only if it has handlers or hooks beyond useId
+  <Name>.module.css  # classes are kebab-case; root class = .root → .easy-<name>
+  <Name>.types.ts    # Props extend native element attributes; variant arrays come from @easy-ui/core
+  <Name>.test.tsx    # Vitest + Testing Library; assert roles, names, ARIA, classes
+  index.ts
+```
+
+Scaffold with `pnpm gen:component <Name>` (also creates native, SwiftUI and story stubs).
+
+## CSS rules
+
+- Component CSS lives in `@layer easy.components` (added by `scripts/bundle-css.mjs`); never write `@layer` by hand
+  in a module file.
+- Expose Tier 3 variables at the top of `.root` (`--easy-button-bg: var(--easy-color-background-brand)`) and consume
+  them below. Consumers override Tier 3 variables, never internal class names.
+- Only `--easy-color-*`, `--easy-gradient-*` in color properties (Stylelint `easy/semantic-color-only`).
+- Hover inside `@media (hover: hover) and (pointer: fine)`; focus via `:focus-visible` with `--easy-focus-ring-*`.
+- Touch: `@media (pointer: coarse)` keeps 44px targets. Small pointer targets stay ≥ 24px (WCAG 2.5.8).
+
+## React rules
+
+- Relative imports use `.js` specifiers (`./Button.js`, `../labels/index.js`) so emitted `.d.ts` resolve under
+  `node16`/`nodenext`; `check:exports` (attw) fails otherwise.
+- No `window`/`document` during render. React 19 `ref` as a prop (no `forwardRef`).
+- `asChild` uses the local `Slot` (`src/utils/Slot.tsx`) — merge `className`, `ref`, handlers; one child only.
+- Assistive strings come from `t(key, locale)` (`@easy-ui/core`), re-exported at `@easy-ui/web/labels`.
+- New subpath → add it to `package.json#exports`, `vite.config.ts` entries, and `.size-limit.json`.
+
+## Verify
+
+```bash
+pnpm --filter @easy-ui/web test && pnpm --filter @easy-ui/web check:exports && pnpm lint
+pnpm build:storybook && pnpm test:a11y && pnpm test:visual
+```
+
+Every story needs Light/Dark coverage (automatic) and, for interactive components, a `play()` test.

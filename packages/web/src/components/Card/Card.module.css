@@ -1,0 +1,92 @@
+/*
+ * Tier 3 variables (override on the card via className — app CSS is unlayered and wins):
+ *   --easy-card-bg, --easy-card-fg, --easy-card-border, --easy-card-radius, --easy-card-shadow,
+ *   --easy-card-shadow-hover, --easy-card-padding
+ */
+.root {
+  --easy-card-bg: var(--easy-color-background-elevated);
+  --easy-card-fg: var(--easy-color-text-default);
+  --easy-card-border: var(--easy-color-border-medium);
+  --easy-card-radius: var(--easy-radius-m);
+  --easy-card-shadow: none;
+  --easy-card-shadow-hover: var(--easy-card-shadow);
+
+  display: block;
+  position: relative;
+  padding: var(--easy-card-padding, var(--easy-space-l));
+  border: var(--easy-size-border-width-default) solid var(--easy-card-border);
+  border-radius: var(--easy-card-radius);
+  background-color: var(--easy-card-bg);
+  box-shadow: var(--easy-card-shadow);
+  color: var(--easy-card-fg);
+  font-family: var(--easy-font-family-base);
+}
+
+.padding-none {
+  --easy-card-padding: 0;
+}
+
+.padding-s {
+  --easy-card-padding: var(--easy-space-s);
+}
+
+.padding-m {
+  --easy-card-padding: var(--easy-space-l);
+}
+
+.padding-l {
+  --easy-card-padding: var(--easy-space-xl);
+}
+
+/* In a narrow slot (inside .easy-container / .easy-cq), large padding steps down one size. */
+@container (max-width: 24rem) {
+  .padding-l {
+    --easy-card-padding: var(--easy-space-l);
+  }
+}
+
+.elevated {
+  --easy-card-border: var(--easy-color-border-elevated);
+  --easy-card-shadow: var(--easy-elevation-md);
+}
+
+.interactive {
+  --easy-card-border: var(--easy-color-border-elevated);
+  --easy-card-shadow: var(--easy-elevation-sm);
+  --easy-card-shadow-hover: var(--easy-elevation-lg);
+
+  inline-size: 100%;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: box-shadow, background-color;
+  transition-duration: var(--easy-motion-duration-fast);
+  transition-timing-function: var(--easy-motion-easing-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .interactive:hover {
+    box-shadow: var(--easy-card-shadow-hover);
+  }
+}
+
+.interactive:active {
+  --easy-card-bg: var(--easy-color-background-medium-selected);
+  --easy-card-shadow-hover: var(--easy-card-shadow);
+}
+
+.interactive:focus-visible {
+  outline: var(--easy-focus-ring-width) var(--easy-focus-ring-style)
+    var(--easy-color-border-default-focus);
+  outline-offset: var(--easy-focus-ring-offset);
+}
+
+.interactive:disabled {
+  --easy-card-bg: var(--easy-color-background-default-disabled);
+  --easy-card-fg: var(--easy-color-text-default-disabled);
+  --easy-card-shadow: none;
+  --easy-card-shadow-hover: none;
+
+  cursor: not-allowed;
+}

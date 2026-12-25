@@ -1,0 +1,95 @@
+{
+  "elevation": {
+    "$type": "shadow",
+    "$description": "Light: cool-tinted grey-0 shadows. Dark: deeper shadows plus a subtle border (color.border.elevated).",
+    "sm": {
+      "$description": "Subtle card / hover.",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "8px",
+        "spread": "0px",
+        "color": "rgba(12, 18, 24, 0.08)"
+      },
+      "$extensions": {
+        "com.easy-ui.modes": {
+          "dark": {
+            "offsetX": "0px",
+            "offsetY": "0px",
+            "blur": "8px",
+            "spread": "0px",
+            "color": "rgba(0, 0, 0, 0.40)"
+          }
+        }
+      }
+    },
+    "md": {
+      "$description": "Elevated surface / dropdown.",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "4px",
+        "blur": "16px",
+        "spread": "0px",
+        "color": "rgba(12, 18, 24, 0.10)"
+      },
+      "$extensions": {
+        "com.easy-ui.modes": {
+          "dark": {
+            "offsetX": "0px",
+            "offsetY": "4px",
+            "blur": "16px",
+            "spread": "0px",
+            "color": "rgba(0, 0, 0, 0.48)"
+          }
+        }
+      }
+    },
+    "lg": {
+      "$description": "Popover / floating panel.",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "8px",
+        "blur": "24px",
+        "spread": "0px",
+        "color": "rgba(12, 18, 24, 0.12)"
+      },
+      "$extensions": {
+        "com.easy-ui.modes": {
+          "dark": {
+            "offsetX": "0px",
+            "offsetY": "8px",
+            "blur": "24px",
+            "spread": "0px",
+            "color": "rgba(0, 0, 0, 0.56)"
+          }
+        }
+      }
+    },
+    "xl": {
+      "$description": "Modal / sheet.",
+      "$value": {
+        "offsetX": "0px",
+        "offsetY": "16px",
+        "blur": "24px",
+        "spread": "0px",
+        "color": "rgba(12, 18, 24, 0.16)"
+      },
+      "$extensions": {
+        "com.easy-ui.modes": {
+          "dark": {
+            "offsetX": "0px",
+            "offsetY": "16px",
+            "blur": "24px",
+            "spread": "0px",
+            "color": "rgba(0, 0, 0, 0.64)"
+          }
+        }
+      }
+    }
+  },
+  "focus": {
+    "ring-width": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } },
+    "ring-offset": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } },
+    "ring-style": { "$type": "strokeStyle", "$value": "solid" }
+  }
+}

@@ -1,0 +1,74 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Documentation/Getting started" />
+
+# Getting started
+
+Every package shares one version. Pick your platform below; the components have the same names and props on all
+three.
+
+## Web — React 19 (Next.js App Router, TanStack Start, Vite)
+
+```tsx
+// Root layout, once, before your app CSS. styles.css already includes the tokens.
+import '@easy-ui/web/styles.css';
+import { Button } from '@easy-ui/web';
+
+<html lang="en" className="easy-enable-dark-mode">
+  <Button variant="primary">Save</Button>
+</html>;
+```
+
+| Dark mode strategy                | How                                                     |
+| --------------------------------- | ------------------------------------------------------- |
+| Follow the OS                     | `class="easy-enable-dark-mode"` on `<html>`             |
+| Force dark                        | `class="easy-enforce-dark-mode"` or `data-theme="dark"` |
+| Force light inside a dark subtree | `data-theme="light"`                                    |
+
+Your own CSS stays unlayered, so it wins over Easy Design System styles without `!important`. Adjust a component
+through its Tier 3 variables (for example `--easy-button-radius`), never through internal class names.
+
+## React Native — Expo and bare
+
+```tsx
+import { Button, ThemeProvider, useTheme } from '@easy-ui/native';
+
+export default function App() {
+  return (
+    <ThemeProvider mode="system">
+      {/* 'system' | 'light' | 'dark' */}
+      <Button variant="primary">Save</Button>
+    </ThemeProvider>
+  );
+}
+
+// Custom styles read the theme: useTheme().color.background.elevated, useTheme().space.l
+```
+
+`@easy-ui/native` has no native modules, so it needs no native rebuild.
+
+## SwiftUI — iOS 17, macOS 14
+
+```swift
+// Package.swift: depend on the easy-ui-swift mirror, products "EasyUI" and optionally "EasyUIIcons"
+import EasyUI
+
+EasyButton("Save", variant: .primary) { save() }
+Text("Today").easyTextStyle(.headingLarge).foregroundStyle(EasyColor.textDefault)
+```
+
+## Icons
+
+| Platform     | Import                                                                         |
+| ------------ | ------------------------------------------------------------------------------ |
+| React        | `import { CheckIcon } from '@easy-ui/icons/react'`                             |
+| React Native | `import { CheckIcon } from '@easy-ui/icons/native'` (needs `react-native-svg`) |
+| SwiftUI      | `import EasyUIIcons`                                                           |
+
+## Upgrading
+
+Breaking changes ship with a codemod named in the release notes, for example:
+
+```bash
+npx @easy-ui/codemod text-inverted-to-on src/
+```

@@ -1,0 +1,16 @@
+{
+  "z-index": {
+    "$type": "number",
+    "$description": "Stacking registry. Never invent ad-hoc z-index values.",
+    "hide": { "$value": -1 },
+    "base": { "$value": 0 },
+    "sticky": { "$value": 7000 },
+    "dropdown": { "$value": 8500 },
+    "skeleton": { "$value": 9000 },
+    "tooltip": { "$value": 10000 },
+    "toast": { "$value": 11000 },
+    "nav": { "$value": 12000 },
+    "modal": { "$value": 13000 },
+    "loader": { "$value": 15000 }
+  }
+}

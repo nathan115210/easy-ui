@@ -1,0 +1,52 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "stream",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.test.*", "!tests/**"],
+      "outputs": ["dist/**"]
+    },
+    "@easy-ui/tokens#build": {
+      "cache": false,
+      "outputs": ["dist/**"]
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "test:contrast": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "typecheck": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "check:exports": {
+      "dependsOn": ["build"],
+      "outputs": []
+    },
+    "//#lint:repo": {
+      "inputs": [
+        "**/*.{js,mjs,cjs,ts,tsx,css,json,md,mdx,yml,yaml}",
+        "!**/dist/**",
+        "!**/node_modules/**"
+      ],
+      "outputs": []
+    },
+    "dev": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true
+    },
+    "@easy-ui/icons#build": {
+      "cache": false,
+      "outputs": ["dist/**"]
+    },
+    "@easy-ui/icons#test": {
+      "dependsOn": ["build"],
+      "outputs": []
+    }
+  }
+}

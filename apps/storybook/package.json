@@ -1,0 +1,40 @@
+{
+  "name": "@easy-ui/storybook",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Easy Design System documentation, visual regression and accessibility tests.",
+  "scripts": {
+    "dev": "storybook dev -p 6006 --no-open",
+    "build": "storybook build -o dist --quiet",
+    "serve": "http-server dist -p 6007 -s -c-1",
+    "test:visual": "playwright test tests/visual.spec.ts",
+    "test:visual:update": "playwright test tests/visual.spec.ts --update-snapshots",
+    "test:visual:component": "node tests/run-component.mjs",
+    "test:a11y": "playwright test tests/accessibility.spec.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:interactions": "playwright test tests/interactions.spec.ts"
+  },
+  "dependencies": {
+    "@easy-ui/tokens": "workspace:^",
+    "@easy-ui/web": "workspace:^",
+    "@fontsource/inter": "^5.3.2",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@storybook/addon-a11y": "^11.1.0",
+    "@storybook/addon-docs": "^11.1.0",
+    "@storybook/addon-links": "^11.1.0",
+    "@storybook/react-vite": "^11.1.0",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "http-server": "^14.1.1",
+    "remark-gfm": "^4.0.1",
+    "storybook": "^11.1.0",
+    "vite": "catalog:"
+  }
+}

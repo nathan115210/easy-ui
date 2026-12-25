@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "dist",
+    "outDir": "dist",
+    "declarationMap": false,
+    "sourceMap": false,
+    "lib": ["ES2023"]
+  },
+  "include": ["dist/web/*.ts", "dist/native/*.ts"],
+  "exclude": ["dist/**/*.d.ts"]
+}

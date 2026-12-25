@@ -1,0 +1,15 @@
+{
+  "space": {
+    "$type": "dimension",
+    "$description": "8px grid discipline. Half-steps (xxs, xs, m) exist for tight optical alignment.",
+    "xxs": { "$value": { "value": 2, "unit": "px" } },
+    "xs": { "$value": { "value": 4, "unit": "px" } },
+    "s": { "$value": { "value": 8, "unit": "px" } },
+    "m": { "$value": { "value": 12, "unit": "px" } },
+    "l": { "$value": { "value": 16, "unit": "px" } },
+    "xl": { "$value": { "value": 24, "unit": "px" } },
+    "xxl": { "$value": { "value": 32, "unit": "px" } },
+    "xxxl": { "$value": { "value": 40, "unit": "px" } },
+    "xxxxl": { "$value": { "value": 48, "unit": "px" } }
+  }
+}

@@ -1,0 +1,24 @@
+.root {
+  flex-shrink: 0;
+  margin: 0;
+  border: 0;
+}
+
+.horizontal {
+  inline-size: 100%;
+  block-size: var(--easy-size-border-width-default);
+}
+
+.vertical {
+  align-self: stretch;
+  inline-size: var(--easy-size-border-width-default);
+  min-block-size: var(--easy-space-l);
+}
+
+.subtle {
+  background-color: var(--easy-color-border-medium);
+}
+
+.default {
+  background-color: var(--easy-color-border-default);
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "name": "@easy-ui/web (all components)",
+    "path": "dist/index.js",
+    "import": "*",
+    "limit": "3 kB",
+    "ignore": ["react", "react-dom", "@easy-ui/core", "@easy-ui/tokens"]
+  },
+  {
+    "name": "@easy-ui/web/button",
+    "path": "dist/components/Button/index.js",
+    "import": "{ Button }",
+    "limit": "1.2 kB",
+    "ignore": ["react", "react-dom", "@easy-ui/core"]
+  },
+  {
+    "name": "@easy-ui/web/card",
+    "path": "dist/components/Card/index.js",
+    "import": "{ Card }",
+    "limit": "1 kB",
+    "ignore": ["react", "react-dom", "@easy-ui/core"]
+  },
+  {
+    "name": "@easy-ui/web/styles.css",
+    "path": "dist/styles.css",
+    "limit": "7.5 kB",
+    "rolldown": false
+  }
+]
