@@ -22,7 +22,7 @@ All packages share one version (see [Governance](docs/GOVERNANCE.md)).
 ### Web
 
 ```tsx
-// Root layout, once, before your app CSS. Includes the tokens.
+// Root layout once, before your app CSS. Includes the tokens.
 import '@easy-ui/web/styles.css';
 import { Button } from '@easy-ui/web';
 
