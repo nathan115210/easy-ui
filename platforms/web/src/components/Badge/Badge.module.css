@@ -1,0 +1,87 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--easy-space-xs);
+  max-inline-size: 100%;
+  padding-block: var(--easy-space-xxs);
+  padding-inline: var(--easy-space-s);
+  border-radius: var(--easy-radius-pill);
+  font-family: var(--easy-font-family-base);
+  font-size: var(--easy-typography-caption-font-size);
+  line-height: var(--easy-typography-caption-line-height);
+  font-weight: var(--easy-font-weight-medium);
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  inline-size: var(--easy-size-icon-s);
+  block-size: var(--easy-size-icon-s);
+}
+
+.icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Subtle */
+.neutral-subtle {
+  background-color: var(--easy-color-background-neutral-subtle);
+  color: var(--easy-color-text-default);
+}
+
+.brand-subtle {
+  background-color: var(--easy-color-background-default-selected);
+  color: var(--easy-color-text-brand-selected);
+}
+
+.info-subtle {
+  background-color: var(--easy-color-background-information-subtle);
+  color: var(--easy-color-text-info);
+}
+
+.positive-subtle {
+  background-color: var(--easy-color-background-positive-subtle);
+  color: var(--easy-color-text-positive);
+}
+
+.warning-subtle {
+  background-color: var(--easy-color-background-warning-subtle);
+  color: var(--easy-color-text-warning);
+}
+
+.negative-subtle {
+  background-color: var(--easy-color-background-alert-subtle);
+  color: var(--easy-color-text-negative);
+}
+
+/* Bold */
+.neutral-bold {
+  background-color: var(--easy-color-background-neutral-bold);
+  color: var(--easy-color-text-on-neutral-bold);
+}
+
+.brand-bold {
+  background-color: var(--easy-color-background-brand);
+  color: var(--easy-color-text-on-brand);
+}
+
+.info-bold {
+  background-color: var(--easy-color-background-information-bold);
+  color: var(--easy-color-text-on-information-bold);
+}
+
+.positive-bold {
+  background-color: var(--easy-color-background-positive-bold);
+  color: var(--easy-color-text-on-positive-bold);
+}
+
+.warning-bold {
+  background-color: var(--easy-color-background-warning-bold);
+  color: var(--easy-color-text-on-warning-bold);
+}
+
+.negative-bold {
+  background-color: var(--easy-color-background-alert-bold);
+  color: var(--easy-color-text-on-alert-bold);
+}

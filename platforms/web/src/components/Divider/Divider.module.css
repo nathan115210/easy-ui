@@ -1,0 +1,25 @@
+/* Drawn as a border, because forced colors (Windows High Contrast) remove backgrounds. */
+.root {
+  flex-shrink: 0;
+  margin: 0;
+  border: 0;
+}
+
+.horizontal {
+  inline-size: 100%;
+  border-block-start: var(--easy-size-border-width-default) solid;
+}
+
+.vertical {
+  align-self: stretch;
+  border-inline-start: var(--easy-size-border-width-default) solid;
+  min-block-size: var(--easy-space-l);
+}
+
+.subtle {
+  border-color: var(--easy-color-border-medium);
+}
+
+.default {
+  border-color: var(--easy-color-border-default);
+}

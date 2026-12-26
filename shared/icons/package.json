@@ -1,0 +1,54 @@
+{
+  "name": "@nathan115210/icons",
+  "version": "0.1.0",
+  "description": "Easy Design System icons — one 32px-grid SVG source compiled to React, React Native and SwiftUI.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./react/*": {
+      "types": "./dist/react/*.d.ts",
+      "default": "./dist/react/*.js"
+    },
+    "./native": {
+      "types": "./dist/native/index.d.ts",
+      "default": "./dist/native/index.js"
+    },
+    "./native/*": {
+      "types": "./dist/native/*.d.ts",
+      "default": "./dist/native/*.js"
+    },
+    "./icons.json": "./dist/icons.json",
+    "./svg/*": "./svg/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "svg"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "vitest run",
+    "check:exports": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./icons.json './svg/*' './react/*' './native/*' && size-limit"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-native-svg": ">=15.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react-native-svg": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "jsdom": "^31.3.0",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "vitest": "catalog:"
+  }
+}

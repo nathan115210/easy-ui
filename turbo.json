@@ -1,15 +1,20 @@
 {
   "$schema": "https://turborepo.com/schema.json",
   "ui": "stream",
+  "globalDependencies": [
+    "tsconfig.base.json",
+    "eslint.config.js",
+    "stylelint.config.mjs",
+    "shared/storybook-tests/**/*.ts"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "inputs": ["$TURBO_DEFAULT$", "!**/*.test.*", "!tests/**"],
+      "inputs": ["$TURBO_DEFAULT$", "!**/*.test.*", "!stories/**", "!.storybook/**"],
       "outputs": ["dist/**"]
     },
-    "@easy-ui/tokens#build": {
-      "cache": false,
-      "outputs": ["dist/**"]
+    "@nathan115210/tokens#build": {
+      "outputs": ["dist/**", "$TURBO_ROOT$/platforms/ios/Sources/EasyUITokens/**"]
     },
     "test": {
       "dependsOn": ["^build"],
@@ -35,16 +40,28 @@
       ],
       "outputs": []
     },
-    "dev": {
-      "dependsOn": ["^build"],
+    "@nathan115210/icons#build": {
+      "outputs": ["dist/**", "$TURBO_ROOT$/platforms/ios/Sources/EasyUIIcons/**"]
+    },
+    "@nathan115210/icons#test": {
+      "dependsOn": ["build"],
+      "outputs": []
+    },
+    "watch": {
+      "dependsOn": ["build"],
       "cache": false,
       "persistent": true
     },
-    "@easy-ui/icons#build": {
+    "storybook": {
+      "dependsOn": ["build"],
       "cache": false,
-      "outputs": ["dist/**"]
+      "persistent": true
     },
-    "@easy-ui/icons#test": {
+    "build:storybook": {
+      "dependsOn": ["build"],
+      "outputs": ["storybook-static/**"]
+    },
+    "check:docs": {
       "dependsOn": ["build"],
       "outputs": []
     }

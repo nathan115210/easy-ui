@@ -1,0 +1,32 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as BadgeStories from './Badge.stories';
+
+<Meta of={BadgeStories} />
+
+# Badge
+
+Short status or attribute label, such as a status or a category tag.
+
+<Canvas of={BadgeStories.Default} />
+<Controls of={BadgeStories.Default} />
+
+## Tones × emphasis
+
+<Canvas of={BadgeStories.AllTones} />
+
+| Tone       | Subtle (bg / text)                                    | Bold (bg / text)                                           |
+| ---------- | ----------------------------------------------------- | ---------------------------------------------------------- |
+| `neutral`  | `background-neutral-subtle` / `text-default`          | `background-neutral-bold` / `text-on-neutral-bold`         |
+| `brand`    | `background-default-selected` / `text-brand-selected` | `background-brand` / `text-on-brand`                       |
+| `info`     | `background-information-subtle` / `text-info`         | `background-information-bold` / `text-on-information-bold` |
+| `positive` | `background-positive-subtle` / `text-positive`        | `background-positive-bold` / `text-on-positive-bold`       |
+| `warning`  | `background-warning-subtle` / `text-warning`          | `background-warning-bold` / `text-on-warning-bold`         |
+| `negative` | `background-alert-subtle` / `text-negative`           | `background-alert-bold` / `text-on-alert-bold`             |
+
+`brand` and `info` share the Fjord Blue scale (Section 2.2 maps `information-*` to `brand-*`); they differ in meaning, not hue.
+
+## Accessibility
+
+- Long text wraps; it is never cut off.
+- Always carries text: color is never the only signal.
+- Icons are decorative. Server-component safe (no hooks, no handlers).

@@ -1,0 +1,265 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "Tier 2 semantic colors — light mode. The ONLY colors components may use.",
+    "background": {
+      "base": {
+        "$value": "{palette.grey.100}"
+      },
+      "elevated": {
+        "$value": "{palette.grey.white}"
+      },
+      "floating": {
+        "$value": "{palette.grey.white}"
+      },
+      "default": {
+        "$value": "{palette.clear.0}"
+      },
+      "default-hover": {
+        "$value": "{palette.grey.90}"
+      },
+      "default-selected": {
+        "$value": "{palette.brand.100}"
+      },
+      "default-disabled": {
+        "$value": "{palette.grey.90}"
+      },
+      "default-fixed": {
+        "$value": "{palette.grey.white}"
+      },
+      "medium": {
+        "$value": "{palette.grey.90}"
+      },
+      "medium-hover": {
+        "$value": "{palette.grey.80}"
+      },
+      "medium-selected": {
+        "$value": "{palette.grey.white}"
+      },
+      "medium-disabled": {
+        "$value": "{palette.grey.80}"
+      },
+      "brand": {
+        "$value": "{palette.brand.40}"
+      },
+      "brand-hover": {
+        "$value": "{palette.brand.30}"
+      },
+      "brand-selected": {
+        "$value": "{palette.brand.40}"
+      },
+      "alert-bold": {
+        "$value": "{palette.red.40}"
+      },
+      "alert-subtle": {
+        "$value": "{palette.red.100}"
+      },
+      "warning-bold": {
+        "$value": "{palette.yellow.60}"
+      },
+      "warning-subtle": {
+        "$value": "{palette.yellow.100}"
+      },
+      "positive-bold": {
+        "$value": "{palette.green.40}"
+      },
+      "positive-subtle": {
+        "$value": "{palette.green.100}"
+      },
+      "information-bold": {
+        "$value": "{palette.accent.40}",
+        "$description": "Glacier Teal — distinct from brand."
+      },
+      "information-subtle": {
+        "$value": "{palette.accent.100}"
+      },
+      "neutral-bold": {
+        "$value": "{palette.grey.30}"
+      },
+      "neutral-subtle": {
+        "$value": "{palette.grey.90}"
+      },
+      "backdrop": {
+        "$value": "{palette.clear.50}"
+      },
+      "alert-bold-hover": {
+        "$value": "{palette.red.30}"
+      }
+    },
+    "text": {
+      "default": {
+        "$value": "{palette.grey.0}"
+      },
+      "default-fixed": {
+        "$value": "{palette.grey.0}",
+        "$deprecated": "Use the text-on-* token named after the surface."
+      },
+      "default-disabled": {
+        "$value": "{palette.grey.60}"
+      },
+      "default-inverted": {
+        "$value": "{palette.grey.white}",
+        "$deprecated": "Use the text-on-* token named after the surface."
+      },
+      "medium": {
+        "$value": "{palette.grey.40}"
+      },
+      "medium-fixed": {
+        "$value": "{palette.grey.white}"
+      },
+      "brand": {
+        "$value": "{palette.brand.40}"
+      },
+      "brand-hover": {
+        "$value": "{palette.brand.30}"
+      },
+      "brand-selected": {
+        "$value": "{palette.brand.40}"
+      },
+      "brand-inverted": {
+        "$value": "{palette.grey.white}",
+        "$deprecated": "Use text-on-brand."
+      },
+      "negative": {
+        "$value": "{palette.red.40}"
+      },
+      "positive": {
+        "$value": "{palette.green.40}"
+      },
+      "warning": {
+        "$value": "{palette.yellow.40}"
+      },
+      "info": {
+        "$value": "{palette.accent.40}"
+      },
+      "on-brand": {
+        "$value": "{palette.grey.white}",
+        "$description": "Foreground for background-brand."
+      },
+      "on-alert-bold": {
+        "$value": "{palette.grey.white}",
+        "$description": "Foreground for background-alert-bold."
+      },
+      "on-warning-bold": {
+        "$value": "{palette.grey.0}",
+        "$description": "Foreground for background-warning-bold."
+      },
+      "on-positive-bold": {
+        "$value": "{palette.grey.white}",
+        "$description": "Foreground for background-positive-bold."
+      },
+      "on-information-bold": {
+        "$value": "{palette.grey.white}",
+        "$description": "Foreground for background-information-bold."
+      },
+      "on-neutral-bold": {
+        "$value": "{palette.grey.white}",
+        "$description": "Foreground for background-neutral-bold."
+      }
+    },
+    "icon": {
+      "default": {
+        "$value": "{palette.grey.0}"
+      },
+      "default-fixed": {
+        "$value": "{palette.grey.0}",
+        "$deprecated": "Use the icon-on-* token named after the surface."
+      },
+      "default-disabled": {
+        "$value": "{palette.grey.60}"
+      },
+      "default-inverted": {
+        "$value": "{palette.grey.white}",
+        "$deprecated": "Use the icon-on-* token named after the surface."
+      },
+      "medium": {
+        "$value": "{palette.grey.40}"
+      },
+      "subtle": {
+        "$value": "{palette.grey.50}"
+      },
+      "brand": {
+        "$value": "{palette.brand.40}"
+      },
+      "brand-hover": {
+        "$value": "{palette.brand.30}"
+      },
+      "brand-selected": {
+        "$value": "{palette.brand.40}"
+      },
+      "brand-inverted": {
+        "$value": "{palette.grey.white}",
+        "$deprecated": "Use icon-on-brand."
+      },
+      "negative": {
+        "$value": "{palette.red.40}"
+      },
+      "positive": {
+        "$value": "{palette.green.40}"
+      },
+      "info": {
+        "$value": "{palette.accent.40}"
+      },
+      "on-brand": {
+        "$value": "{palette.grey.white}",
+        "$description": "Foreground for background-brand."
+      },
+      "on-alert-bold": {
+        "$value": "{palette.grey.white}",
+        "$description": "Foreground for background-alert-bold."
+      },
+      "on-warning-bold": {
+        "$value": "{palette.grey.0}",
+        "$description": "Foreground for background-warning-bold."
+      },
+      "on-positive-bold": {
+        "$value": "{palette.grey.white}",
+        "$description": "Foreground for background-positive-bold."
+      },
+      "on-information-bold": {
+        "$value": "{palette.grey.white}",
+        "$description": "Foreground for background-information-bold."
+      },
+      "on-neutral-bold": {
+        "$value": "{palette.grey.white}",
+        "$description": "Foreground for background-neutral-bold."
+      }
+    },
+    "border": {
+      "default": {
+        "$value": "{palette.grey.60}"
+      },
+      "default-hover": {
+        "$value": "{palette.grey.40}"
+      },
+      "default-focus": {
+        "$value": "{palette.brand.40}"
+      },
+      "default-disabled": {
+        "$value": "{palette.grey.80}"
+      },
+      "medium": {
+        "$value": "{palette.grey.90}"
+      },
+      "brand": {
+        "$value": "{palette.brand.40}"
+      },
+      "brand-hover": {
+        "$value": "{palette.brand.30}"
+      },
+      "brand-selected": {
+        "$value": "{palette.brand.40}"
+      },
+      "negative": {
+        "$value": "{palette.red.40}"
+      },
+      "positive": {
+        "$value": "{palette.green.40}"
+      },
+      "elevated": {
+        "$value": "{palette.clear.0}",
+        "$description": "Extra edge for elevated surfaces; transparent in Light, subtle in Dark."
+      }
+    }
+  }
+}
