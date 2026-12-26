@@ -7,9 +7,12 @@
   "access": "restricted",
   "baseBranch": "master",
   "updateInternalDependencies": "patch",
-  "ignore": ["@easy-ui/storybook-tests", "@easy-ui/dev-tools"],
+  "ignore": ["@nathan115210/storybook-tests", "@nathan115210/dev-tools"],
   "privatePackages": {
     "version": true,
     "tag": false
+  },
+  "___experimentalUnsafeOptions_WILL_CHANGE_IN_PATCH": {
+    "updateInternalDependents": "always"
   }
 }

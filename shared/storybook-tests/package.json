@@ -1,5 +1,5 @@
 {
-  "name": "@easy-ui/storybook-tests",
+  "name": "@nathan115210/storybook-tests",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,7 +9,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.66.1",
+    "@playwright/test": "1.66.1",
     "http-server": "^14.1.1"
   }
 }

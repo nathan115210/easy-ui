@@ -1,10 +1,11 @@
-import { darkTheme, lightTheme, type EasyTheme } from '@easy-ui/tokens/native';
+import { darkTheme, lightTheme, type EasyTheme } from '@nathan115210/tokens/native';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, useColorScheme } from 'react-native';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 
 const ThemeContext = createContext<EasyTheme>(lightTheme);
+const ReducedMotionContext = createContext(false);
 
 export interface ThemeProviderProps {
   /** 'system' follows the OS appearance via useColorScheme(). @default 'system' */
@@ -14,10 +15,13 @@ export interface ThemeProviderProps {
 
 export function ThemeProvider({ mode = 'system', children }: ThemeProviderProps) {
   const scheme = useColorScheme();
+  const reducedMotion = useReduceMotionSetting();
   const resolved = mode === 'system' ? (scheme === 'dark' ? 'dark' : 'light') : mode;
   return (
     <ThemeContext.Provider value={resolved === 'dark' ? darkTheme : lightTheme}>
-      {children}
+      <ReducedMotionContext.Provider value={reducedMotion}>
+        {children}
+      </ReducedMotionContext.Provider>
     </ThemeContext.Provider>
   );
 }
@@ -27,15 +31,30 @@ export function useTheme(): EasyTheme {
   return useContext(ThemeContext);
 }
 
-/** Tracks the OS Reduce Motion setting so components can skip non-essential animation. */
+/**
+ * Whether the OS Reduce Motion setting is on, so components can skip non-essential animation. The provider reads the
+ * setting once for the whole app; outside a provider this is false.
+ */
 export function useReducedMotion(): boolean {
+  return useContext(ReducedMotionContext);
+}
+
+function useReduceMotionSetting(): boolean {
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
-    let active = true;
-    AccessibilityInfo.isReduceMotionEnabled().then((value) => active && setReduced(value));
-    const subscription = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduced);
+    // The first read is asynchronous: skip its result once an event has reported a newer value.
+    let outdated = false;
+    const subscription = AccessibilityInfo.addEventListener('reduceMotionChanged', (value) => {
+      outdated = true;
+      setReduced(value);
+    });
+    AccessibilityInfo.isReduceMotionEnabled()
+      .then((value) => {
+        if (!outdated) setReduced(value);
+      })
+      .catch(() => {}); // The platform cannot tell: keep animations on.
     return () => {
-      active = false;
+      outdated = true;
       subscription.remove();
     };
   }, []);

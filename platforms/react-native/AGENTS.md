@@ -1,4 +1,4 @@
-# AGENTS.md — `@easy-ui/native`
+# AGENTS.md — `@nathan115210/native`
 
 Scope: React Native components for Expo and bare React Native ≥ 0.79. Read the root `AGENTS.md` first.
 
@@ -8,9 +8,9 @@ edit `platforms/web/` or `platforms/ios/` for a React Native task; components ne
 ## Non-negotiables
 
 - **Pure JS/TS only.** No dependency with native code (no JSI/TurboModules/pods/gradle steps), so every Expo and bare
-  app works without a native rebuild. Icons that need `react-native-svg` live in `@easy-ui/icons/native` as an
+  app works without a native rebuild. Icons that need `react-native-svg` live in `@nathan115210/icons/native` as an
   optional peer — never import them here.
-- Styles: `StyleSheet.create` inside a factory `(theme) => styles`, memoized per theme via `useStyles(factory)`.
+- Styles: `StyleSheet.create` inside a module-level factory `(theme) => styles`; `useStyles(factory)` runs it once per theme.
 - Colors only from `useTheme().color.*` — ESLint forbids hex/rgb/hsl literals in `src/components/**`.
 - Variant arrays and types are defined in the component's `.types.ts`.
 - Imports are extensionless (Metro/bundler resolution); `check:exports` therefore ignores attw's node16-only
@@ -20,7 +20,9 @@ edit `platforms/web/` or `platforms/ios/` for a React Native task; components ne
 
 - `accessibilityRole`, `accessibilityState` (`disabled`, `busy`), `accessibilityLabel`, `accessibilityHint`.
 - Minimum 44×44pt touch target (`hitSlop` when the visual is smaller). Fonts scale (`allowFontScaling` default).
-- Reduce Motion: `useReducedMotion()` from `src/theme`.
+- Reduce Motion: `useReducedMotion()` from `src/theme`; `ThemeProvider` reads the setting.
+- A loading control stays enabled natively and ignores presses, so it keeps keyboard focus.
+- Assistive words ("required", "Error") are props with English defaults, so apps can translate them.
 
 ## Stories
 
@@ -39,5 +41,5 @@ platform details in an Expo app.
 pnpm dev                   # Storybook on :6016
 pnpm gen:component <Name>  # React Native files and a story only
 pnpm check                 # lint, types, Jest, exports, Storybook build, a11y, interactions
-pnpm changeset             # pick @easy-ui/native only
+pnpm changeset             # pick @nathan115210/native only
 ```

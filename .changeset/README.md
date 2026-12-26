@@ -2,11 +2,11 @@
 
 Run `pnpm changeset` and pick **only the packages you changed**. Each package has its own version and `CHANGELOG.md`:
 
-| Changed         | Pick              |
-| --------------- | ----------------- |
-| `platforms/web/`          | `@easy-ui/web`    |
-| `platforms/react-native/` | `@easy-ui/native` |
-| `platforms/ios/`          | `@easy-ui/ios`    |
-| `shared/<name>` | that package      |
+| Changed                   | Pick                   |
+| ------------------------- | ---------------------- |
+| `platforms/web/`          | `@nathan115210/web`    |
+| `platforms/react-native/` | `@nathan115210/native` |
+| `platforms/ios/`          | `@nathan115210/ios`    |
+| `shared/<name>`           | that package           |
 
-`@easy-ui/storybook-tests` and `@easy-ui/dev-tools` are private and ignored.
+`@nathan115210/storybook-tests` and `@nathan115210/dev-tools` are private and ignored.

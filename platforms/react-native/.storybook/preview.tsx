@@ -1,7 +1,7 @@
-import '@fontsource/inter/400.css';
-import '@fontsource/inter/500.css';
-import '@fontsource/inter/700.css';
-import { darkTheme, lightTheme, ThemeProvider } from '@easy-ui/native';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-700.css';
+import { darkTheme, lightTheme, ThemeProvider } from '@nathan115210/native';
 import type { Decorator, Preview } from '@storybook/react-vite';
 import { View } from 'react-native';
 

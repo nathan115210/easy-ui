@@ -23,24 +23,24 @@ Read this file, then **only** the scoped file for the area you edit — do not l
 Three platforms, maintained separately. Each folder holds its own components, previews, tests, README, version and
 changelog, and can be opened on its own.
 
-| Folder                    | Package           | Role                                                                |
-| ------------------------- | ----------------- | ------------------------------------------------------------------- |
-| `platforms/web/`          | `@easy-ui/web`    | React 19 components (RSC/SSR safe), Storybook on :6006              |
-| `platforms/react-native/` | `@easy-ui/native` | React Native components, pure JS/TS, Storybook on :6016             |
-| `platforms/ios/`          | `EasyUI` (Swift)  | SwiftUI package and `Gallery.swiftpm`; opens directly in Xcode      |
-| `shared/`                 | see below         | Design values and tooling only; never components or component props |
+| Folder                    | Package                | Role                                                                |
+| ------------------------- | ---------------------- | ------------------------------------------------------------------- |
+| `platforms/web/`          | `@nathan115210/web`    | React 19 components (RSC/SSR safe), Storybook on :6006              |
+| `platforms/react-native/` | `@nathan115210/native` | React Native components, pure JS/TS, Storybook on :6016             |
+| `platforms/ios/`          | `EasyUI` (Swift)       | SwiftUI package and `Gallery.swiftpm`; opens directly in Xcode      |
+| `shared/`                 | see below              | Design values and tooling only; never components or component props |
 
 | In `shared/`       | Role                                                                    |
 | ------------------ | ----------------------------------------------------------------------- |
 | `tokens/`          | Single source of truth: DTCG JSON → Style Dictionary 5 → CSS, RN, Swift |
 | `icons/`           | One SVG source → React, React Native (`react-native-svg`), SwiftUI      |
 | `codemod/`         | `jscodeshift` transforms for breaking changes                           |
-| `dev-tools/`       | Contrast and lint-rule checks, component generator, Figma sync          |
+| `dev-tools/`       | Contrast and lint-rule checks, component generator, Figma payload       |
 | `storybook-tests/` | Playwright runner (a11y, interactions, visual) for both Storybooks      |
 
 ## Golden rules
 
-1. **Tokens flow one way**: edit `shared/tokens/src/**/*.json`, run `pnpm --filter @easy-ui/tokens build`.
+1. **Tokens flow one way**: edit `shared/tokens/src/**/*.json`, run `pnpm --filter @nathan115210/tokens build`.
    Never hand-edit `dist/` or `platforms/ios/Sources/EasyUITokens/` (generated).
 2. **Tier 1 (`palette.*`) never reaches components.** Components use Tier 2 (`--easy-color-*`, `theme.color.*`,
    `EasyColor.*`) or Tier 3 component variables (`--easy-button-*`). A rebrand edits Tier 1 only.
@@ -53,7 +53,8 @@ changelog, and can be opened on its own.
 
 ## Core PR quality gates
 
-- Smallest backwards-compatible API; generic names, no product rules or copy.
+- Smallest backwards-compatible API; generic names, no product rules or copy. Exception: stories, previews, docs and
+  tests may use food-ordering sample copy ("Salmon bowl"); APIs, defaults and component names may not.
 - Semantic tokens only, Light + Dark, WCAG 2.2 AA.
 - Unit tests, plus every new variant and state in the platform's preview (Storybook, or the iOS gallery and `#Preview`s).
 - `pnpm check` passes in the platform folder; `pnpm before-push-check` when `shared/` changed. Full list of merge
@@ -91,8 +92,9 @@ Visual changes: the PR check `Visual` screenshots base and PR in CI and fails on
 | Exception                                                                            | Reason                                       |
 | ------------------------------------------------------------------------------------ | -------------------------------------------- |
 | `typescript` → `npm:@typescript/typescript6`; `tsc` from `@typescript/native` (TS 7) | typescript-eslint does not support TS 7      |
-| `@babel/core@^7` in `@easy-ui/native`                                                | `@react-native/jest-preset` peer requirement |
+| `@babel/core@^7` in `@nathan115210/native`                                           | `@react-native/jest-preset` peer requirement |
 | RNTL 14: `render` / `fireEvent` are async                                            | Always `await` them                          |
+| No `eslint-plugin-jsx-a11y`                                                          | Supports ESLint 9 at most; axe runs instead  |
 | pnpm `allowBuilds` (not `onlyBuiltDependencies`)                                     | pnpm 11+ setting name                        |
 
 ## Do not

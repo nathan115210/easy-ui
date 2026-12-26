@@ -21,4 +21,6 @@ Single-line text input with a **visible label**, optional **hint**, and **error*
 - `label` is required and rendered as `<label for>` — never use the placeholder as the label.
 - `hint` and `error` are linked via `aria-describedby` (in that order, after any ids you pass).
 - `error` sets `aria-invalid="true"`, shows an icon (not color alone) and a localized "Error:" prefix for screen readers.
+- A changed `error` is announced through a polite live region.
+- Screen readers do not connect `leading` and `trailing` to the input: put a unit in `label` or `hint` too.
 - The whole control shows the 2px focus ring (`:focus-within`); minimum height 44px.

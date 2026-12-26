@@ -1,3 +1,4 @@
+import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Button } from './Button.js';
@@ -91,16 +92,52 @@ describe('Button asChild', () => {
     expect(screen.queryByRole('button')).toBeNull();
   });
 
-  it('maps disabled to aria-disabled and blocks activation', () => {
-    const onClick = vi.fn();
+  it.each([
+    ['disabled', { disabled: true }, '-1'],
+    ['loading', { loading: true }, null],
+  ])('blocks the button and the child handlers while %s', (_, props, tabIndex) => {
+    const handlers = { button: vi.fn(), child: vi.fn(), aux: vi.fn(), ancestor: vi.fn() };
     render(
-      <Button asChild disabled onClick={onClick}>
-        <a href="/x">Go</a>
+      <div onClick={handlers.ancestor}>
+        <Button asChild {...props} onClick={handlers.button}>
+          <a href="/x" onClick={handlers.child} onAuxClick={handlers.aux}>
+            Go
+          </a>
+        </Button>
+      </div>,
+    );
+    const link = screen.getByRole('link', { name: /^Go/ });
+    expect(link).toHaveAttribute('aria-disabled', 'true');
+    expect(link.getAttribute('tabindex')).toBe(tabIndex);
+    expect(fireEvent.click(link)).toBe(false); // default prevented: no navigation
+    expect(fireEvent(link, new MouseEvent('auxclick', { bubbles: true, cancelable: true }))).toBe(
+      false,
+    );
+    for (const handler of Object.values(handlers)) expect(handler).not.toHaveBeenCalled();
+  });
+
+  it('accepts a lazy child, as server components can pass it', async () => {
+    const child = lazy(() =>
+      Promise.resolve({ default: (<a href="/x">Go</a>) as unknown as ComponentType }),
+    ) as unknown as ReactNode;
+    render(
+      <Suspense>
+        <Button asChild>{child}</Button>
+      </Suspense>,
+    );
+    expect(await screen.findByRole('link', { name: 'Go' })).toHaveClass('easy-button');
+  });
+
+  it('runs both handlers when it is active', () => {
+    const calls: string[] = [];
+    render(
+      <Button asChild onClick={() => calls.push('button')}>
+        <a href="#x" onClick={() => calls.push('child')}>
+          Go
+        </a>
       </Button>,
     );
-    const link = screen.getByRole('link', { name: 'Go' });
-    expect(link).toHaveAttribute('aria-disabled', 'true');
-    fireEvent.click(link);
-    expect(onClick).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('link', { name: 'Go' }));
+    expect(calls).toEqual(['child', 'button']);
   });
 });

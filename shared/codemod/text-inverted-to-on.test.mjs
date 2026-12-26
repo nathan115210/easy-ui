@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -36,18 +36,54 @@ describe('text-inverted-to-on', () => {
     expect(twice).toBe('');
   });
 
-  it('reports ambiguous default-inverted usages instead of guessing', () => {
+  const reportsFor = (source) => {
     const reports = [];
     transform(
-      { source: fixture('input'), path: 'Banner.tsx' },
+      { source, path: 'Banner.tsx' },
       {
         jscodeshift: require('jscodeshift').withParser('tsx'),
         report: (m) => reports.push(m),
         stats: () => {},
       },
     );
+    return reports;
+  };
+
+  it('reports ambiguous default-inverted usages instead of guessing', () => {
+    const reports = reportsFor(fixture('input'));
     expect(reports).toHaveLength(1);
-    expect(reports[0]).toMatch(/Banner\.tsx:\d+: "\*-default-inverted\/fixed" left unchanged/);
+    expect(reports[0]).toMatch(/Banner\.tsx:\d+: old \*-inverted\/\*-fixed name left unchanged/);
+  });
+
+  it.each([
+    "const { brandInverted = '#fff' } = theme.color.text;",
+    'const { defaultFixed } = theme.color.icon;',
+    "type C = Theme['color']['text']['brandInverted'];",
+    'const name = colors.brandInverted;',
+  ])('reports a form it cannot rewrite: %s', (source) => {
+    expect(reportsFor(source)).toHaveLength(1);
+  });
+
+  it('CLI skips build output and symbolic links', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'easy-codemod-'));
+    const source = '.promo { color: var(--easy-color-text-brand-inverted); }\n';
+    try {
+      mkdirSync(join(dir, 'dist'));
+      writeFileSync(join(dir, 'dist', 'built.css'), source);
+      writeFileSync(join(dir, 'a.css'), source);
+      symlinkSync(join(dir, 'missing.css'), join(dir, 'broken.css'));
+      symlinkSync(dir, join(dir, 'loop'));
+      const run = spawnSync(
+        process.execPath,
+        [join(here, 'bin/cli.js'), 'text-inverted-to-on', dir],
+        { encoding: 'utf8' },
+      );
+      expect(run.status, run.stderr).toBe(0);
+      expect(readFileSync(join(dir, 'dist', 'built.css'), 'utf8')).toBe(source);
+      expect(run.stdout).toContain('1 stylesheet(s) scanned, 1 changed.');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('CLI updates stylesheets and code in place', () => {

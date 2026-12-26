@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { renderToString } from 'react-dom/server';
 import { TextField } from './TextField.js';
 
 describe('TextField', () => {
@@ -21,6 +22,19 @@ describe('TextField', () => {
     expect(input).toHaveAttribute('aria-invalid', 'true');
     expect(input).toHaveAccessibleDescription('Used for receipts Error: Enter a valid email');
     expect(input.closest('.easy-text-field')).toHaveClass('easy-text-field--invalid');
+  });
+
+  it('announces an error that appears later through a live region that was already there', () => {
+    const { container, rerender } = render(<TextField label="Email" />);
+    const region = container.querySelector('[aria-live="polite"]');
+    expect(region).toBeEmptyDOMElement();
+    rerender(<TextField label="Email" error="Enter a valid email" />);
+    expect(container.querySelector('[aria-live="polite"]')).toBe(region);
+    expect(region).toHaveTextContent('Error: Enter a valid email');
+  });
+
+  it('renders on the server', () => {
+    expect(renderToString(<TextField label="Email" error="Required" />)).toContain('aria-invalid');
   });
 
   it('localizes the error prefix', () => {

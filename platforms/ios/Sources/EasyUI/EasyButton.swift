@@ -8,7 +8,7 @@ public enum EasyButtonSize: String, CaseIterable, Sendable {
     case small, medium, large
 }
 
-/// Easy button — same variants and semantics as `@easy-ui/web` / `@easy-ui/native` `Button`.
+/// Easy button — same variants and semantics as `@nathan115210/web` / `@nathan115210/native` `Button`.
 ///
 /// Disable with the standard `.disabled(_:)` modifier. While `isLoading`, the button stays focusable,
 /// ignores taps and announces `loadingLabel`.
@@ -56,13 +56,13 @@ public struct EasyButton: View {
                 } else if let leadingIcon {
                     leadingIcon.accessibilityHidden(true)
                 }
-                Text(title).lineLimit(1)
+                Text(title).multilineTextAlignment(.center)
                 if let trailingIcon, !isLoading {
                     trailingIcon.accessibilityHidden(true)
                 }
             }
         }
-        .buttonStyle(EasyButtonStyle(variant: variant, size: size, fullWidth: fullWidth))
+        .buttonStyle(EasyButtonStyle(variant: variant, size: size, fullWidth: fullWidth, isLoading: isLoading))
         .accessibilityValue(isLoading ? Text(loadingLabel) : Text(verbatim: ""))
     }
 }
@@ -72,15 +72,29 @@ public struct EasyButtonStyle: ButtonStyle {
     public let variant: EasyButtonVariant
     public let size: EasyButtonSize
     public let fullWidth: Bool
+    /// A loading button shows no pressed state, because it ignores taps.
+    public let isLoading: Bool
 
-    public init(variant: EasyButtonVariant = .primary, size: EasyButtonSize = .medium, fullWidth: Bool = false) {
+    public init(
+        variant: EasyButtonVariant = .primary,
+        size: EasyButtonSize = .medium,
+        fullWidth: Bool = false,
+        isLoading: Bool = false
+    ) {
         self.variant = variant
         self.size = size
         self.fullWidth = fullWidth
+        self.isLoading = isLoading
     }
 
     public func makeBody(configuration: Configuration) -> some View {
-        EasyButtonBody(configuration: configuration, variant: variant, size: size, fullWidth: fullWidth)
+        EasyButtonBody(
+            configuration: configuration,
+            variant: variant,
+            size: size,
+            fullWidth: fullWidth,
+            isPressed: configuration.isPressed && !isLoading
+        )
     }
 
     /// Resting and pressed colors for a variant (pressed = web hover tokens).
@@ -119,35 +133,58 @@ private struct EasyButtonBody: View {
     let variant: EasyButtonVariant
     let size: EasyButtonSize
     let fullWidth: Bool
+    let isPressed: Bool
 
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.isFocused) private var isFocused
-    @ScaledMetric(relativeTo: .body) private var horizontalPadding: CGFloat = EasySpacing.l
+    @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
 
     var body: some View {
         let colors = EasyButtonStyle.colors(for: variant)
         let disabledFill = variant == .ghost ? EasyColor.backgroundDefault : EasyColor.backgroundDefaultDisabled
-        let height: CGFloat = size == .large ? 52 : EasySizing.touchTarget // iOS keeps 44pt even for small
+        // iOS keeps 44pt even for small.
+        let height = size == .large ? EasySizing.touchTarget + EasySpacing.s : EasySizing.touchTarget
+        let padding = size == .small ? EasySpacing.m : size == .large ? EasySpacing.xl : EasySpacing.l
 
-        configuration.label
-            .easyTextStyle(size == .small ? .bodySmallStrong : .bodyMediumStrong)
-            .foregroundStyle(isEnabled ? colors.foreground : EasyColor.textDefaultDisabled)
-            .tint(isEnabled ? colors.foreground : EasyColor.textDefaultDisabled) // ProgressView ignores foregroundStyle
-            .padding(.horizontal, size == .small ? EasySpacing.m : size == .large ? EasySpacing.xl : horizontalPadding)
-            .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: height)
-            .background(
-                RoundedRectangle(cornerRadius: EasyRadius.default)
-                    .fill(isEnabled ? (configuration.isPressed ? colors.pressed : colors.background) : disabledFill)
-            )
-            .overlay(
-                RoundedRectangle(cornerRadius: EasyRadius.default)
-                    .strokeBorder(
-                        isEnabled ? (configuration.isPressed ? colors.borderPressed : colors.border) : disabledFill,
-                        lineWidth: EasySizing.borderWidthDefault
-                    )
-            )
-            .contentShape(RoundedRectangle(cornerRadius: EasyRadius.default))
-            .easyFocusRing(isFocused, cornerRadius: EasyRadius.default)
+        EasyMaxWidthLayout(maxWidth: fullWidth ? .infinity : EasySizing.buttonMaxWidth - 2 * padding * textScale) {
+            configuration.label
+        }
+        .easyTextStyle(size == .small ? .bodySmallStrong : .bodyMediumStrong)
+        .foregroundStyle(isEnabled ? colors.foreground : EasyColor.textDefaultDisabled)
+        .tint(isEnabled ? colors.foreground : EasyColor.textDefaultDisabled) // ProgressView ignores foregroundStyle
+        .padding(.horizontal, padding * textScale)
+        .padding(.vertical, EasySpacing.xs)
+        .frame(maxWidth: fullWidth ? .infinity : nil, minHeight: height)
+        .background(
+            RoundedRectangle(cornerRadius: EasyRadius.default)
+                .fill(isEnabled ? (isPressed ? colors.pressed : colors.background) : disabledFill)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: EasyRadius.default)
+                .strokeBorder(
+                    isEnabled ? (isPressed ? colors.borderPressed : colors.border) : disabledFill,
+                    lineWidth: EasySizing.borderWidthDefault
+                )
+        )
+        .contentShape(RoundedRectangle(cornerRadius: EasyRadius.default))
+        .easyFocusRing(isFocused, cornerRadius: EasyRadius.default)
+    }
+}
+
+/// Hugs its content up to `maxWidth`. `.frame(maxWidth:)` would stretch a short label to the full width instead.
+private struct EasyMaxWidthLayout: Layout {
+    let maxWidth: CGFloat
+
+    private func capped(_ proposal: ProposedViewSize) -> ProposedViewSize {
+        ProposedViewSize(width: min(proposal.width ?? maxWidth, maxWidth), height: proposal.height)
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache _: inout ()) -> CGSize {
+        subviews.first?.sizeThatFits(capped(proposal)) ?? .zero
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
+        subviews.first?.place(at: bounds.origin, proposal: ProposedViewSize(bounds.size))
     }
 }
 
@@ -169,6 +206,7 @@ private struct EasyButtonGallery: View {
             EasyButton("Placing order", isLoading: true) {}
             EasyButton("Disabled") {}.disabled(true)
             EasyButton("Checkout · 249 kr", size: .large, fullWidth: true) {}
+            EasyButton("Place order for pickup at Storgatan 1 at 12:30 · 353 kr") {}
         }
     }
 }

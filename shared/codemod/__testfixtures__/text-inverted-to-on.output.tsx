@@ -1,9 +1,13 @@
-import { cssVars } from '@easy-ui/tokens';
-import { useTheme } from '@easy-ui/native';
+import { cssVars } from '@nathan115210/tokens';
+import { useTheme } from '@nathan115210/native';
 
 export function PromoBanner() {
   const theme = useTheme();
   const { textOnBrand: textBrandInverted, iconOnBrand: iconColor } = cssVars.color;
+  const { textOnBrand: withDefault = '#fff' } = cssVars.color;
+  const {
+    text: { onBrand: brandInverted = 'white' },
+  } = theme.color;
   return (
     <div
       style={{
@@ -14,6 +18,9 @@ export function PromoBanner() {
         fill: iconColor,
         background: theme.color.text.onBrand,
         stroke: theme.color.icon.onBrand,
+        color: theme?.color?.icon?.onBrand,
+        outlineColor: theme.color.icon['onBrand'],
+        fill: withDefault ?? brandInverted,
         accentColor: cssVars.color.textDefaultInverted,
       }}
     />

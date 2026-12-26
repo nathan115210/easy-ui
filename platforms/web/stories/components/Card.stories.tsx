@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, Card, type CardButtonProps, type CardProps } from '@easy-ui/web';
+import { Badge, Card, type CardButtonProps, type CardProps } from '@nathan115210/web';
 import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {

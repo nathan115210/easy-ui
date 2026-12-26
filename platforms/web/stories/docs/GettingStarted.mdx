@@ -4,14 +4,14 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Getting started
 
-How to use `@easy-ui/web`. React Native and SwiftUI have their own packages and docs.
+How to use `@nathan115210/web`. React Native and SwiftUI have their own packages and docs.
 
 ## Setup — React 19 (Next.js App Router, TanStack Start, Vite)
 
 ```tsx
 // Root layout, once, before your app CSS. styles.css already includes the tokens.
-import '@easy-ui/web/styles.css';
-import { Button } from '@easy-ui/web';
+import '@nathan115210/web/styles.css';
+import { Button } from '@nathan115210/web';
 
 <html lang="en" className="easy-enable-dark-mode">
   <Button variant="primary">Save</Button>
@@ -30,7 +30,7 @@ through its Tier 3 variables (for example `--easy-button-radius`), never through
 ## Icons
 
 ```tsx
-import { CheckIcon } from '@easy-ui/icons/react';
+import { CheckIcon } from '@nathan115210/icons/react';
 ```
 
 ## Upgrading
@@ -38,5 +38,5 @@ import { CheckIcon } from '@easy-ui/icons/react';
 Breaking changes ship with a codemod named in the release notes, for example:
 
 ```bash
-npx @easy-ui/codemod text-inverted-to-on src/
+node ~/dev/easy-ui/shared/codemod/bin/cli.js text-inverted-to-on src/
 ```

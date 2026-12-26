@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Divider, dividerOrientations, dividerTones } from '@easy-ui/web';
+import { Divider, dividerOrientations, dividerTones } from '@nathan115210/web';
 
 const meta = {
   title: 'Components/Divider',

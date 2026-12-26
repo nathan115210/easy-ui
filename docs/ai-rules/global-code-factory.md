@@ -3,6 +3,10 @@
 Short rule for every AI tool's **global** instructions, so a brand-new `~/dev/easy-*` repo follows the contract
 before it has any file of its own. Details live in Layer 2, [`easy-ui-consumer.md`](easy-ui-consumer.md).
 
+> **Authoritative version:** `instructions/code-factory.md` in the private `nathan-home` repo. The block below is a public
+> summary for machines without that repo. Change the rule there first, then update this copy; if they differ, that file
+> wins.
+
 | Layer | Where                                    | Holds                                         |
 | ----- | ---------------------------------------- | --------------------------------------------- |
 | 1     | Global rules of each AI tool             | The block below                               |
@@ -30,9 +34,8 @@ Applies only to the `easy-*` product line under `~/dev/`, including future `easy
 
 ## Where to install it
 
-On a machine set up by `~/dev/nathan-home`, **it is already installed**: `instructions/code-factory.md` there is the
-installed version of this rule, compiled into one file that the paths below link to. Change the rule there; do not
-paste a second copy into these files.
+On a machine set up by `~/dev/nathan-home`, **it is already installed**: the authoritative file is compiled into one file
+that the paths below link to. Do not paste a second copy into them.
 
 | Tool        | Global rules path                                             |
 | ----------- | ------------------------------------------------------------- |

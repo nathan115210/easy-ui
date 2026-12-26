@@ -1,5 +1,5 @@
 {
-  "name": "@easy-ui/ios",
+  "name": "@nathan115210/ios",
   "version": "0.1.0",
   "private": true,
   "description": "Version, changelog and commands for the EasyUI Swift package. Swift itself needs only Package.swift.",
@@ -9,7 +9,7 @@
     "gen:component": "node ../../shared/dev-tools/gen-component.mjs ios"
   },
   "dependencies": {
-    "@easy-ui/icons": "workspace:^",
-    "@easy-ui/tokens": "workspace:^"
+    "@nathan115210/icons": "workspace:^",
+    "@nathan115210/tokens": "workspace:^"
   }
 }

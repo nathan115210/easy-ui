@@ -91,13 +91,15 @@
         "$value": "{palette.grey.0}"
       },
       "default-fixed": {
-        "$value": "{palette.grey.0}"
+        "$value": "{palette.grey.0}",
+        "$deprecated": "Use the text-on-* token named after the surface."
       },
       "default-disabled": {
         "$value": "{palette.grey.60}"
       },
       "default-inverted": {
-        "$value": "{palette.grey.white}"
+        "$value": "{palette.grey.white}",
+        "$deprecated": "Use the text-on-* token named after the surface."
       },
       "medium": {
         "$value": "{palette.grey.40}"
@@ -115,7 +117,8 @@
         "$value": "{palette.brand.40}"
       },
       "brand-inverted": {
-        "$value": "{palette.grey.white}"
+        "$value": "{palette.grey.white}",
+        "$deprecated": "Use text-on-brand."
       },
       "negative": {
         "$value": "{palette.red.40}"
@@ -159,13 +162,15 @@
         "$value": "{palette.grey.0}"
       },
       "default-fixed": {
-        "$value": "{palette.grey.0}"
+        "$value": "{palette.grey.0}",
+        "$deprecated": "Use the icon-on-* token named after the surface."
       },
       "default-disabled": {
         "$value": "{palette.grey.60}"
       },
       "default-inverted": {
-        "$value": "{palette.grey.white}"
+        "$value": "{palette.grey.white}",
+        "$deprecated": "Use the icon-on-* token named after the surface."
       },
       "medium": {
         "$value": "{palette.grey.40}"
@@ -183,7 +188,8 @@
         "$value": "{palette.brand.40}"
       },
       "brand-inverted": {
-        "$value": "{palette.grey.white}"
+        "$value": "{palette.grey.white}",
+        "$deprecated": "Use icon-on-brand."
       },
       "negative": {
         "$value": "{palette.red.40}"

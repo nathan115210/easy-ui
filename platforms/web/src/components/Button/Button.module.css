@@ -20,8 +20,9 @@
   align-items: center;
   justify-content: center;
   gap: var(--easy-space-s);
-  max-inline-size: var(--easy-button-max-width);
+  max-inline-size: min(100%, var(--easy-button-max-width));
   min-block-size: var(--easy-button-min-height);
+  padding-block: var(--easy-space-xs);
   padding-inline: var(--easy-button-padding-inline);
   border: var(--easy-size-border-width-default) solid var(--easy-button-border);
   border-radius: var(--easy-button-radius);
@@ -47,9 +48,8 @@
 }
 
 .label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  min-inline-size: 0;
+  overflow-wrap: break-word;
 }
 
 .icon {
@@ -87,7 +87,7 @@
 
 /* Full width fills its container (e.g. a 480px form); the 343px cap applies to intrinsic buttons only. */
 .full-width {
-  --easy-button-max-width: none;
+  --easy-button-max-width: 100%;
 
   inline-size: 100%;
 }
@@ -158,6 +158,7 @@
   border-block-start-color: var(--easy-color-background-default);
   border-radius: var(--easy-radius-rounded);
   animation: spin var(--easy-motion-duration-slow) linear infinite;
+  forced-color-adjust: none; /* forced colors would fill the gap that shows the rotation */
 }
 
 @keyframes spin {

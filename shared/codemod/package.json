@@ -1,5 +1,5 @@
 {
-  "name": "@easy-ui/codemod",
+  "name": "@nathan115210/codemod",
   "version": "0.1.0",
   "description": "Automated migrations for Easy Design System breaking and deprecating changes (jscodeshift).",
   "license": "UNLICENSED",

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, Button, Card, Divider, TextField } from '@easy-ui/web';
+import { Badge, Button, Card, Divider, TextField } from '@nathan115210/web';
 import { ClockIcon, LeafIcon } from '../icons';
 
 const meals = [
@@ -35,9 +35,10 @@ function MealList() {
       <h1 className="easy-text-heading-large" style={{ margin: 0 }}>
         Today&apos;s menu
       </h1>
-      <div className="easy-grid">
+      {/* role="list": Safari drops list semantics when the bullets are removed. */}
+      <ul role="list" className="easy-grid" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
         {meals.map((meal) => (
-          <div key={meal.name} className="easy-col-span-12 easy-col-m-span-6 easy-col-xl-span-4">
+          <li key={meal.name} className="easy-col-span-12 easy-col-m-span-6 easy-col-xl-span-4">
             <Card surface="interactive" href={`#${meal.name}`}>
               <span className="easy-stack easy-gap-xs">
                 <span
@@ -61,9 +62,9 @@ function MealList() {
                 <span className="easy-text-body-medium-strong">{meal.price} kr</span>
               </span>
             </Card>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </main>
   );
 }

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { breakpoints, radius, space } from '@easy-ui/tokens';
+import { breakpoints, radius, space } from '@nathan115210/tokens';
 
 function Spacing() {
   return (

@@ -1,10 +1,22 @@
-import type { EasyTheme } from '@easy-ui/tokens/native';
+import type { EasyTheme } from '@nathan115210/tokens/native';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useStyles } from '../../theme/useStyles';
 import type { ButtonProps, ButtonSize, ButtonVariant } from './Button.types';
 
-const HEIGHT: Record<ButtonSize, number> = { small: 32, medium: 44, large: 52 };
+const minHeight = ({ size, space }: EasyTheme): Record<ButtonSize, number> => ({
+  small: space.xxl,
+  medium: size.touchTarget,
+  large: size.touchTarget + space.s,
+});
+
+/** A loading button swallows every press. */
+const NO_PRESS = {
+  onPress: undefined,
+  onPressIn: undefined,
+  onPressOut: undefined,
+  onLongPress: undefined,
+};
 
 function palette(theme: EasyTheme, variant: ButtonVariant) {
   const { background, text, border } = theme.color;
@@ -52,12 +64,13 @@ const createStyles = (theme: EasyTheme) =>
       justifyContent: 'center',
       gap: theme.space.s,
       maxWidth: theme.size.buttonMaxWidth,
+      paddingVertical: theme.space.xs,
       borderWidth: theme.size.borderWidthDefault,
       borderRadius: theme.radius.default,
     },
     fullWidth: { alignSelf: 'stretch', width: '100%' },
-    label: { ...theme.typography.bodyMediumStrong },
-    labelSmall: { ...theme.typography.bodySmallStrong },
+    label: { ...theme.typography.bodyMediumStrong, flexShrink: 1, textAlign: 'center' },
+    labelSmall: { ...theme.typography.bodySmallStrong, flexShrink: 1, textAlign: 'center' },
     focused: {
       outlineWidth: theme.focus.ringWidth,
       outlineOffset: theme.focus.ringOffset,
@@ -81,7 +94,6 @@ export function Button({
   leadingIcon,
   trailingIcon,
   children,
-  onPress,
   onFocus,
   onBlur,
   accessibilityLabel,
@@ -90,8 +102,7 @@ export function Button({
   const { theme, styles } = useStyles(createStyles);
   const [focused, setFocused] = useState(false);
   const colors = palette(theme, variant);
-  const inactive = disabled || loading;
-  const height = HEIGHT[size];
+  const height = minHeight(theme)[size];
   // Small buttons keep a 44pt touch target through hitSlop.
   const slop = Math.max(0, (theme.size.touchTarget - height) / 2);
   const fg = disabled ? theme.color.text.defaultDisabled : colors.fg;
@@ -99,12 +110,13 @@ export function Button({
   return (
     <Pressable
       {...rest}
+      {...(loading && NO_PRESS)}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? children}
-      accessibilityState={{ disabled: inactive, busy: loading }}
-      disabled={inactive}
+      accessibilityState={{ disabled: disabled || loading, busy: loading }}
+      // Not set while loading: a natively disabled view loses keyboard focus, and false would reset the state above.
+      disabled={disabled || undefined}
       hitSlop={slop}
-      onPress={onPress}
       onFocus={(event) => {
         setFocused(true);
         onFocus?.(event);
@@ -123,14 +135,14 @@ export function Button({
             ? variant === 'ghost'
               ? theme.color.background.default
               : theme.color.background.defaultDisabled
-            : pressed
+            : pressed && !loading
               ? colors.bgPressed
               : colors.bg,
           borderColor: disabled
             ? variant === 'ghost'
               ? theme.color.background.default
               : theme.color.background.defaultDisabled
-            : pressed
+            : pressed && !loading
               ? colors.borderPressed
               : colors.border,
         },
@@ -151,10 +163,7 @@ export function Button({
           </View>
         )
       )}
-      <Text
-        style={[size === 'small' ? styles.labelSmall : styles.label, { color: fg }]}
-        numberOfLines={1}
-      >
+      <Text style={[size === 'small' ? styles.labelSmall : styles.label, { color: fg }]}>
         {children}
       </Text>
       {trailingIcon && !loading && (

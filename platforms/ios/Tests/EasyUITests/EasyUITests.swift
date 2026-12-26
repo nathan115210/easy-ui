@@ -135,10 +135,35 @@ struct ComponentTests {
         #expect(renders(EasyButton("Paying", isLoading: true) {}.disabled(true)))
     }
 
+    func size(_ view: some View) throws -> CGSize {
+        let image = try #require(ImageRenderer(content: view).cgImage)
+        return CGSize(width: image.width, height: image.height)
+    }
+
+    @Test func buttonHugsShortLabelsAndWrapsLongOnes() throws {
+        let short = try size(EasyButton("Pay") {})
+        #expect(short.width < 100)
+        #expect(short.height == EasySizing.touchTarget)
+        #expect(try size(EasyButton("Pay", size: .large) {}).height == 52)
+
+        let long = try size(EasyButton("Place order for pickup at Storgatan 1 at 12:30 · 353 kr") {})
+        #expect(long.width <= EasySizing.buttonMaxWidth)
+        #expect(long.height > EasySizing.touchTarget)
+
+        #expect(try size(EasyButton("Pay", fullWidth: true) {}.frame(width: 400)).width == 400)
+    }
+
     @Test func textFieldBuildsAccessibilityHint() {
         let field = EasyTextField("Email", text: .constant(""), hint: "For receipts", error: "Invalid")
         #expect(field.accessibilityHintText == "For receipts. Error: Invalid")
         #expect(renders(field))
+    }
+
+    @Test func textFieldAssistiveWordsCanBeTranslated() {
+        let field = EasyTextField("Namn", text: .constant(""), error: "Tomt", isRequired: true,
+                                  requiredLabel: "obligatoriskt", errorLabel: "Fel")
+        #expect(field.accessibilityLabelText == "Namn, obligatoriskt")
+        #expect(field.accessibilityHintText == "Fel: Tomt")
     }
 
     @Test func badgeCardDividerRender() {
@@ -146,8 +171,10 @@ struct ComponentTests {
             #expect(renders(EasyBadge("Label", tone: tone, emphasis: .bold)))
         }
         for surface in EasyCardSurface.allCases {
-            #expect(renders(EasyCard(surface: surface, action: {}) { Text("Card") }))
+            #expect(renders(EasyCard(surface: surface) { Text("Card") }))
         }
+        #expect(renders(EasyCard(action: {}) { Text("Card") }))
+        #expect(renders(EasyCard(action: {}) { Text("Card") }.disabled(true)))
         #expect(renders(EasyDivider(orientation: .vertical, tone: .default).frame(height: 24)))
     }
 

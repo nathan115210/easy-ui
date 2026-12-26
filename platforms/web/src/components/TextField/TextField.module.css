@@ -93,6 +93,11 @@
   color: var(--easy-color-text-medium);
 }
 
+/* The empty live region stays rendered, so it cancels the flex gap instead of using display: none. */
+.messages:empty {
+  margin-block-start: calc(-1 * var(--easy-space-xs));
+}
+
 .error {
   display: flex;
   align-items: flex-start;

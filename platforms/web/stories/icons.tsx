@@ -1,4 +1,4 @@
-/** Minimal 24px-grid icons for stories (stroke uses currentColor so they inherit semantic text colors). */
+/** Sample icons that @nathan115210/icons does not have (24px grid, stroked in currentColor). */
 import type { SVGProps } from 'react';
 
 const base = (props: SVGProps<SVGSVGElement>) => ({
@@ -22,13 +22,6 @@ export const PlusIcon = (p: SVGProps<SVGSVGElement>) => (
 export const ArrowRightIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}>
     <path d="M5 12h14M13 6l6 6-6 6" />
-  </svg>
-);
-
-export const SearchIcon = (p: SVGProps<SVGSVGElement>) => (
-  <svg {...base(p)}>
-    <circle cx="11" cy="11" r="7" />
-    <path d="m20 20-3.5-3.5" />
   </svg>
 );
 

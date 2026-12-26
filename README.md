@@ -8,12 +8,12 @@ React Native, SwiftUI), WCAG 2.2 AA in Light and Dark.
 Each platform is maintained on its own: open its folder and everything is there. A component exists only where it is
 needed.
 
-| Folder                                                        | Package           | For                                             |
-| ------------------------------------------------------------- | ----------------- | ----------------------------------------------- |
-| [`platforms/web/`](platforms/web/README.md)                   | `@easy-ui/web`    | React 19: Next.js, TanStack Start, Vite         |
-| [`platforms/react-native/`](platforms/react-native/README.md) | `@easy-ui/native` | Expo and bare React Native                      |
-| [`platforms/ios/`](platforms/ios/README.md)                   | `EasyUI` (Swift)  | SwiftUI, iOS 17 and macOS 14                    |
-| `shared/`                                                     | several           | Design tokens, icons, codemods and repo tooling |
+| Folder                                                        | Package                | For                                             |
+| ------------------------------------------------------------- | ---------------------- | ----------------------------------------------- |
+| [`platforms/web/`](platforms/web/README.md)                   | `@nathan115210/web`    | React 19: Next.js, TanStack Start, Vite         |
+| [`platforms/react-native/`](platforms/react-native/README.md) | `@nathan115210/native` | Expo and bare React Native                      |
+| [`platforms/ios/`](platforms/ios/README.md)                   | `EasyUI` (Swift)       | SwiftUI, iOS 17 and macOS 14                    |
+| `shared/`                                                     | several                | Design tokens, icons, codemods and repo tooling |
 
 Each package has its own version and changelog (see [Governance](docs/GOVERNANCE.md)).
 
@@ -31,7 +31,8 @@ Each package has its own version and changelog (see [Governance](docs/GOVERNANCE
 
 ## Development
 
-Requires Node 22+ and pnpm (version pinned in `package.json#packageManager`).
+Requires Node 26+ (`.nvmrc`) and pnpm (version pinned in `package.json#packageManager`). Node 26 no longer ships
+Corepack, so install pnpm once with `npm install -g pnpm`.
 
 ```bash
 pnpm install
@@ -56,4 +57,4 @@ does not have, contribute it here instead of building it locally — see the
 
 ## License
 
-Private and unlicensed (`UNLICENSED`): for use within the `easy-*` product family only.
+The source is public, but no license is granted (`UNLICENSED`): it is for use within the `easy-*` product family only.

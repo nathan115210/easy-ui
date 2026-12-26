@@ -5,17 +5,17 @@
 | 1. Local link          | Trying an unreleased `easy-ui` change | **Never**                 |
 | 2. Snapshot or release | Pull requests and production          | Released versions only    |
 
-Packages have independent versions. Link a platform package together with `@easy-ui/tokens`, which it depends on.
+Packages have independent versions. Link a platform package together with `@nathan115210/tokens`, which it depends on.
 
 ## 1. Local iteration
 
 ### npm packages (Web and React Native)
 
-`@easy-ui/web` and `@easy-ui/native` depend on `@easy-ui/tokens`. pnpm therefore needs an **`overrides` entry for it in
+`@nathan115210/web` and `@nathan115210/native` depend on `@nathan115210/tokens`. pnpm therefore needs an **`overrides` entry for it in
 both options below**; without it the install fails, because pnpm looks for it in the registry or the workspace.
 
-The examples use web; for React Native use `@easy-ui/native` and the folder `platforms/react-native`. `@easy-ui/icons`
-has no `@easy-ui` dependencies and can be linked on its own.
+The examples use web; for React Native use `@nathan115210/native` and the folder `platforms/react-native`. `@nathan115210/icons`
+has no `@nathan115210` dependencies and can be linked on its own.
 
 #### Option A — `yalc` (recommended)
 
@@ -31,7 +31,7 @@ Copies the built packages into the app instead of symlinking, which avoids the s
 2. In the Feature repo:
 
    ```bash
-   npx yalc add @easy-ui/tokens @easy-ui/web
+   npx yalc add @nathan115210/tokens @nathan115210/web
    ```
 
 3. Add the overrides to the Feature repo's `package.json` (pnpm 10; from pnpm 11, put `overrides` in
@@ -41,14 +41,14 @@ Copies the built packages into the app instead of symlinking, which avoids the s
    {
      "pnpm": {
        "overrides": {
-         "@easy-ui/tokens": "file:.yalc/@easy-ui/tokens"
+         "@nathan115210/tokens": "file:.yalc/@nathan115210/tokens"
        }
      }
    }
    ```
 
 4. After each `easy-ui` change, repeat step 1, then run `npx yalc update && pnpm install` in the Feature repo. Without
-   the `pnpm install`, `@easy-ui/web` keeps using the old `tokens`.
+   the `pnpm install`, `@nathan115210/web` keeps using the old `tokens`.
 
 Add `.yalc/` and `yalc.lock` to the Feature repo's `.gitignore`.
 
@@ -58,10 +58,10 @@ No extra tool. Run `pnpm build` in `easy-ui` first, and `pnpm install` in the Fe
 
 ```json
 {
-  "dependencies": { "@easy-ui/web": "file:../easy-ui/platforms/web" },
+  "dependencies": { "@nathan115210/web": "file:../easy-ui/platforms/web" },
   "pnpm": {
     "overrides": {
-      "@easy-ui/tokens": "file:../easy-ui/shared/tokens"
+      "@nathan115210/tokens": "file:../easy-ui/shared/tokens"
     }
   }
 }
@@ -80,7 +80,7 @@ In an Xcode project, use **Add Package Dependencies → Add Local…** and pick 
 ### Undo the link
 
 1. `npx yalc remove --all` (option A), or restore the version in `dependencies` (option B).
-2. Delete the `@easy-ui/*` overrides, or the local SwiftPM path.
+2. Delete the `@nathan115210/*` overrides, or the local SwiftPM path.
 3. Run `pnpm install` and check that `git diff` shows no local path.
 
 ## 2. Keep local links off `master`
@@ -101,7 +101,7 @@ It checks the commit, not the working tree, so an uncommitted link does not bloc
 
 ## 3. Pull requests and production
 
-> **Not available yet:** the `@easy-ui/*` packages are not published to a registry, and this repo has no publish
+> **Not available yet:** the `@nathan115210/*` packages are not published to a registry, and this repo has no publish
 > workflow. Until a registry is chosen, Feature repos can only use local links. The commands below are the target flow.
 
 ### npm packages

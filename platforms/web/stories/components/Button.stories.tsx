@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Button, buttonSizes, buttonVariants } from '@easy-ui/web';
+import { Button, buttonSizes, buttonVariants } from '@nathan115210/web';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { ArrowRightIcon, PlusIcon, TrashIcon } from '../icons';
 
@@ -72,6 +72,20 @@ export const FullWidth: Story = {
   parameters: { layout: 'padded' },
 };
 
+/** A long label wraps instead of being cut off, so an amount at its end stays readable. */
+export const LongLabel: Story = {
+  render: (args) => (
+    <div className="easy-stack easy-gap-m" style={{ inlineSize: 240 }}>
+      <Button {...args} fullWidth>
+        Place order for pickup at Storgatan 1 · 353 kr
+      </Button>
+      <Button {...args} variant="secondary" size="small" leadingIcon={<PlusIcon />}>
+        Lägg till leveransinstruktioner
+      </Button>
+    </div>
+  ),
+};
+
 export const MobileCheckout: Story = {
   tags: ['mobileOnly'],
   args: { fullWidth: true, size: 'large', children: 'Pay with card' },
@@ -83,6 +97,15 @@ export const AsChildLink: Story = {
   name: 'asChild (link)',
   render: (args) => (
     <Button {...args} asChild variant="secondary" trailingIcon={<ArrowRightIcon />}>
+      <a href="#checkout">Go to checkout</a>
+    </Button>
+  ),
+};
+
+export const AsChildDisabled: Story = {
+  name: 'asChild (disabled link)',
+  render: (args) => (
+    <Button {...args} asChild disabled>
       <a href="#checkout">Go to checkout</a>
     </Button>
   ),

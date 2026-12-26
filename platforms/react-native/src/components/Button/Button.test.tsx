@@ -1,5 +1,5 @@
-import { darkTheme, lightTheme } from '@easy-ui/tokens/native';
-import { fireEvent, screen } from '@testing-library/react-native';
+import { darkTheme, lightTheme } from '@nathan115210/tokens/native';
+import { fireEvent, screen, userEvent } from '@testing-library/react-native';
 import { renderWithTheme } from '../../test-utils';
 import { Button } from './Button';
 import { buttonVariants } from './Button.types';
@@ -30,18 +30,32 @@ describe('Button (native)', () => {
     expect(onPress).not.toHaveBeenCalled();
   });
 
-  it('announces busy while loading and shows a spinner', async () => {
+  it('announces busy while loading, ignores presses and stays focusable', async () => {
     const onPress = jest.fn();
+    const onLongPress = jest.fn();
+    const onFocus = jest.fn();
     await renderWithTheme(
-      <Button loading onPress={onPress}>
+      <Button loading onPress={onPress} onLongPress={onLongPress} onFocus={onFocus}>
         Pay
       </Button>,
     );
     const button = screen.getByRole('button');
     expect(button).toBeBusy();
+    expect(button).toBeDisabled();
+    expect(button).toHaveProp('focusable', true);
     expect(screen.getByTestId('easy-button-spinner')).toBeOnTheScreen();
-    await fireEvent.press(button);
+    // userEvent goes through the native responder; fireEvent would call the props of <Button> itself.
+    await userEvent.press(button);
+    await userEvent.longPress(button);
     expect(onPress).not.toHaveBeenCalled();
+    expect(onLongPress).not.toHaveBeenCalled();
+    await fireEvent(button, 'focus');
+    expect(onFocus).toHaveBeenCalledTimes(1);
+  });
+
+  it('lets a long label wrap', async () => {
+    await renderWithTheme(<Button>Place order for pickup · 353 kr</Button>);
+    expect(screen.getByText(/353 kr/)).not.toHaveProp('numberOfLines', 1);
   });
 
   it.each(buttonVariants)('renders the %s variant', async (variant) => {

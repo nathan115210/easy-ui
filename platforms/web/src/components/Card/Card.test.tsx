@@ -45,6 +45,21 @@ describe('Card', () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps asChild={false} out of the DOM', () => {
+    render(
+      <>
+        <Card surface="interactive" asChild={false} href="/a">
+          Link
+        </Card>
+        <Card surface="interactive" asChild={false} onClick={() => {}}>
+          Button
+        </Card>
+      </>,
+    );
+    expect(screen.getByRole('link').getAttributeNames()).not.toContain('aschild');
+    expect(screen.getByRole('button').getAttributeNames()).not.toContain('aschild');
+  });
+
   it('renders static surfaces on the server', () => {
     expect(renderToString(<Card surface="elevated">x</Card>)).toContain('easy-card--elevated');
   });

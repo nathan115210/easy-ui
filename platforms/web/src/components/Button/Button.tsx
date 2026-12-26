@@ -1,15 +1,9 @@
 'use client';
 
-import {
-  cloneElement,
-  isValidElement,
-  type MouseEvent,
-  type ReactElement,
-  type ReactNode,
-} from 'react';
+import { cloneElement, type HTMLAttributes, type MouseEvent, type ReactNode } from 'react';
 import { t } from '../../labels/index.js';
 import { cx } from '../../utils/cx.js';
-import { Slot } from '../../utils/Slot.js';
+import { onlyElement, Slot } from '../../utils/Slot.js';
 import styles from './Button.module.css';
 import type { ButtonProps } from './Button.types.js';
 
@@ -32,13 +26,9 @@ export function Button({
   ...rest
 }: ButtonProps) {
   // aria-disabled (not `disabled`) keeps a loading button focusable so the busy state is announced.
-  const blocked = loading || (asChild && disabled);
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
-    if (blocked) {
-      event.preventDefault();
-      return;
-    }
-    onClick?.(event);
+    if (loading) event.preventDefault();
+    else onClick?.(event);
   };
 
   const classes = cx(
@@ -72,22 +62,29 @@ export function Button({
   );
 
   if (asChild) {
-    if (!isValidElement(children)) {
-      throw new Error(
-        'Easy Design System: <Button asChild> expects exactly one React element child.',
-      );
-    }
-    const child = children as ReactElement<{ children?: ReactNode }>;
+    const child = onlyElement<HTMLAttributes<HTMLElement>>(children);
+    const blocked = loading || disabled;
+    // Replaces the child's own handlers: a router link would otherwise navigate before the button can stop it.
+    const block = (event: MouseEvent) => {
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    const blockedProps = blocked && {
+      onClick: block,
+      onAuxClick: block,
+      // A loading button keeps focus so the busy state is announced.
+      ...(!loading && { tabIndex: -1 }),
+    };
     return (
-      <Slot
+      <Slot<HTMLButtonElement>
         {...rest}
-        ref={ref as never}
+        ref={ref}
         aria-disabled={blocked || undefined}
         aria-busy={loading || undefined}
-        onClick={handleClick as never}
+        onClick={onClick}
         className={classes}
       >
-        {cloneElement(child, undefined, content(child.props.children))}
+        {cloneElement(child, blockedProps || undefined, content(child.props.children))}
       </Slot>
     );
   }

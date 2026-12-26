@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { TextField } from '@easy-ui/web';
+import { SearchIcon } from '@nathan115210/icons/react';
+import { TextField } from '@nathan115210/web';
 import { useState } from 'react';
 import { expect, userEvent, within } from 'storybook/test';
-import { SearchIcon } from '../icons';
 
 const meta = {
   title: 'Components/TextField',
@@ -37,8 +37,9 @@ export const Required: Story = {
 export const Disabled: Story = { args: { disabled: true, defaultValue: 'Storgatan 1' } };
 export const WithSlots: Story = {
   args: {
-    label: 'Search meals',
-    placeholder: 'Salmon, lingonberry…',
+    label: 'Maximum price (SEK)',
+    placeholder: '150',
+    inputMode: 'numeric',
     leading: <SearchIcon />,
     trailing: <span>SEK</span>,
   },

@@ -1,4 +1,4 @@
-import { Divider, dividerOrientations, dividerTones, useTheme } from '@easy-ui/native';
+import { Divider, dividerOrientations, dividerTones, useTheme } from '@nathan115210/native';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Text, View } from 'react-native';
 

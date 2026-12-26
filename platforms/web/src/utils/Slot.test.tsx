@@ -41,8 +41,52 @@ describe('Slot', () => {
     expect(calls).toEqual(['child']);
   });
 
-  it('rejects anything but one element', () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-    expect(() => render(<Slot>text</Slot>)).toThrow(/exactly one React element/);
+  it('ignores child props that are explicitly undefined', () => {
+    render(
+      <Slot tabIndex={-1} aria-disabled title="slot">
+        <a href="/a" tabIndex={undefined} aria-disabled={undefined} title="child">
+          A
+        </a>
+      </Slot>,
+    );
+    const link = screen.getByRole('link', { name: 'A' });
+    expect(link).toHaveAttribute('tabindex', '-1');
+    expect(link).toHaveAttribute('aria-disabled', 'true');
+    expect(link).toHaveAttribute('title', 'child');
+  });
+
+  it('does not re-attach unchanged refs when it renders again', () => {
+    const slotRef = vi.fn();
+    const childRef = vi.fn();
+    const element = () => (
+      <Slot ref={slotRef}>
+        <a href="/a" ref={childRef}>
+          A
+        </a>
+      </Slot>
+    );
+    const { rerender } = render(element());
+    rerender(element());
+    expect(slotRef).toHaveBeenCalledTimes(1);
+    expect(childRef).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['text', 'text'],
+    ['nothing', undefined],
+    ['two elements', [<i key="1" />, <i key="2" />]],
+    [
+      'a fragment',
+      <>
+        <a href="/a">A</a>
+      </>,
+    ],
+  ])('rejects %s', (_, children) => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      expect(() => render(<Slot>{children}</Slot>)).toThrow(/exactly one React element/);
+    } finally {
+      spy.mockRestore();
+    }
   });
 });

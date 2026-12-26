@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { test as base, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -58,4 +58,57 @@ export async function waitForStory(page: Page): Promise<string> {
     { timeout: 20_000 },
   );
   return (await handle.jsonValue()) as string;
+}
+
+interface Channel {
+  on(event: string, listener: (payload: { storyId: string }) => void): void;
+  off(event: string, listener: (payload: { storyId: string }) => void): void;
+  emit(event: string, payload: object): void;
+}
+
+let sharedPage: Page | undefined;
+let shown: string | undefined;
+
+/** `storyPage` is one page per worker, so a run loads the Storybook bundle once instead of once per test. */
+export const test = base.extend<{ storyPage: Page }>({
+  storyPage: async ({ browser }, provide) => {
+    sharedPage ??= await (await browser.newContext()).newPage();
+    await provide(sharedPage);
+  },
+});
+
+/** Shows a story in `storyPage`: a page load the first time, then a remount inside the loaded Storybook. */
+export async function showStory(page: Page, id: string, theme: Theme): Promise<void> {
+  const previous = shown;
+  shown = undefined; // a story that fails to render makes the next one start from a fresh page load
+  if (previous) {
+    await page.evaluate(
+      async ({ previous, id, theme }) => {
+        const channel = (window as unknown as { __STORYBOOK_ADDONS_CHANNEL__: Channel })
+          .__STORYBOOK_ADDONS_CHANNEL__;
+        const emitAndWait = (storyId: string, event: string, payload: object) =>
+          new Promise<void>((resolve) => {
+            const onFinished = (finished: { storyId: string }) => {
+              if (finished.storyId !== storyId) return;
+              channel.off('storyFinished', onFinished);
+              resolve();
+            };
+            channel.on('storyFinished', onFinished);
+            channel.emit(event, payload);
+          });
+        await emitAndWait(previous, 'updateGlobals', { globals: { theme } });
+        if (previous === id) await emitAndWait(id, 'forceRemount', { storyId: id });
+        else await emitAndWait(id, 'setCurrentStory', { storyId: id, viewMode: 'story' });
+      },
+      { previous, id, theme },
+    );
+  } else {
+    await page.goto(storyUrl(id, theme));
+  }
+  await page.waitForSelector('#storybook-root > *', { state: 'attached' });
+  const phase = await waitForStory(page);
+  if (phase === 'errored' || phase === 'aborted')
+    throw new Error(`Story "${id}" ended in "${phase}"`);
+  await page.evaluate(() => document.fonts.ready);
+  shown = id;
 }

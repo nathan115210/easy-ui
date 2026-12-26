@@ -5,7 +5,7 @@ Authoritative rules for any AI agent or human doing UI/UX work in a **Feature** 
 Read this file before touching UI. It is the only Easy Design System document a Feature task needs up front; open the
 guides it links to only when a step calls for them.
 
-Dependency direction is one way: **Feature → Core**. Feature repos consume `@easy-ui/*` and `EasyUI`; Core never
+Dependency direction is one way: **Feature → Core**. Feature repos consume `@nathan115210/*` and `EasyUI`; Core never
 knows about Feature repos.
 
 ---
@@ -48,7 +48,7 @@ If the request itself is vague, converge first (§8).
 
 ```tsx
 // app/layout.tsx (Next.js) or src/routes/__root.tsx (TanStack Start)
-import '@easy-ui/web/styles.css'; // once, before app CSS
+import '@nathan115210/web/styles.css'; // once, before app CSS
 import './app.css'; // app CSS: unlayered, so it wins over @layer easy.*
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -60,12 +60,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-- **CSS order**: `@easy-ui/web/styles.css` declares `@layer easy.reset, easy.tokens, easy.components, easy.utilities;`.
+- **CSS order**: `@nathan115210/web/styles.css` declares `@layer easy.reset, easy.tokens, easy.components, easy.utilities;`.
   If the app also uses layers (e.g. Tailwind v4), declare the order once: `@layer easy, base, components, utilities;`
   so app layers come after `easy`.
 - **Imports**: prefer subpaths in server components for minimal bundles:
-  `import { Badge } from '@easy-ui/web/badge'`. `Button` and `TextField` are `'use client'` leaves; `Badge`, `Card`
-  (static), `Divider` render on the server.
+  `import { Badge } from '@nathan115210/web/badge'`. Only `Button` is a `'use client'` leaf. `Badge`, `Card`, `Divider`
+  and `TextField` render on the server; passing `onChange` or `onClick` makes your own component the client boundary.
+- **Font**: load Inter in the app (`next/font` or `@fontsource/inter`). `--easy-font-family-base` falls back to
+  `Inter Fallback`, Arial with Inter's metrics, so text does not shift when Inter arrives.
+- **First paint** (optional, SSR): inline `@nathan115210/tokens/web/tokens-critical.css` in a `<style>` in `<head>`. It
+  holds only the page background, text color and font, so the page does not flash before `styles.css` loads.
+- **Language**: pass `locale` to `Button` and `TextField` (`<TextField locale="sv" …>`). They render screen-reader text
+  ("Loading", "Error") and fall back to English. On React Native use `requiredLabel` / `errorLabel`; in SwiftUI also
+  `loadingLabel`.
+- **Units**: write a unit in `label` or `hint` ("Maximum price (SEK)"), even when `trailing` shows it. Screen readers do
+  not connect the slots to the input. This applies on every platform.
+- **Long lists**: `.easy-cv-auto` on each item skips layout and paint while it is off screen; set `--easy-cv-size` to the
+  usual item height.
 - **Links**: `asChild` renders Easy styling on your router's link — never wrap a `<button>` in `<a>`:
 
   ```tsx
@@ -74,8 +85,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   <Card surface="interactive" asChild><Link href={`/meals/${id}`}>…</Link></Card>
   ```
 
-- **Dark mode**: `easy-enable-dark-mode` (follow OS) or `data-theme="dark"` / `"light"` on any subtree.
-- **Icons**: `import { CheckIcon } from '@easy-ui/icons/react'` (tree-shakeable, `currentColor`).
+- **Dark mode**: `easy-enable-dark-mode` (follow OS) or `data-theme="dark"` / `"light"` on any subtree. Colors use CSS
+  `light-dark()`, so do not set `color-scheme` yourself.
+- **Icons**: `import { CheckIcon } from '@nathan115210/icons/react'` (tree-shakeable, `currentColor`).
 - **Local tuning** uses Tier 3 variables only, set on the component itself (`<Button className="checkout-cta">`).
   They are declared on the component's root, so setting them on a parent element has no effect:
 
@@ -88,10 +100,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   Available: `--easy-button-{bg,fg,border}[-hover]`, `--easy-button-{radius,min-height,padding-inline,max-width}`,
   `--easy-card-{bg,fg,border,radius,shadow,shadow-hover,padding}`.
 
+**Page-level accessibility** — components cannot do this for you:
+
+- [ ] `lang` on `<html>` matches the content; mark a passage in another language with its own `lang`.
+- [ ] A skip link to `<main id="main">` is the first focusable element.
+- [ ] One `<main>` and one `<h1>` per page; `<header>`, `<nav>` and `<footer>` as landmarks; no skipped heading levels.
+- [ ] Repeated items (menu, search results, orders) are a `<ul>` with `<li>`, so screen readers announce the count.
+
 ## 3. React Native — Expo and bare
 
 ```tsx
-import { ThemeProvider, Button, Card, Badge } from '@easy-ui/native';
+import { ThemeProvider, Button, Card, Badge } from '@nathan115210/native';
 
 export default function App() {
   return (
@@ -105,8 +124,8 @@ export default function App() {
 
 - Custom styles: `const theme = useTheme();` then `theme.color.background.elevated`, `theme.space.l`,
   `theme.typography.bodyMedium`. Never hardcode values.
-- Icons: `import { CheckIcon } from '@easy-ui/icons/native'` (requires `react-native-svg`, included in Expo SDKs;
-  bare apps install it once). `@easy-ui/native` itself has no native dependencies.
+- Icons: `import { CheckIcon } from '@nathan115210/icons/native'` (requires `react-native-svg`, included in Expo SDKs;
+  bare apps install it once). `@nathan115210/native` itself has no native dependencies.
 
 ## 4. SwiftUI
 
@@ -141,8 +160,8 @@ Pick the surface first, then the foreground named `on-<surface>`. Never mix pair
 | Links on any surface                 | `text-brand` → hover `text-brand-hover`                                   | Navigation                      |
 | Inputs                               | `border-default` → `-hover` → `-focus`; error `border-negative`           | Forms                           |
 
-`text-brand-inverted`, `text-default-inverted` and `text-default-fixed` still exist for compatibility; new code uses
-`text-on-*`.
+`text-brand-inverted`, `text-default-inverted` and `text-default-fixed` (and the `icon-*` ones) are deprecated: editors
+and Xcode mark them. Use `text-on-*` / `icon-on-*`.
 
 **Brand and density** are not runtime switches today: products share the Easy palette, and a rebrand changes Tier 1
 in Core. If a product needs its own brand palette or a compact density (e.g. a POS terminal), request it through §6
@@ -154,7 +173,7 @@ Run the gate in "Start here" first, then follow the matching case.
 
 ### Case A — product-specific composition → stay in the Feature repo
 
-Compose `@easy-ui/*` components and semantic tokens locally (an order summary layout, a meal tile with business rules).
+Compose `@nathan115210/*` components and semantic tokens locally (an order summary layout, a meal tile with business rules).
 Do not add anything to `easy-ui`.
 
 ### Case B — the component exists but lacks a reusable prop, variant or state → Core PR
@@ -200,7 +219,7 @@ in every case.
 ## 7. Upgrades
 
 Follow `docs/GOVERNANCE.md` in easy-ui: read the changeset notes, run the listed codemod
-(`npx @easy-ui/codemod <transform> src`), fix deprecation warnings before the next major.
+(`node ~/dev/easy-ui/shared/codemod/bin/cli.js <transform> src`), fix deprecation warnings before the next major.
 
 ## 8. Low-token design loop
 

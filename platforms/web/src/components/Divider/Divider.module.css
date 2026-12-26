@@ -1,3 +1,4 @@
+/* Drawn as a border, because forced colors (Windows High Contrast) remove backgrounds. */
 .root {
   flex-shrink: 0;
   margin: 0;
@@ -6,19 +7,19 @@
 
 .horizontal {
   inline-size: 100%;
-  block-size: var(--easy-size-border-width-default);
+  border-block-start: var(--easy-size-border-width-default) solid;
 }
 
 .vertical {
   align-self: stretch;
-  inline-size: var(--easy-size-border-width-default);
+  border-inline-start: var(--easy-size-border-width-default) solid;
   min-block-size: var(--easy-space-l);
 }
 
 .subtle {
-  background-color: var(--easy-color-border-medium);
+  border-color: var(--easy-color-border-medium);
 }
 
 .default {
-  background-color: var(--easy-color-border-default);
+  border-color: var(--easy-color-border-default);
 }

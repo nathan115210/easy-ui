@@ -1,5 +1,5 @@
 {
-  "name": "@easy-ui/tokens",
+  "name": "@nathan115210/tokens",
   "version": "0.1.0",
   "description": "Easy Design System tokens (W3C DTCG) compiled for Web, React Native and SwiftUI.",
   "license": "UNLICENSED",
@@ -34,10 +34,13 @@
   "scripts": {
     "build": "node build.mjs",
     "watch": "node --watch-path=src build.mjs",
+    "test": "node --test",
+    "typecheck": "tsc -p tsconfig.json",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
-    "check:exports": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./web/tokens.css ./web/tokens-critical.css"
+    "check:exports": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./web/tokens.css ./web/tokens-critical.css && size-limit"
   },
   "devDependencies": {
+    "@typescript/native": "catalog:",
     "style-dictionary": "^5.8.1"
   }
 }

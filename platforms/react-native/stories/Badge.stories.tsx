@@ -1,4 +1,4 @@
-import { Badge, badgeEmphases, badgeTones, useTheme } from '@easy-ui/native';
+import { Badge, badgeEmphases, badgeTones, useTheme } from '@nathan115210/native';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { View } from 'react-native';
 import { LeafIcon } from './icons';
@@ -31,6 +31,14 @@ export const AllTones: Story = {
           ))}
         </View>
       ))}
+    </View>
+  ),
+};
+
+export const LongLabel: Story = {
+  render: () => (
+    <View style={{ width: 200 }}>
+      <Badge tone="warning">Contains nuts, sesame and traces of shellfish</Badge>
     </View>
   ),
 };

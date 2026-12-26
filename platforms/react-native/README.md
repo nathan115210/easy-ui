@@ -1,11 +1,11 @@
-# @easy-ui/native
+# @nathan115210/native
 
 React Native components for Expo and bare React Native 0.79 or later. Pure JS/TS, so no native rebuild.
 
 ## Use
 
 ```tsx
-import { Button, ThemeProvider } from '@easy-ui/native';
+import { Button, ThemeProvider } from '@nathan115210/native';
 
 export const App = () => (
   <ThemeProvider mode="system">
@@ -18,7 +18,9 @@ export const App = () => (
 
 - **Dark mode**: `mode` is `system`, `light` or `dark`.
 - **Custom styles**: `const theme = useTheme()`, then `theme.color.background.elevated`, `theme.space.l`.
-- **Icons**: `import { CheckIcon } from '@easy-ui/icons/native'` (needs `react-native-svg`).
+- **Icons**: `import { CheckIcon } from '@nathan115210/icons/native'` (needs `react-native-svg`). Metro does not remove
+  unused icons; import `'@nathan115210/icons/native/check'` to bundle only that one.
+- **Translations**: `TextField` takes `requiredLabel` and `errorLabel` for screen readers (English by default).
 
 ## Develop
 
