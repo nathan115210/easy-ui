@@ -1,3 +1,4 @@
+import type { Ref } from 'react';
 import { cx } from '../../utils/cx.js';
 import { Slot } from '../../utils/Slot.js';
 import styles from './Card.module.css';
@@ -36,7 +37,7 @@ export function Card(props: CardProps) {
   }
 
   if (isLink(props)) {
-    const { surface, padding, className, children, ref, ...rest } = props;
+    const { surface, padding, className, children, ref, asChild, ...rest } = props;
     return (
       <a {...rest} ref={ref} className={classes(surface, padding, className)}>
         {children}
@@ -45,7 +46,7 @@ export function Card(props: CardProps) {
   }
 
   if (isButton(props)) {
-    const { surface, padding, className, children, ref, ...rest } = props;
+    const { surface, padding, className, children, ref, asChild, ...rest } = props;
     return (
       <button {...rest} ref={ref} type="button" className={classes(surface, padding, className)}>
         {children}
@@ -63,7 +64,11 @@ export function Card(props: CardProps) {
     ...rest
   } = props as CardStaticProps;
   return (
-    <Element {...rest} ref={ref as never} className={classes(surface, padding, className)}>
+    <Element
+      {...rest}
+      ref={ref as Ref<HTMLDivElement & HTMLLIElement>}
+      className={classes(surface, padding, className)}
+    >
       {children}
     </Element>
   );

@@ -60,14 +60,26 @@
   text-align: start;
   text-decoration: none;
   cursor: pointer;
-  transition-property: box-shadow, background-color;
+  transition-property: background-color;
   transition-duration: var(--easy-motion-duration-fast);
   transition-timing-function: var(--easy-motion-easing-ease-out);
 }
 
+/* The hover shadow fades in through opacity, which the compositor animates without repainting the card. */
+.interactive::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--easy-size-border-width-default));
+  border-radius: inherit;
+  box-shadow: var(--easy-card-shadow-hover);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--easy-motion-duration-fast) var(--easy-motion-easing-ease-out);
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .interactive:hover {
-    box-shadow: var(--easy-card-shadow-hover);
+  .interactive:hover::after {
+    opacity: 1;
   }
 }
 

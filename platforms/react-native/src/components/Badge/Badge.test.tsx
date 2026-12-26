@@ -1,4 +1,4 @@
-import { darkTheme, lightTheme } from '@easy-ui/tokens/native';
+import { darkTheme, lightTheme } from '@nathan115210/tokens/native';
 import { screen } from '@testing-library/react-native';
 import { renderWithTheme } from '../../test-utils';
 import { Badge, badgeColors } from './Badge';

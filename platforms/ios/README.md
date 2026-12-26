@@ -16,7 +16,7 @@ EasyButton("Save", variant: .primary) { save() }
 Text("Today").easyTextStyle(.headingLarge).foregroundStyle(EasyColor.textDefault)
 ```
 
-Colors follow Light and Dark automatically.
+Colors follow Light and Dark automatically. A card with an `action` is a button: `EasyCard(action: open) { … }`.
 
 ## Develop
 

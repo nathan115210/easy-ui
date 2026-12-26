@@ -1,8 +1,9 @@
-import { darkTheme, lightTheme } from '@easy-ui/tokens/native';
+import { darkTheme, lightTheme } from '@nathan115210/tokens/native';
 import { fireEvent, screen } from '@testing-library/react-native';
 import { Text } from 'react-native';
 import { renderWithTheme } from '../../test-utils';
 import { Card } from './Card';
+import type { CardProps } from './Card.types';
 
 describe('Card (native)', () => {
   it('renders a base surface', async () => {
@@ -36,6 +37,28 @@ describe('Card (native)', () => {
     );
     await fireEvent.press(screen.getByRole('button', { name: 'Salmon bowl' }));
     expect(onPress).toHaveBeenCalledTimes(1);
+  });
+
+  it('forwards onFocus and onBlur and shows the focus ring', async () => {
+    const onFocus = jest.fn();
+    const onBlur = jest.fn();
+    await renderWithTheme(
+      <Card surface="interactive" onPress={jest.fn()} onFocus={onFocus} onBlur={onBlur} />,
+    );
+    const card = screen.getByRole('button');
+    await fireEvent(card, 'focus');
+    expect(onFocus).toHaveBeenCalledTimes(1);
+    expect(card).toHaveStyle({ outlineColor: lightTheme.color.border.defaultFocus });
+    await fireEvent(card, 'blur');
+    expect(onBlur).toHaveBeenCalledTimes(1);
+  });
+
+  it('requires onPress for interactive cards and rejects it on static ones', () => {
+    // @ts-expect-error interactive needs onPress
+    const missing: CardProps = { surface: 'interactive' };
+    // @ts-expect-error a static card would drop onPress
+    const ignored: CardProps = { surface: 'base', onPress: jest.fn() };
+    expect([missing, ignored]).toHaveLength(2);
   });
 
   it('supports a link role and disabled state', async () => {

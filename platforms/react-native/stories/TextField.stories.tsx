@@ -1,8 +1,8 @@
-import { TextField, useTheme } from '@easy-ui/native';
+import { SearchIcon } from '@nathan115210/icons/react';
+import { TextField, useTheme } from '@nathan115210/native';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Text } from 'react-native';
 import { expect, userEvent, within } from 'storybook/test';
-import { SearchIcon } from './icons';
 
 const meta = {
   title: 'Components/TextField',
@@ -38,14 +38,14 @@ function SlotsExample(args: React.ComponentProps<typeof TextField>) {
   return (
     <TextField
       {...args}
-      leading={<SearchIcon width={20} color={color.icon.medium} />}
+      leading={<SearchIcon size={20} color={color.icon.medium} />}
       trailing={<Text style={[typography.bodyMedium, { color: color.text.medium }]}>SEK</Text>}
     />
   );
 }
 
 export const WithSlots: Story = {
-  args: { label: 'Search meals', placeholder: 'Salmon, lingonberry…' },
+  args: { label: 'Maximum price (SEK)', placeholder: '150', inputMode: 'numeric' },
   render: (args) => <SlotsExample {...args} />,
 };
 

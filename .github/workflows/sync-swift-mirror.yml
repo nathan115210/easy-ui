@@ -7,11 +7,49 @@ on:
   push:
     tags: ['ios-v*']
 
+# One release at a time: a second tag waits, so an older version cannot overwrite a newer one.
+concurrency:
+  group: sync-swift-mirror
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
 jobs:
-  mirror:
+  verify:
+    name: Tag is a release from master
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - run: |
+          version="$(jq -r .version platforms/ios/package.json)"
+          if [ "$GITHUB_REF_NAME" != "ios-v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match platforms/ios/package.json version $version."
+            exit 1
+          fi
+          if ! git merge-base --is-ancestor HEAD origin/master; then
+            echo "::error::$GITHUB_REF_NAME is not on master."
+            exit 1
+          fi
+
+  test:
+    name: swift test
+    needs: verify
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: swift test --package-path platforms/ios
+
+  mirror:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Split platforms/ios history

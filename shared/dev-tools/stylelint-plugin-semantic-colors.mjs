@@ -25,7 +25,7 @@ const SHORTHAND_ALLOWED = /^--easy-(color|gradient|elevation|focus|size|space)-/
 
 const VAR_REFERENCE = /var\(\s*(--[a-zA-Z0-9-]+)/g;
 
-/** Token namespaces emitted by @easy-ui/tokens; anything else under --easy-* is a Tier 3 component variable. */
+/** Token namespaces emitted by @nathan115210/tokens; anything else under --easy-* is a Tier 3 component variable. */
 const TOKEN_NAMESPACE =
   /^--easy-(color|gradient|elevation|focus|size|space|radius|typography|font|motion|grid|z|breakpoint|palette)-/;
 
@@ -33,16 +33,20 @@ const TOKEN_NAMESPACE =
  * A Tier 3 variable (e.g. --easy-button-bg) is allowed when it is declared in the same stylesheet and every
  * declaration of it resolves — directly or through other local Tier 3 variables — only to allowed tokens.
  */
-function resolvesToAllowed(name, allowed, tier3, path = []) {
+function resolvesToAllowed(name, allowed, tier3, cache) {
   if (allowed.test(name)) return true;
-  if (TOKEN_NAMESPACE.test(name) || !tier3.has(name) || path.includes(name)) return false; // path: cycle guard
-  return tier3
+  if (TOKEN_NAMESPACE.test(name) || !tier3.has(name)) return false;
+  if (cache.has(name)) return cache.get(name);
+  cache.set(name, false); // cycle guard: a variable that reaches itself never resolves
+  const resolves = tier3
     .get(name)
     .every((value) =>
       [...value.matchAll(VAR_REFERENCE)].every((m) =>
-        resolvesToAllowed(m[1], allowed, tier3, [...path, name]),
+        resolvesToAllowed(m[1], allowed, tier3, cache),
       ),
     );
+  cache.set(name, resolves);
+  return resolves;
 }
 
 /** @type {import('stylelint').Rule} */
@@ -52,8 +56,14 @@ const rule = (primary) => (root, result) => {
   const tier3 = new Map();
   root.walkDecls(/^--easy-/, (decl) => {
     if (TOKEN_NAMESPACE.test(decl.prop)) return;
-    tier3.set(decl.prop, [...(tier3.get(decl.prop) ?? []), decl.value]);
+    if (!tier3.has(decl.prop)) tier3.set(decl.prop, []);
+    tier3.get(decl.prop).push(decl.value);
   });
+
+  const caches = new Map([
+    [PURE_ALLOWED, new Map()],
+    [SHORTHAND_ALLOWED, new Map()],
+  ]);
 
   root.walkDecls((decl) => {
     const allowed = PURE_COLOR_PROPERTY.test(decl.prop)
@@ -64,7 +74,7 @@ const rule = (primary) => (root, result) => {
     if (!allowed) return;
     for (const match of decl.value.matchAll(VAR_REFERENCE)) {
       const name = match[1];
-      if (!resolvesToAllowed(name, allowed, tier3)) {
+      if (!resolvesToAllowed(name, allowed, tier3, caches.get(allowed))) {
         report({
           message: messages.rejected(decl.prop, name),
           node: decl,

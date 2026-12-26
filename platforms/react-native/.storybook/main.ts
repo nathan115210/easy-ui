@@ -15,7 +15,7 @@ const config: StorybookConfig = {
     mergeConfig(viteConfig, {
       resolve: {
         alias: [
-          { find: /^@easy-ui\/native$/, replacement: path('../src/index.ts') },
+          { find: /^@nathan115210\/native$/, replacement: path('../src/index.ts') },
           { find: /^react-native$/, replacement: path('../node_modules/react-native-web') },
         ],
       },

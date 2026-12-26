@@ -159,6 +159,16 @@
   align-items: center;
 }
 
+/*
+ * Skips layout and paint of off-screen list items (long lists only). It clips what an item draws outside its box
+ * beyond the margin below; set --easy-cv-size to the typical item height.
+ */
+.easy-cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--easy-cv-size, 10rem);
+  overflow-clip-margin: var(--easy-space-xl);
+}
+
 /* Spacing (8px grid). */
 .easy-gap-xxs {
   gap: var(--easy-space-xxs);

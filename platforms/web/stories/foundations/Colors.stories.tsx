@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { palette, semanticColors } from '@easy-ui/tokens';
+import { palette, semanticColors } from '@nathan115210/tokens';
 import type { CSSProperties } from 'react';
 
 const swatch: CSSProperties = {

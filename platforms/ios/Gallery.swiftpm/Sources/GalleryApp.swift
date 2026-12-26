@@ -59,6 +59,7 @@ private struct ButtonSection: View {
             EasyButton("Add meal", leadingIcon: Image(systemName: "plus"), trailingIcon: Image(systemName: "arrow.right")) {}
             EasyButton("Placing order", isLoading: true) {}
             EasyButton("Checkout · 249 kr", fullWidth: true) {}
+            EasyButton("Place order for pickup at Storgatan 1 at 12:30 · 353 kr") {}
         }
     }
 }
@@ -84,11 +85,10 @@ private struct CardSection: View {
     var body: some View {
         GallerySection(title: "Card") {
             ForEach(EasyCardSurface.allCases, id: \.self) { surface in
-                EasyCard(surface: surface, action: surface == .interactive ? {} : nil) {
-                    label("surface: \(surface.rawValue)")
-                }
+                EasyCard(surface: surface) { label("surface: \(surface.rawValue)") }
             }
-            EasyCard(surface: .interactive, action: {}) { Text("interactive, disabled").easyTextStyle(.bodyMedium) }
+            EasyCard(action: {}) { label("interactive") }
+            EasyCard(action: {}) { Text("interactive, disabled").easyTextStyle(.bodyMedium) }
                 .disabled(true)
             ForEach(EasyCardPadding.allCases, id: \.self) { padding in
                 EasyCard(padding: padding) { label("padding: \(padding.rawValue)") }
@@ -104,13 +104,13 @@ private struct CardSection: View {
 private struct TextFieldSection: View {
     @State private var address = ""
     @State private var email = "anna@"
-    @State private var search = ""
+    @State private var price = ""
 
     var body: some View {
         GallerySection(title: "TextField") {
             EasyTextField("Delivery address", text: $address, prompt: "Storgatan 1", hint: "Only used for delivery")
-            EasyTextField("Email", text: $email, error: "Enter a valid email address", isRequired: true)
-            EasyTextField("Search meals", text: $search, prompt: "Salmon, lingonberry…") {
+            EasyTextField("Email", text: $email, error: email.hasSuffix("@") ? "Enter a valid email address" : nil, isRequired: true)
+            EasyTextField("Maximum price (SEK)", text: $price, prompt: "150") {
                 Image(systemName: "magnifyingglass")
             } trailing: {
                 Text("SEK")

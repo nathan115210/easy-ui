@@ -19,6 +19,7 @@ This folder is a complete Swift package: open it in Xcode. Node is only needed f
 - Text: `.easyTextStyle(.bodyMedium)` (Dynamic Type via `@ScaledMetric`); elevation: `.easyElevation(EasyElevation.md)`.
 - Locked behaviour: `EasyButton` `small` stays 44pt tall; `EasyDivider` is hidden from VoiceOver and ignores its
   `decorative` parameter.
+- Text wraps: no `lineLimit`. Assistive words ("required", "Error", "Loading") are parameters with English defaults.
 - Every component file ends with Light and Dark `#Preview`s, and has a section in
   `Gallery.swiftpm/Sources/GalleryApp.swift`.
 
@@ -29,7 +30,7 @@ pnpm dev                   # builds Gallery.swiftpm and opens it in the iOS Simu
 pnpm gen:component <Name>  # Swift file only
 pnpm check                 # swift test
 xcodebuild -scheme EasyUI -destination 'generic/platform=iOS Simulator' build
-pnpm changeset             # pick @easy-ui/ios only
+pnpm changeset             # pick @nathan115210/ios only
 ```
 
 ## Distribution

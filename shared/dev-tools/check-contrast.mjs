@@ -2,11 +2,12 @@
 /**
  * WCAG 2.2 AA contrast check for every semantic pairing the components use, in Light and Dark.
  *   text  ≥ 4.5:1 (SC 1.4.3)      ui ≥ 3.0:1 (SC 1.4.11 — borders, focus rings, icons, control boundaries)
- * Disabled states are exempt (SC 1.4.3 "incidental"). Reads @easy-ui/tokens dist/json/semantic-colors.json.
+ * Disabled states are exempt (SC 1.4.3 "incidental"). Reads @nathan115210/tokens dist/json/semantic-colors.json.
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseColor } from '../tokens/color.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SOURCE = join(here, '..', 'tokens', 'dist', 'json', 'semantic-colors.json');
@@ -88,16 +89,10 @@ export const PAIRS = [
 
 /* ------------------------------------------------------------------------ */
 
-function parse(value) {
-  const hex = /^#([0-9a-f]{6})$/i.exec(value);
-  if (hex) {
-    const n = parseInt(hex[1], 16);
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255, 1];
-  }
-  const m = /^rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\s*\)$/i.exec(value);
-  if (m) return [+m[1], +m[2], +m[3], m[4] === undefined ? 1 : +m[4]];
-  throw new Error(`Unsupported color: ${value}`);
-}
+const parse = (value) => {
+  const { r, g, b, a } = parseColor(value);
+  return [r, g, b, a];
+};
 
 /** Alpha-composite fg over an opaque bg. */
 const over = ([r, g, b, a], [R, G, B]) => [
@@ -151,7 +146,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     colors = JSON.parse(readFileSync(SOURCE, 'utf8'));
   } catch {
-    console.error(`✖ ${SOURCE} not found. Run "npm run build -w @easy-ui/tokens" first.`);
+    console.error(`✖ ${SOURCE} not found. Run "pnpm --filter @nathan115210/tokens build" first.`);
     process.exit(1);
   }
   const results = check(colors);

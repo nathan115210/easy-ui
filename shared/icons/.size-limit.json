@@ -1,0 +1,16 @@
+[
+  {
+    "name": "@nathan115210/icons/react { CheckIcon }",
+    "path": "dist/react/index.js",
+    "import": "{ CheckIcon }",
+    "limit": "400 B",
+    "ignore": ["react"]
+  },
+  {
+    "name": "@nathan115210/icons/native { CheckIcon }",
+    "path": "dist/native/index.js",
+    "import": "{ CheckIcon }",
+    "limit": "400 B",
+    "ignore": ["react", "react-native-svg"]
+  }
+]

@@ -1,4 +1,4 @@
-import { Button, buttonSizes, buttonVariants, useTheme } from '@easy-ui/native';
+import { Button, buttonSizes, buttonVariants, useTheme } from '@nathan115210/native';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { View } from 'react-native';
 import { expect, fn, userEvent, within } from 'storybook/test';
@@ -83,6 +83,20 @@ export const Disabled: Story = {
 };
 
 export const FullWidth: Story = { args: { fullWidth: true, children: 'Checkout · 249 kr' } };
+
+/** A long label wraps instead of being cut off, so an amount at its end stays readable. */
+export const LongLabel: Story = {
+  render: (args) => (
+    <View style={{ width: 240, gap: 12, alignItems: 'flex-start' }}>
+      <Button {...args} fullWidth>
+        Place order for pickup at Storgatan 1 · 353 kr
+      </Button>
+      <Button {...args} variant="secondary" size="small">
+        Lägg till leveransinstruktioner för budet
+      </Button>
+    </View>
+  ),
+};
 
 export const InteractionPress: Story = {
   name: 'Interaction · press',

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { typography } from '@easy-ui/tokens';
+import { typography } from '@nathan115210/tokens';
 
 function TypeScale() {
   return (

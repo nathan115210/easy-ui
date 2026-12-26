@@ -5,7 +5,7 @@ import * as icons from './dist/react/index.js';
 
 const components = Object.entries(icons).filter(([name]) => name.endsWith('Icon'));
 
-describe('@easy-ui/icons/react', () => {
+describe('@nathan115210/icons/react', () => {
   it('exports one component per source SVG', () => {
     expect(components.map(([name]) => name).sort()).toEqual([
       'AlertCircleIcon',

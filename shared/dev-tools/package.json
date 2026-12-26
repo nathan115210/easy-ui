@@ -1,5 +1,5 @@
 {
-  "name": "@easy-ui/dev-tools",
+  "name": "@nathan115210/dev-tools",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -8,12 +8,14 @@
     "./stylelint-plugin-semantic-colors": "./stylelint-plugin-semantic-colors.mjs"
   },
   "scripts": {
-    "test": "pnpm test:contrast && pnpm test:lint-rules",
+    "test": "pnpm test:contrast && node --test",
     "test:contrast": "node check-contrast.mjs",
     "test:lint-rules": "node --test lint-semantic-colors.test.mjs",
-    "figma:sync": "node figma-sync.mjs --dry-run"
+    "figma:sync": "node figma-sync.mjs"
   },
   "devDependencies": {
-    "@easy-ui/tokens": "workspace:^"
+    "@nathan115210/tokens": "workspace:^",
+    "eslint": "^10.17.0",
+    "stylelint": "^18.3.0"
   }
 }

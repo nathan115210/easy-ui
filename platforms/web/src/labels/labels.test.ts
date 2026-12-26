@@ -14,4 +14,9 @@ describe('labels', () => {
   it('falls back to English for unsupported locales', () => {
     expect(t('required', 'xx')).toBe('required');
   });
+
+  it.each(['constructor', '__proto__', 'toString'])('ignores the object key %s', (locale) => {
+    expect(resolveLocale(locale)).toBe('en');
+    expect(t('loading', locale)).toBe('Loading');
+  });
 });

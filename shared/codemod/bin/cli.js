@@ -5,7 +5,7 @@
  * JS/TS files go through jscodeshift (parser: tsx). CSS/SCSS files get the same CSS-variable rename, since
  * jscodeshift does not parse stylesheets. Transforms: text-inverted-to-on.
  */
-const { readdirSync, readFileSync, statSync, writeFileSync } = require('node:fs');
+const { lstatSync, readdirSync, readFileSync, writeFileSync } = require('node:fs');
 const { join, extname } = require('node:path');
 const { spawnSync } = require('node:child_process');
 
@@ -26,12 +26,14 @@ const transform = require(transformPath);
 
 const CODE = new Set(['.js', '.jsx', '.ts', '.tsx', '.mjs', '.cjs', '.mts', '.cts']);
 const STYLES = new Set(['.css', '.scss']);
+const SKIP = new Set(['node_modules', 'dist', 'build', 'coverage', 'storybook-static']);
 const files = [];
 const walk = (p) => {
-  const s = statSync(p);
+  const s = lstatSync(p);
+  if (s.isSymbolicLink()) return;
   if (s.isDirectory()) {
     for (const entry of readdirSync(p))
-      if (entry !== 'node_modules' && !entry.startsWith('.')) walk(join(p, entry));
+      if (!SKIP.has(entry) && !entry.startsWith('.')) walk(join(p, entry));
   } else files.push(p);
 };
 paths.forEach(walk);
@@ -48,7 +50,7 @@ for (const file of styles) {
   }
   next.split('\n').forEach((line, i) => {
     if (transform.AMBIGUOUS.test(line))
-      console.log(`REP ${file}:${i + 1}: "*-default-inverted/fixed" left unchanged.`);
+      console.log(`REP ${file}:${i + 1}: old *-inverted/*-fixed name left unchanged.`);
   });
 }
 
@@ -60,11 +62,16 @@ if (code.length) {
     bin,
     '-t',
     transformPath,
+    '--stdin', // a large repository would overflow the argument list
     '--parser=tsx',
     '--extensions=js,jsx,ts,tsx,mjs,cjs,mts,cts',
   ];
   if (dry) args.push('--dry', '--print');
-  status = spawnSync(process.execPath, [...args, ...code], { stdio: 'inherit' }).status ?? 1;
+  status =
+    spawnSync(process.execPath, args, {
+      input: code.join('\n'),
+      stdio: ['pipe', 'inherit', 'inherit'],
+    }).status ?? 1;
 }
 console.log(
   `\n${styles.length} stylesheet(s) scanned, ${styleChanges} ${dry ? 'would change' : 'changed'}.`,

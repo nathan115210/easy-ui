@@ -42,10 +42,11 @@ export const storybookConfig = (port: number) =>
       },
     ],
     webServer: {
-      command: `npx http-server ${platformDir}/storybook-static -p ${port} -s -c-1 -a 127.0.0.1`,
+      command: `npx http-server ${platformDir}/storybook-static -p ${port} -s -c3600 -a 127.0.0.1`,
       cwd: here,
       url: `http://127.0.0.1:${port}/index.json`,
-      reuseExistingServer: !process.env.CI,
+      // Never reuse: the port could belong to another worktree's Storybook, and its results would be wrong.
+      reuseExistingServer: false,
       timeout: 60_000,
     },
   });

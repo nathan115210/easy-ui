@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
-import { easyScopedName } from './scoped-name';
+import { easyScopedName } from './scoped-name.ts';
 
 export default defineConfig({
   plugins: [react()],

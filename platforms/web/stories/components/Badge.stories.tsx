@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Badge, badgeEmphases, badgeTones } from '@easy-ui/web';
+import { Badge, badgeEmphases, badgeTones } from '@nathan115210/web';
 import { LeafIcon } from '../icons';
 
 const meta = {
@@ -30,6 +30,16 @@ export const AllTones: Story = {
           ))}
         </div>
       ))}
+    </div>
+  ),
+};
+
+export const LongLabel: Story = {
+  render: () => (
+    <div style={{ inlineSize: 200 }}>
+      <Badge tone="warning" icon={<LeafIcon />}>
+        Contains nuts, sesame and traces of shellfish
+      </Badge>
     </div>
   ),
 };

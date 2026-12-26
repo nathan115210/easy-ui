@@ -1,5 +1,5 @@
 {
-  "name": "@easy-ui/native",
+  "name": "@nathan115210/native",
   "version": "0.1.0",
   "description": "Easy Design System React Native components (Expo & bare React Native).",
   "license": "UNLICENSED",
@@ -22,12 +22,12 @@
     "!src/**/*.test.tsx"
   ],
   "scripts": {
-    "dev": "turbo run watch storybook --filter=@easy-ui/native...",
+    "dev": "turbo run watch storybook --filter=@nathan115210/native...",
     "check": "pnpm -w run check:react-native",
     "gen:component": "node ../../shared/dev-tools/gen-component.mjs react-native",
     "build": "tsc -p tsconfig.build.json",
     "storybook": "storybook dev -p 6016 --no-open",
-    "build:storybook": "storybook build -o storybook-static --quiet",
+    "build:storybook": "storybook build --test -o storybook-static --quiet",
     "test": "jest",
     "test:a11y": "playwright test accessibility",
     "test:interactions": "playwright test interactions",
@@ -35,10 +35,10 @@
     "test:visual:update": "playwright test visual --update-snapshots",
     "test:visual:component": "node ../../shared/storybook-tests/run-component.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p stories/tsconfig.json",
-    "check:exports": "publint --strict && attw --pack . --profile esm-only --ignore-rules internal-resolution-error"
+    "check:exports": "publint --strict && attw --pack . --profile esm-only --ignore-rules internal-resolution-error && size-limit"
   },
   "dependencies": {
-    "@easy-ui/tokens": "workspace:^"
+    "@nathan115210/tokens": "workspace:^"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -47,7 +47,8 @@
   "devDependencies": {
     "@babel/core": "^7.29.21",
     "@fontsource/inter": "^5.3.2",
-    "@playwright/test": "^1.66.1",
+    "@nathan115210/icons": "workspace:^",
+    "@playwright/test": "1.66.1",
     "@react-native/babel-preset": "^0.89.1",
     "@react-native/jest-preset": "^0.89.1",
     "@storybook/addon-a11y": "^11.1.0",
@@ -56,9 +57,7 @@
     "@testing-library/react-native": "^14.1.1",
     "@types/jest": "^30.0.0",
     "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "catalog:",
-    "babel-jest": "^30.5.2",
     "jest": "^30.5.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

@@ -12,6 +12,11 @@ export interface TextFieldProps extends Omit<TextInputProps, 'editable' | 'style
   disabled?: boolean;
   /** @default false */
   required?: boolean;
+  /** Word that VoiceOver/TalkBack read after the label of a required field. Translate it. @default 'required' */
+  requiredLabel?: string;
+  /** Word that VoiceOver/TalkBack read before the error. Translate it. @default 'Error' */
+  errorLabel?: string;
   leading?: ReactNode;
+  /** Not connected to the input for screen readers: put a unit in `label` or `hint` too, e.g. "Maximum price (SEK)". */
   trailing?: ReactNode;
 }

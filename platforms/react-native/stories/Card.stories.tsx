@@ -1,7 +1,15 @@
-import { Badge, Card, cardPaddings, cardSurfaces, useTheme } from '@easy-ui/native';
+import {
+  Badge,
+  Card,
+  cardPaddings,
+  cardSurfaces,
+  useTheme,
+  type CardInteractiveProps,
+  type CardProps,
+} from '@nathan115210/native';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Text, View } from 'react-native';
-import { fn } from 'storybook/test';
+import { expect, fn, userEvent, within } from 'storybook/test';
 
 const meta = {
   title: 'Components/Card',
@@ -10,10 +18,11 @@ const meta = {
     surface: { control: 'inline-radio', options: cardSurfaces },
     padding: { control: 'inline-radio', options: cardPaddings },
   },
-} satisfies Meta<typeof Card>;
+} satisfies Meta<CardProps>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+// CardProps is a discriminated union (static | interactive); type stories against it directly.
+type Story = StoryObj<CardProps>;
 
 function MealContent() {
   const { color, space, typography } = useTheme();
@@ -39,7 +48,7 @@ export const Interactive: Story = {
   args: { surface: 'interactive', onPress: fn(), children: <MealContent /> },
 };
 export const InteractiveDisabled: Story = {
-  args: { surface: 'interactive', disabled: true, children: <MealContent /> },
+  args: { surface: 'interactive', disabled: true, onPress: fn(), children: <MealContent /> },
 };
 
 function PaddingLabel({ children }: { children: string }) {
@@ -57,4 +66,18 @@ export const Paddings: Story = {
       ))}
     </View>
   ),
+};
+
+export const InteractionPress: StoryObj<CardInteractiveProps> = {
+  name: 'Interaction · mouse and keyboard activation',
+  tags: ['interaction', 'skipVisual'],
+  args: { surface: 'interactive', onPress: fn(), children: <MealContent /> },
+  play: async ({ args, canvasElement }) => {
+    const card = within(canvasElement).getByRole('button', { name: /Salmon & dill bowl/ });
+    await userEvent.click(card);
+    await expect(args.onPress).toHaveBeenCalledTimes(1);
+    card.focus();
+    await userEvent.keyboard('{Enter}');
+    await expect(args.onPress).toHaveBeenCalledTimes(2);
+  },
 };

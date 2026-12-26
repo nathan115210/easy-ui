@@ -10,11 +10,11 @@
   font-size: var(--easy-typography-caption-font-size);
   line-height: var(--easy-typography-caption-line-height);
   font-weight: var(--easy-font-weight-medium);
-  white-space: nowrap;
 }
 
 .icon {
   display: inline-flex;
+  flex-shrink: 0;
   inline-size: var(--easy-size-icon-s);
   block-size: var(--easy-size-icon-s);
 }

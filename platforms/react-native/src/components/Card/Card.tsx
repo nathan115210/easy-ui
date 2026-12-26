@@ -1,8 +1,8 @@
-import type { EasyTheme } from '@easy-ui/tokens/native';
+import type { EasyTheme } from '@nathan115210/tokens/native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useStyles } from '../../theme/useStyles';
-import type { CardPadding, CardProps } from './Card.types';
+import type { CardInteractiveProps, CardPadding, CardProps } from './Card.types';
 
 const createStyles = (theme: EasyTheme) =>
   StyleSheet.create({
@@ -37,53 +37,65 @@ const PADDING: Record<CardPadding, keyof EasyTheme['space'] | null> = {
   l: 'xl',
 };
 
-export function Card({
-  surface = 'base',
-  padding = 'm',
-  onPress,
-  accessibilityRole,
-  disabled = false,
-  style,
-  children,
-  ...rest
-}: CardProps) {
-  const { theme, styles } = useStyles(createStyles);
-  const [focused, setFocused] = useState(false);
+const paddingStyle = (theme: EasyTheme, padding: CardPadding = 'm') => {
   const key = PADDING[padding];
-  const paddingStyle = { padding: key ? theme.space[key] : 0 };
+  return { padding: key ? theme.space[key] : 0 };
+};
 
-  if (surface === 'interactive') {
-    return (
-      <Pressable
-        {...rest}
-        accessibilityRole={accessibilityRole ?? 'button'}
-        accessibilityState={{ disabled }}
-        disabled={disabled}
-        onPress={onPress}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
-        style={({ pressed }) => [
-          styles.root,
-          styles.interactive,
-          paddingStyle,
-          pressed && styles.pressed,
-          disabled && styles.disabled,
-          focused && styles.focused,
-          { minHeight: theme.size.touchTarget },
-          typeof style === 'function' ? undefined : style,
-        ]}
-      >
-        {children}
-      </Pressable>
-    );
-  }
+export function Card(props: CardProps) {
+  const { theme, styles } = useStyles(createStyles);
+  if (props.surface === 'interactive') return <InteractiveCard {...props} />;
 
+  const { surface, padding, style, ...rest } = props;
   return (
     <View
       {...rest}
-      style={[styles.root, surface === 'elevated' && styles.elevated, paddingStyle, style]}
-    >
-      {children}
-    </View>
+      style={[
+        styles.root,
+        surface === 'elevated' && styles.elevated,
+        paddingStyle(theme, padding),
+        style,
+      ]}
+    />
+  );
+}
+
+function InteractiveCard({
+  surface,
+  padding,
+  accessibilityRole = 'button',
+  disabled = false,
+  onFocus,
+  onBlur,
+  style,
+  ...rest
+}: CardInteractiveProps) {
+  const { theme, styles } = useStyles(createStyles);
+  const [focused, setFocused] = useState(false);
+  return (
+    <Pressable
+      {...rest}
+      accessibilityRole={accessibilityRole}
+      accessibilityState={{ disabled }}
+      disabled={disabled}
+      onFocus={(event) => {
+        setFocused(true);
+        onFocus?.(event);
+      }}
+      onBlur={(event) => {
+        setFocused(false);
+        onBlur?.(event);
+      }}
+      style={({ pressed }) => [
+        styles.root,
+        styles.interactive,
+        paddingStyle(theme, padding),
+        pressed && styles.pressed,
+        disabled && styles.disabled,
+        focused && styles.focused,
+        { minHeight: theme.size.touchTarget },
+        style,
+      ]}
+    />
   );
 }

@@ -73,7 +73,7 @@ describe('${name}', () => {
   [`platforms/web/src/components/${name}/index.ts`]: `export { ${name} } from './${name}.js';
 export type { ${name}Props } from './${name}.types.js';
 `,
-  [`platforms/react-native/src/components/${name}/${name}.tsx`]: `import type { EasyTheme } from '@easy-ui/tokens/native';
+  [`platforms/react-native/src/components/${name}/${name}.tsx`]: `import type { EasyTheme } from '@nathan115210/tokens/native';
 import { StyleSheet, View } from 'react-native';
 import { useStyles } from '../../theme/useStyles';
 import type { ${name}Props } from './${name}.types';
@@ -99,7 +99,7 @@ export interface ${name}Props extends ViewProps {
   children?: ReactNode;
 }
 `,
-  [`platforms/react-native/src/components/${name}/${name}.test.tsx`]: `import { lightTheme } from '@easy-ui/tokens/native';
+  [`platforms/react-native/src/components/${name}/${name}.test.tsx`]: `import { lightTheme } from '@nathan115210/tokens/native';
 import { screen } from '@testing-library/react-native';
 import { renderWithTheme } from '../../test-utils';
 import { ${name} } from './${name}';
@@ -142,7 +142,7 @@ public struct Easy${name}<Content: View>: View {
     Easy${name} { Text("${name}") }.padding().preferredColorScheme(.dark)
 }
 `,
-  [`platforms/web/stories/components/${name}.stories.tsx`]: `import { ${name} } from '@easy-ui/web';
+  [`platforms/web/stories/components/${name}.stories.tsx`]: `import { ${name} } from '@nathan115210/web';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
@@ -156,7 +156,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 `,
-  [`platforms/react-native/stories/${name}.stories.tsx`]: `import { ${name} } from '@easy-ui/native';
+  [`platforms/react-native/stories/${name}.stories.tsx`]: `import { ${name} } from '@nathan115210/native';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 const meta = {
@@ -191,7 +191,7 @@ for (const [file, content] of Object.entries(files)) {
 }
 
 const nextSteps = {
-  web: `  1. Export it from src/index.ts; add "./${kebab}" to package.json#exports, vite.config.ts and .size-limit.json.
+  web: `  1. Export it from src/index.ts; add "./${kebab}" to package.json#exports and .size-limit.json.
   2. Cover every variant and state in the story, add a play() test if interactive, and an .mdx page.`,
   'react-native': `  1. Export it from src/index.ts.
   2. Cover every variant and state in the story; add a play() test if interactive.`,
