@@ -38,22 +38,68 @@ jobs:
           node-version: 22
           cache: pnpm
       - name: Build base Storybook
+        id: base
         working-directory: .visual-base
-        run: pnpm install --frozen-lockfile && pnpm exec turbo run build:storybook --filter="./platforms/${{ matrix.platform }}"
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          if [ -f "platforms/$PLATFORM/package.json" ]; then
+            pnpm install --frozen-lockfile
+            pnpm exec turbo run build:storybook --filter="./platforms/$PLATFORM"
+            echo "storybook=$PWD/platforms/$PLATFORM/storybook-static" >> "$GITHUB_OUTPUT"
+          elif [ -f apps/storybook/package.json ]; then
+            # Before the platform split, apps/storybook contained only Web stories.
+            if [ "$PLATFORM" = web ]; then
+              pnpm install --frozen-lockfile
+              pnpm build:storybook
+              echo "storybook=$PWD/apps/storybook/dist" >> "$GITHUB_OUTPUT"
+            elif [ "$PLATFORM" = react-native ]; then
+              echo "storybook=" >> "$GITHUB_OUTPUT"
+              echo 'First React Native baseline: the base has no native Storybook.'
+            else
+              echo "Unexpected platform: $PLATFORM" >&2
+              exit 1
+            fi
+          else
+            echo "No supported base Storybook layout for $PLATFORM" >&2
+            exit 1
+          fi
       - name: Build PR Storybook
         run: pnpm install --frozen-lockfile && pnpm exec turbo run build:storybook --filter="./platforms/${{ matrix.platform }}"
+      - name: Plan visual comparison
+        id: plan
+        env:
+          BASE_STORYBOOK: ${{ steps.base.outputs.storybook }}
+        run: |
+          node scripts/visual-plan.mjs "${BASE_STORYBOOK:+$BASE_STORYBOOK/index.json}" \
+            "platforms/${{ matrix.platform }}/storybook-static/index.json" "$RUNNER_TEMP/visual-plan"
+      # New story/project combinations have no old screenshot, but must render successfully.
+      - name: Capture new visual coverage
+        if: steps.plan.outputs.has_added == 'true'
+        working-directory: platforms/${{ matrix.platform }}
+        run: VISUAL_STORY_PLAN="$RUNNER_TEMP/visual-plan/added.json" pnpm test:visual:update
+      - uses: actions/upload-artifact@v4
+        if: steps.plan.outputs.has_added == 'true'
+        with:
+          name: visual-new-${{ matrix.platform }}
+          path: platforms/${{ matrix.platform }}/__screenshots__
+          if-no-files-found: error
       # The PR's Playwright shoots both builds, so a browser upgrade in the PR does not show up as a diff.
       - name: Screenshot base
+        if: steps.base.outputs.storybook != ''
         working-directory: platforms/${{ matrix.platform }}
+        env:
+          BASE_STORYBOOK: ${{ steps.base.outputs.storybook }}
         run: |
+          rm -rf __screenshots__
           mv storybook-static storybook-pr
-          cp -R ../../.visual-base/platforms/${{ matrix.platform }}/storybook-static storybook-static
-          pnpm test:visual:update
-          rm -rf storybook-static
-          mv storybook-pr storybook-static
+          trap 'rm -rf storybook-static; mv storybook-pr storybook-static' EXIT
+          cp -R "$BASE_STORYBOOK" storybook-static
+          VISUAL_STORY_PLAN="$RUNNER_TEMP/visual-plan/compare.json" pnpm test:visual:update
       - name: Compare PR against base
+        if: steps.base.outputs.storybook != ''
         working-directory: platforms/${{ matrix.platform }}
-        run: pnpm test:visual
+        run: VISUAL_STORY_PLAN="$RUNNER_TEMP/visual-plan/compare.json" pnpm test:visual --update-snapshots=none
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
