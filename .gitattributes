@@ -6,7 +6,6 @@
 *.woff2 binary
 
 # Generated sources: collapsed in diffs, excluded from language stats
-packages/swiftui/Sources/EasyUITokens/** linguist-generated=true
-packages/swiftui/Sources/EasyUIIcons/** linguist-generated=true
+platforms/ios/Sources/EasyUITokens/** linguist-generated=true
+platforms/ios/Sources/EasyUIIcons/** linguist-generated=true
 pnpm-lock.yaml linguist-generated=true -diff
-apps/storybook/tests/__screenshots__/** linguist-generated=true

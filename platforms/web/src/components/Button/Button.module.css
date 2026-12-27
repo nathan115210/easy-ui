@@ -1,0 +1,168 @@
+/*
+ * Tier 3 variables (override on the button itself, e.g. via className — app CSS is unlayered and wins):
+ *   --easy-button-bg / -fg / -border            resting colors (set per variant)
+ *   --easy-button-bg-hover / -fg-hover / -border-hover
+ *   --easy-button-radius, --easy-button-min-height, --easy-button-padding-inline, --easy-button-max-width
+ */
+.root {
+  --easy-button-bg: var(--easy-color-background-default);
+  --easy-button-fg: var(--easy-color-text-brand);
+  --easy-button-border: var(--easy-color-background-default);
+  --easy-button-bg-hover: var(--easy-button-bg);
+  --easy-button-fg-hover: var(--easy-button-fg);
+  --easy-button-border-hover: var(--easy-button-border);
+  --easy-button-radius: var(--easy-radius-default);
+  --easy-button-min-height: var(--easy-size-touch-target);
+  --easy-button-padding-inline: var(--easy-space-l);
+  --easy-button-max-width: var(--easy-size-button-max-width);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--easy-space-s);
+  max-inline-size: min(100%, var(--easy-button-max-width));
+  min-block-size: var(--easy-button-min-height);
+  padding-block: var(--easy-space-xs);
+  padding-inline: var(--easy-button-padding-inline);
+  border: var(--easy-size-border-width-default) solid var(--easy-button-border);
+  border-radius: var(--easy-button-radius);
+  background-color: var(--easy-button-bg);
+  color: var(--easy-button-fg);
+  font-family: var(--easy-font-family-base);
+  font-size: var(--easy-typography-body-medium-strong-font-size);
+  line-height: var(--easy-typography-body-medium-strong-line-height);
+  font-weight: var(--easy-typography-body-medium-strong-font-weight);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--easy-motion-duration-fast);
+  transition-timing-function: var(--easy-motion-easing-ease-out);
+}
+
+.root:focus-visible {
+  outline: var(--easy-focus-ring-width) var(--easy-focus-ring-style)
+    var(--easy-color-border-default-focus);
+  outline-offset: var(--easy-focus-ring-offset);
+}
+
+.label {
+  min-inline-size: 0;
+  overflow-wrap: break-word;
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  inline-size: var(--easy-size-icon-m);
+  block-size: var(--easy-size-icon-m);
+}
+
+.icon > svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* Sizes */
+.size-small {
+  --easy-button-min-height: var(--easy-space-xxl);
+  --easy-button-padding-inline: var(--easy-space-m);
+
+  font-size: var(--easy-typography-body-small-strong-font-size);
+  line-height: var(--easy-typography-body-small-strong-line-height);
+}
+
+.size-large {
+  --easy-button-min-height: calc(var(--easy-size-touch-target) + var(--easy-space-s));
+  --easy-button-padding-inline: var(--easy-space-xl);
+}
+
+/* Touch devices always get a 44px target. */
+@media (pointer: coarse) {
+  .size-small {
+    --easy-button-min-height: var(--easy-size-touch-target);
+  }
+}
+
+/* Full width fills its container (e.g. a 480px form); the 343px cap applies to intrinsic buttons only. */
+.full-width {
+  --easy-button-max-width: 100%;
+
+  inline-size: 100%;
+}
+
+/* Variants */
+.primary {
+  --easy-button-bg: var(--easy-color-background-brand);
+  --easy-button-fg: var(--easy-color-text-on-brand);
+  --easy-button-border: var(--easy-color-background-brand);
+  --easy-button-bg-hover: var(--easy-color-background-brand-hover);
+  --easy-button-border-hover: var(--easy-color-background-brand-hover);
+}
+
+.secondary {
+  --easy-button-border: var(--easy-color-border-brand);
+  --easy-button-bg-hover: var(--easy-color-background-default-hover);
+  --easy-button-fg-hover: var(--easy-color-text-brand-hover);
+  --easy-button-border-hover: var(--easy-color-border-brand-hover);
+}
+
+.ghost {
+  --easy-button-bg-hover: var(--easy-color-background-default-hover);
+  --easy-button-fg-hover: var(--easy-color-text-brand-hover);
+  --easy-button-border-hover: var(--easy-color-background-default-hover);
+}
+
+.destructive {
+  --easy-button-bg: var(--easy-color-background-alert-bold);
+  --easy-button-fg: var(--easy-color-text-on-alert-bold);
+  --easy-button-border: var(--easy-color-background-alert-bold);
+  --easy-button-bg-hover: var(--easy-color-background-alert-bold-hover);
+  --easy-button-border-hover: var(--easy-color-background-alert-bold-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .root:hover:not(:disabled, .loading, [aria-disabled='true']) {
+    background-color: var(--easy-button-bg-hover);
+    border-color: var(--easy-button-border-hover);
+    color: var(--easy-button-fg-hover);
+  }
+}
+
+/* States */
+.root:disabled,
+.root[aria-disabled='true']:not(.loading) {
+  --easy-button-bg: var(--easy-color-background-default-disabled);
+  --easy-button-fg: var(--easy-color-text-default-disabled);
+  --easy-button-border: var(--easy-color-background-default-disabled);
+
+  cursor: not-allowed;
+}
+
+.ghost:disabled,
+.ghost[aria-disabled='true']:not(.loading) {
+  --easy-button-bg: var(--easy-color-background-default);
+  --easy-button-border: var(--easy-color-background-default);
+}
+
+.loading {
+  cursor: progress;
+}
+
+.spinner {
+  flex-shrink: 0;
+  inline-size: var(--easy-size-icon-s);
+  block-size: var(--easy-size-icon-s);
+  border: var(--easy-size-border-width-strong) solid currentcolor;
+  border-block-start-color: var(--easy-color-background-default);
+  border-radius: var(--easy-radius-rounded);
+  animation: spin var(--easy-motion-duration-slow) linear infinite;
+  forced-color-adjust: none; /* forced colors would fill the gap that shows the rotation */
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

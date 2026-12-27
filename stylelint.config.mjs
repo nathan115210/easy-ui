@@ -1,7 +1,7 @@
 /** @type {import('stylelint').Config} */
 export default {
   extends: ['stylelint-config-standard'],
-  plugins: ['./packages/dev-tools/stylelint-plugin-semantic-colors.mjs'],
+  plugins: ['./shared/dev-tools/stylelint-plugin-semantic-colors.mjs'],
   rules: {
     'selector-class-pattern': [
       '^[a-z][a-z0-9]*(-{1,2}[a-z0-9]+)*$',
@@ -20,7 +20,7 @@ export default {
   overrides: [
     {
       // Component styles may only consume Tier 2 semantic tokens.
-      files: ['packages/web/src/components/**/*.css'],
+      files: ['platforms/web/src/components/**/*.css'],
       rules: {
         'color-no-hex': true,
         'color-named': 'never',

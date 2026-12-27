@@ -1,0 +1,29 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks';
+import * as CardStories from './Card.stories';
+
+<Meta of={CardStories} />
+
+# Card
+
+The core surface for grouped content, such as summaries and list tiles.
+
+<Canvas of={CardStories.Elevated} />
+<Controls of={CardStories.Elevated} />
+
+## Surfaces
+
+| Surface       | Element                            | Tokens                                        |
+| ------------- | ---------------------------------- | --------------------------------------------- |
+| `base`        | `div` (or `as` article/section/li) | `background-elevated`, `border-medium`        |
+| `elevated`    | same                               | `elevation-md`, `border-elevated` (Dark edge) |
+| `interactive` | `<a href>` or `<button>`           | `elevation-sm`, plus `elevation-lg` on hover  |
+
+<Canvas of={CardStories.Base} />
+<Canvas of={CardStories.InteractiveButton} />
+<Canvas of={CardStories.Paddings} />
+
+## Accessibility
+
+- Interactive cards have a 2px focus ring and are real links or buttons — keyboard and screen readers work without extra ARIA.
+- A button card may only contain phrasing content (`span`, `img`); use `href` for navigation.
+- Do not nest other interactive elements inside an interactive card.

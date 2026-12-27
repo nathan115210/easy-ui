@@ -13,11 +13,10 @@ export default tseslint.config(
       '**/node_modules/**',
       '**/dist/**',
       '**/coverage/**',
-      'packages/swiftui/**',
-      'apps/storybook/storybook-static/**',
-      'apps/storybook/test-results/**',
-      'apps/storybook/playwright-report/**',
-      'packages/dev-tools/fixtures/**',
+      'platforms/ios/**/.build/**',
+      '**/storybook-static/**',
+      '**/test-results/**',
+      '**/playwright-report/**',
     ],
   },
   js.configs.recommended,
@@ -41,17 +40,17 @@ export default tseslint.config(
   },
   {
     // jscodeshift transforms and their CLI are CommonJS (package "type": "commonjs").
-    files: ['packages/codemod/{bin,transforms}/**/*.js'],
+    files: ['shared/codemod/{bin,transforms}/**/*.js'],
     languageOptions: { sourceType: 'commonjs', globals: { ...globals.node } },
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   {
-    files: ['packages/native/*.cjs'],
+    files: ['platforms/react-native/*.cjs'],
     languageOptions: { sourceType: 'commonjs', globals: { ...globals.node } },
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   {
-    files: ['packages/native/src/components/**/*.{ts,tsx}'],
+    files: ['platforms/react-native/src/components/**/*.{ts,tsx}'],
     rules: {
       'no-restricted-syntax': [
         'error',

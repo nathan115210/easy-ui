@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node", "vitest/globals", "@testing-library/jest-dom"],
+    "paths": { "@nathan115210/web": ["./src/index.ts"] },
+    "allowImportingTsExtensions": true,
+    "noEmit": true
+  },
+  "include": ["src", ".storybook", "stories", "*.ts", "scripts"]
+}

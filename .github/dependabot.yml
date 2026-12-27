@@ -1,0 +1,40 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      react:
+        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom']
+      react-native:
+        patterns:
+          - 'react-native*'
+          - '@react-native/*'
+          - '@testing-library/react-native'
+          - 'test-renderer'
+          - 'jest'
+          - '@types/jest'
+          - '@babel/core'
+      storybook:
+        patterns: ['storybook', '@storybook/*']
+      vite:
+        patterns: ['vite', 'vitest', '@vitejs/*']
+      lint:
+        patterns: ['eslint*', '@eslint/*', 'typescript-eslint', 'stylelint*', 'prettier', 'globals']
+      # Update the image tag in ci.yml and visual.yml in the same PR.
+      playwright:
+        patterns: ['@playwright/test', '@axe-core/playwright']
+    ignore:
+      # @react-native/jest-preset needs Babel 7 (AGENTS.md, toolchain exceptions).
+      - dependency-name: '@babel/core'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

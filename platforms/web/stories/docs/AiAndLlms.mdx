@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Documentation/AI and LLMs" />
+
+# AI and LLMs
+
+AI coding tools follow the same rules as people. Point them at the right file and they will use tokens and
+components instead of raw values.
+
+## Which file an AI tool should read
+
+| Working in                                      | The tool reads                                                   |
+| ----------------------------------------------- | ---------------------------------------------------------------- |
+| A product repo that uses the Easy Design System | `docs/ai-rules/easy-ui-consumer.md` (the only file it needs)     |
+| This repo (tokens, components, tooling)         | `AGENTS.md`, then the scoped `AGENTS.md` of the package it edits |
+
+## Wiring it into your tool
+
+Reference the consumer guide from the instruction file your tool loads:
+
+| Tool                  | Instruction file                  |
+| --------------------- | --------------------------------- |
+| Codex and most agents | `AGENTS.md`                       |
+| Claude Code           | `CLAUDE.md`                       |
+| Gemini / Antigravity  | `GEMINI.md`                       |
+| GitHub Copilot        | `.github/copilot-instructions.md` |
+
+A plain local model run (for example `ollama run`) loads no instruction files and cannot read files itself: paste
+the consumer guide into the prompt.
+
+## What the rules enforce
+
+1. Tier 2 tokens only (`--easy-color-*`); never hex values or `palette.*`.
+2. Core components and their props; never copied or re-styled local versions.
+3. When something reusable is missing, contribute it to the Easy Design System instead of building it locally.

@@ -1,0 +1,26 @@
+[
+  {
+    "name": "@nathan115210/tokens/web/tokens.css",
+    "path": "dist/web/tokens.css",
+    "limit": "2.2 kB",
+    "rolldown": false
+  },
+  {
+    "name": "@nathan115210/tokens/web/tokens-critical.css",
+    "path": "dist/web/tokens-critical.css",
+    "limit": "450 B",
+    "rolldown": false
+  },
+  {
+    "name": "@nathan115210/tokens { cssVars }",
+    "path": "dist/web/tokens.js",
+    "import": "{ cssVars }",
+    "limit": "900 B"
+  },
+  {
+    "name": "@nathan115210/tokens/native",
+    "path": "dist/native/index.js",
+    "import": "*",
+    "limit": "1.8 kB"
+  }
+]

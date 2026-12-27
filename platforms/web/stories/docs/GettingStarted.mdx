@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Documentation/Getting started" />
+
+# Getting started
+
+How to use `@nathan115210/web`. React Native and SwiftUI have their own packages and docs.
+
+## Setup — React 19 (Next.js App Router, TanStack Start, Vite)
+
+```tsx
+// Root layout, once, before your app CSS. styles.css already includes the tokens.
+import '@nathan115210/web/styles.css';
+import { Button } from '@nathan115210/web';
+
+<html lang="en" className="easy-enable-dark-mode">
+  <Button variant="primary">Save</Button>
+</html>;
+```
+
+| Dark mode strategy                | How                                                     |
+| --------------------------------- | ------------------------------------------------------- |
+| Follow the OS                     | `class="easy-enable-dark-mode"` on `<html>`             |
+| Force dark                        | `class="easy-enforce-dark-mode"` or `data-theme="dark"` |
+| Force light inside a dark subtree | `data-theme="light"`                                    |
+
+Your own CSS stays unlayered, so it wins over Easy Design System styles without `!important`. Adjust a component
+through its Tier 3 variables (for example `--easy-button-radius`), never through internal class names.
+
+## Icons
+
+```tsx
+import { CheckIcon } from '@nathan115210/icons/react';
+```
+
+## Upgrading
+
+Breaking changes ship with a codemod named in the release notes, for example:
+
+```bash
+node ~/dev/easy-ui/shared/codemod/bin/cli.js text-inverted-to-on src/
+```

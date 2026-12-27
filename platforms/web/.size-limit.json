@@ -1,0 +1,57 @@
+[
+  {
+    "name": "@nathan115210/web (all components)",
+    "path": "dist/index.js",
+    "import": "*",
+    "limit": "3.25 kB",
+    "ignore": ["react", "react-dom", "@nathan115210/tokens"]
+  },
+  {
+    "name": "@nathan115210/web/button",
+    "path": "dist/components/Button/index.js",
+    "import": "{ Button }",
+    "limit": "1.4 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "@nathan115210/web/text-field",
+    "path": "dist/components/TextField/index.js",
+    "import": "{ TextField }",
+    "limit": "1.15 kB",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "@nathan115210/web/badge",
+    "path": "dist/components/Badge/index.js",
+    "import": "{ Badge }",
+    "limit": "400 B",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "@nathan115210/web/card",
+    "path": "dist/components/Card/index.js",
+    "import": "{ Card }",
+    "limit": "900 B",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "@nathan115210/web/divider",
+    "path": "dist/components/Divider/index.js",
+    "import": "{ Divider }",
+    "limit": "350 B",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "@nathan115210/web/labels",
+    "path": "dist/labels/index.js",
+    "import": "*",
+    "limit": "550 B",
+    "ignore": ["react", "react-dom"]
+  },
+  {
+    "name": "@nathan115210/web/styles.css",
+    "path": "dist/styles.css",
+    "limit": "5.5 kB",
+    "rolldown": false
+  }
+]

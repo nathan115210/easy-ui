@@ -1,0 +1,315 @@
+/* Visually hidden but announced by assistive technology. */
+.easy-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/*
+ * Text styles (15). Display sizes are fluid: they scale with the viewport from 75% of the token (mobile) up to
+ * the token value (≈1200px). Line height keeps the token's +0.5rem leading at every size.
+ */
+.easy-text-display-xlarge {
+  font-family: var(--easy-font-family-base);
+  font-size: clamp(
+    calc(var(--easy-typography-display-xlarge-font-size) * 0.75),
+    calc(var(--easy-typography-display-xlarge-font-size) * 0.5 + 2vw),
+    var(--easy-typography-display-xlarge-font-size)
+  );
+  line-height: calc(1em + 0.5rem);
+  font-weight: var(--easy-typography-display-xlarge-font-weight);
+  text-decoration: var(--easy-typography-display-xlarge-text-decoration);
+}
+
+.easy-text-display-medium {
+  font-family: var(--easy-font-family-base);
+  font-size: clamp(
+    calc(var(--easy-typography-display-medium-font-size) * 0.75),
+    calc(var(--easy-typography-display-medium-font-size) * 0.5 + 2vw),
+    var(--easy-typography-display-medium-font-size)
+  );
+  line-height: calc(1em + 0.5rem);
+  font-weight: var(--easy-typography-display-medium-font-weight);
+  text-decoration: var(--easy-typography-display-medium-text-decoration);
+}
+
+.easy-text-display-small {
+  font-family: var(--easy-font-family-base);
+  font-size: clamp(
+    calc(var(--easy-typography-display-small-font-size) * 0.75),
+    calc(var(--easy-typography-display-small-font-size) * 0.5 + 2vw),
+    var(--easy-typography-display-small-font-size)
+  );
+  line-height: calc(1em + 0.5rem);
+  font-weight: var(--easy-typography-display-small-font-weight);
+  text-decoration: var(--easy-typography-display-small-text-decoration);
+}
+
+.easy-text-heading-xlarge {
+  font-family: var(--easy-font-family-base);
+  font-size: var(--easy-typography-heading-xlarge-font-size);
+  line-height: var(--easy-typography-heading-xlarge-line-height);
+  font-weight: var(--easy-typography-heading-xlarge-font-weight);
+  text-decoration: var(--easy-typography-heading-xlarge-text-decoration);
+}
+
+.easy-text-heading-large {
+  font-family: var(--easy-font-family-base);
+  font-size: var(--easy-typography-heading-large-font-size);
+  line-height: var(--easy-typography-heading-large-line-height);
+  font-weight: var(--easy-typography-heading-large-font-weight);
+  text-decoration: var(--easy-typography-heading-large-text-decoration);
+}
+
+.easy-text-heading-medium {
+  font-family: var(--easy-font-family-base);
+  font-size: var(--easy-typography-heading-medium-font-size);
+  line-height: var(--easy-typography-heading-medium-line-height);
+  font-weight: var(--easy-typography-heading-medium-font-weight);
+  text-decoration: var(--easy-typography-heading-medium-text-decoration);
+}
+
+.easy-text-heading-small {
+  font-family: var(--easy-font-family-base);
+  font-size: var(--easy-typography-heading-small-font-size);
+  line-height: var(--easy-typography-heading-small-line-height);
+  font-weight: var(--easy-typography-heading-small-font-weight);
+  text-decoration: var(--easy-typography-heading-small-text-decoration);
+}
+
+.easy-text-heading-xsmall {
+  font-family: var(--easy-font-family-base);
+  font-size: var(--easy-typography-heading-xsmall-font-size);
+  line-height: var(--easy-typography-heading-xsmall-line-height);
+  font-weight: var(--easy-typography-heading-xsmall-font-weight);
+  text-decoration: var(--easy-typography-heading-xsmall-text-decoration);
+}
+
+.easy-text-body-medium {
+  font-family: var(--easy-font-family-base);
+  font-size: var(--easy-typography-body-medium-font-size);
+  line-height: var(--easy-typography-body-medium-line-height);
+  font-weight: var(--easy-typography-body-medium-font-weight);
+  text-decoration: var(--easy-typography-body-medium-text-decoration);
+}
+
+.easy-text-body-medium-strong {
+  font-family: var(--easy-font-family-base);
+  font-size: var(--easy-typography-body-medium-strong-font-size);
+  line-height: var(--easy-typography-body-medium-strong-line-height);
+  font-weight: var(--easy-typography-body-medium-strong-font-weight);
+  text-decoration: var(--easy-typography-body-medium-strong-text-decoration);
+}
+
+.easy-text-body-medium-link {
+  font-family: var(--easy-font-family-base);
+  font-size: var(--easy-typography-body-medium-link-font-size);
+  line-height: var(--easy-typography-body-medium-link-line-height);
+  font-weight: var(--easy-typography-body-medium-link-font-weight);
+  text-decoration: var(--easy-typography-body-medium-link-text-decoration);
+}
+
+.easy-text-body-small {
+  font-family: var(--easy-font-family-base);
+  font-size: var(--easy-typography-body-small-font-size);
+  line-height: var(--easy-typography-body-small-line-height);
+  font-weight: var(--easy-typography-body-small-font-weight);
+  text-decoration: var(--easy-typography-body-small-text-decoration);
+}
+
+.easy-text-body-small-strong {
+  font-family: var(--easy-font-family-base);
+  font-size: var(--easy-typography-body-small-strong-font-size);
+  line-height: var(--easy-typography-body-small-strong-line-height);
+  font-weight: var(--easy-typography-body-small-strong-font-weight);
+  text-decoration: var(--easy-typography-body-small-strong-text-decoration);
+}
+
+.easy-text-body-small-link {
+  font-family: var(--easy-font-family-base);
+  font-size: var(--easy-typography-body-small-link-font-size);
+  line-height: var(--easy-typography-body-small-link-line-height);
+  font-weight: var(--easy-typography-body-small-link-font-weight);
+  text-decoration: var(--easy-typography-body-small-link-text-decoration);
+}
+
+.easy-text-caption {
+  font-family: var(--easy-font-family-base);
+  font-size: var(--easy-typography-caption-font-size);
+  line-height: var(--easy-typography-caption-line-height);
+  font-weight: var(--easy-typography-caption-font-weight);
+  text-decoration: var(--easy-typography-caption-text-decoration);
+}
+
+/* Layout helpers. */
+.easy-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.easy-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+/*
+ * Skips layout and paint of off-screen list items (long lists only). It clips what an item draws outside its box
+ * beyond the margin below; set --easy-cv-size to the typical item height.
+ */
+.easy-cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--easy-cv-size, 10rem);
+  overflow-clip-margin: var(--easy-space-xl);
+}
+
+/* Spacing (8px grid). */
+.easy-gap-xxs {
+  gap: var(--easy-space-xxs);
+}
+
+.easy-p-xxs {
+  padding: var(--easy-space-xxs);
+}
+
+.easy-px-xxs {
+  padding-inline: var(--easy-space-xxs);
+}
+
+.easy-py-xxs {
+  padding-block: var(--easy-space-xxs);
+}
+
+.easy-gap-xs {
+  gap: var(--easy-space-xs);
+}
+
+.easy-p-xs {
+  padding: var(--easy-space-xs);
+}
+
+.easy-px-xs {
+  padding-inline: var(--easy-space-xs);
+}
+
+.easy-py-xs {
+  padding-block: var(--easy-space-xs);
+}
+
+.easy-gap-s {
+  gap: var(--easy-space-s);
+}
+
+.easy-p-s {
+  padding: var(--easy-space-s);
+}
+
+.easy-px-s {
+  padding-inline: var(--easy-space-s);
+}
+
+.easy-py-s {
+  padding-block: var(--easy-space-s);
+}
+
+.easy-gap-m {
+  gap: var(--easy-space-m);
+}
+
+.easy-p-m {
+  padding: var(--easy-space-m);
+}
+
+.easy-px-m {
+  padding-inline: var(--easy-space-m);
+}
+
+.easy-py-m {
+  padding-block: var(--easy-space-m);
+}
+
+.easy-gap-l {
+  gap: var(--easy-space-l);
+}
+
+.easy-p-l {
+  padding: var(--easy-space-l);
+}
+
+.easy-px-l {
+  padding-inline: var(--easy-space-l);
+}
+
+.easy-py-l {
+  padding-block: var(--easy-space-l);
+}
+
+.easy-gap-xl {
+  gap: var(--easy-space-xl);
+}
+
+.easy-p-xl {
+  padding: var(--easy-space-xl);
+}
+
+.easy-px-xl {
+  padding-inline: var(--easy-space-xl);
+}
+
+.easy-py-xl {
+  padding-block: var(--easy-space-xl);
+}
+
+.easy-gap-xxl {
+  gap: var(--easy-space-xxl);
+}
+
+.easy-p-xxl {
+  padding: var(--easy-space-xxl);
+}
+
+.easy-px-xxl {
+  padding-inline: var(--easy-space-xxl);
+}
+
+.easy-py-xxl {
+  padding-block: var(--easy-space-xxl);
+}
+
+.easy-gap-xxxl {
+  gap: var(--easy-space-xxxl);
+}
+
+.easy-p-xxxl {
+  padding: var(--easy-space-xxxl);
+}
+
+.easy-px-xxxl {
+  padding-inline: var(--easy-space-xxxl);
+}
+
+.easy-py-xxxl {
+  padding-block: var(--easy-space-xxxl);
+}
+
+.easy-gap-xxxxl {
+  gap: var(--easy-space-xxxxl);
+}
+
+.easy-p-xxxxl {
+  padding: var(--easy-space-xxxxl);
+}
+
+.easy-px-xxxxl {
+  padding-inline: var(--easy-space-xxxxl);
+}
+
+.easy-py-xxxxl {
+  padding-block: var(--easy-space-xxxxl);
+}

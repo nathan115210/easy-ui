@@ -29,11 +29,12 @@ Fast scanning          Images sell            Desktop only
 
 ## 2. Iterate in the browser
 
-| Working on                     | Iterate in                         |
-| ------------------------------ | ---------------------------------- |
-| A Core component or variant    | Storybook: `pnpm dev`, port 6006   |
-| A product screen               | The Feature repo's own dev server  |
-| React Native / SwiftUI details | Expo / Xcode previews, both themes |
+| Working on               | Iterate in                                                                 |
+| ------------------------ | -------------------------------------------------------------------------- |
+| A web component          | `pnpm dev` in `platforms/web/`, port 6006                                  |
+| A product screen         | The Feature repo's own dev server                                          |
+| A React Native component | `pnpm dev` in `platforms/react-native/`, port 6016; device details in Expo |
+| A SwiftUI component      | `platforms/ios/` in Xcode previews, or `pnpm dev` there for the gallery    |
 
 - Check Light and Dark, mobile and desktop widths, and every state: default, hover, focus, disabled, loading, empty,
   error.
@@ -52,10 +53,10 @@ back.
 
 ### Tokens
 
-`packages/tokens/src/` is W3C DTCG JSON, and Penpot
+`shared/tokens/src/` is W3C DTCG JSON, and Penpot
 [imports token JSON](https://help.penpot.app/user-guide/design-tokens/#design-tokens-import-export) natively:
 
-1. In the Penpot file, open **Tokens → Tools → Import** and choose the folder `packages/tokens/src`.
+1. In the Penpot file, open **Tokens → Tools → Import** and choose the folder `shared/tokens/src`.
    Each file becomes one token set named after its path (`primitives/colors`, `semantics/colors.light`, …).
 2. Create two themes: `Light` enables all sets except `colors.dark`, `Dark` enables all sets except `colors.light`.
 3. Compare a few values with Storybook before relying on the file.

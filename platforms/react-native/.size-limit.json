@@ -1,0 +1,16 @@
+[
+  {
+    "name": "@nathan115210/native (all components)",
+    "path": "dist/index.js",
+    "import": "*",
+    "limit": "3.5 kB",
+    "ignore": ["react", "react-native", "@nathan115210/tokens"]
+  },
+  {
+    "name": "@nathan115210/native { Button }",
+    "path": "dist/index.js",
+    "import": "{ Button }",
+    "limit": "1.4 kB",
+    "ignore": ["react", "react-native", "@nathan115210/tokens"]
+  }
+]
