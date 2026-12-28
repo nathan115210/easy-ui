@@ -1,10 +1,10 @@
 # Governance — Easy Design System
 
-How Easy Design System changes, versions and retires APIs, so `easy-*` Feature repos can depend on it safely.
+How Easy Design System changes, versions and retires APIs, so `easy-*` Product repos can depend on it safely.
 
 ## 1. Ownership
 
-- **Core / UI Team** owns `~/dev/easy-ui`. Feature teams contribute through role-switch PRs
+- **Core / UI Team** owns `~/dev/easy-ui`. Product teams contribute through role-switch PRs
   (`docs/ai-rules/easy-ui-consumer.md` §6) and get the same review bar.
 - CI (`.github/workflows/ci.yml`) checks `shared`, `web`, `react-native` and `ios` in separate jobs; `visual.yml` compares
   screenshots of both Storybooks.
@@ -36,7 +36,7 @@ Pre-1.0 (`0.x`): a minor bump may contain breaking changes, but the deprecation 
      annotations. Document it in the changeset.
    - Swift API: `@available(*, deprecated, renamed: "textOnBrand")`.
    - Provide a codemod in `@nathan115210/codemod` when the migration is mechanical.
-2. **Grace period** — at least one minor release **and** 30 days, so every Feature repo can run the codemod.
+2. **Grace period** — at least one minor release **and** 30 days, so every Product repo can run the codemod.
 3. **Remove (next major)** — the changeset lists the codemod command and manual steps.
 
 Tokens are never silently remapped: a Tier 2 change that alters meaning is a new token plus deprecation of the old.
@@ -47,13 +47,13 @@ Tokens are never silently remapped: a Tier 2 change that alters meaning is a new
   (`text-inverted-to-on`).
 - Each transform has fixture tests (`__testfixtures__/<name>.input.tsx` / `.output.tsx`) run by Vitest.
 - Transforms are idempotent and only touch what they can identify unambiguously; everything else is reported.
-- Run in a Feature repo: `node ~/dev/easy-ui/shared/codemod/bin/cli.js <transform> <path> [--dry]`, review the diff, run that repo's tests.
+- Run in a Product repo: `node ~/dev/easy-ui/shared/codemod/bin/cli.js <transform> <path> [--dry]`, review the diff, run that repo's tests.
 
-## 5. Rollout across Feature repos
+## 5. Rollout across Product repos
 
 1. Release Easy Design System (Changesets PR → npm publish; for iOS, tag `ios-vX.Y.Z` on `master` with the version in
    `platforms/ios/package.json` → Swift mirror sync, which runs `swift test` first).
-2. In each Feature repo: bump the packages it uses, run listed codemods, fix deprecation
+2. In each Product repo: bump the packages it uses, run listed codemods, fix deprecation
    warnings, run its visual tests.
 3. Majors: upgrade one pilot repo first; roll out to the rest after it ships.
 

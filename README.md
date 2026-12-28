@@ -21,9 +21,9 @@ Each package has its own version and changelog (see [Governance](docs/GOVERNANCE
 
 | Read                                                | When                                                      |
 | --------------------------------------------------- | --------------------------------------------------------- |
-| [Consumer guide](docs/ai-rules/easy-ui-consumer.md) | Building UI in a Feature repo with Easy Design System     |
+| [Consumer guide](docs/ai-rules/easy-ui-consumer.md) | Building UI in a Product repo with Easy Design System     |
 | [Development standards](DEVELOPMENT-STANDARDS.md)   | Changing tokens, components or tooling in this repo       |
-| [Linking guide](docs/LINKING-GUIDE.md)              | Using an unreleased or released version in a Feature repo |
+| [Linking guide](docs/LINKING-GUIDE.md)              | Using an unreleased or released version in a Product repo |
 | [Design workflow](docs/DESIGN-WORKFLOW.md)          | Going from a prompt to approved UI                        |
 | [Governance](docs/GOVERNANCE.md)                    | Versioning, deprecations, breaking changes, releases      |
 | [Figma setup](docs/FIGMA-SETUP.md)                  | Keeping the Figma libraries in sync with the tokens       |
@@ -50,7 +50,7 @@ branch and fails on any difference until a reviewer adds the `visual-accepted` l
 
 ## Contributing
 
-Easy Design System is a Core library: it holds no product logic or product names. When a Feature repo needs something Easy Design System
+Easy Design System is a Core library: it holds no product logic or product names. When a Product repo needs something Easy Design System
 does not have, contribute it here instead of building it locally — see the
 [consumer guide](docs/ai-rules/easy-ui-consumer.md). Record changes to published packages with
 `pnpm changeset`.

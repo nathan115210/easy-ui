@@ -1,4 +1,4 @@
-# Linking Guide — consuming `easy-ui` from a Feature repo
+# Linking Guide — consuming `easy-ui` from a Product repo
 
 | Mode                   | When                                  | May reach `master`/`main` |
 | ---------------------- | ------------------------------------- | ------------------------- |
@@ -28,13 +28,13 @@ Copies the built packages into the app instead of symlinking, which avoids the s
    for p in shared/tokens platforms/web; do (cd $p && npx yalc publish); done
    ```
 
-2. In the Feature repo:
+2. In the Product repo:
 
    ```bash
    npx yalc add @nathan115210/tokens @nathan115210/web
    ```
 
-3. Add the overrides to the Feature repo's `package.json` (pnpm 10; from pnpm 11, put `overrides` in
+3. Add the overrides to the Product repo's `package.json` (pnpm 10; from pnpm 11, put `overrides` in
    `pnpm-workspace.yaml`), then run `pnpm install`:
 
    ```json
@@ -47,14 +47,14 @@ Copies the built packages into the app instead of symlinking, which avoids the s
    }
    ```
 
-4. After each `easy-ui` change, repeat step 1, then run `npx yalc update && pnpm install` in the Feature repo. Without
+4. After each `easy-ui` change, repeat step 1, then run `npx yalc update && pnpm install` in the Product repo. Without
    the `pnpm install`, `@nathan115210/web` keeps using the old `tokens`.
 
-Add `.yalc/` and `yalc.lock` to the Feature repo's `.gitignore`.
+Add `.yalc/` and `yalc.lock` to the Product repo's `.gitignore`.
 
 #### Option B — `file:` paths
 
-No extra tool. Run `pnpm build` in `easy-ui` first, and `pnpm install` in the Feature repo after each rebuild.
+No extra tool. Run `pnpm build` in `easy-ui` first, and `pnpm install` in the Product repo after each rebuild.
 
 ```json
 {
@@ -86,7 +86,7 @@ In an Xcode project, use **Add Package Dependencies → Add Local…** and pick 
 ## 2. Keep local links off `master`
 
 A local path only exists on one machine, so a pushed link breaks CI and everyone else's install. Add this check to the
-Feature repo's `.husky/pre-push`, and run the same command in CI, where `--no-verify` cannot skip it:
+Product repo's `.husky/pre-push`, and run the same command in CI, where `--no-verify` cannot skip it:
 
 ```sh
 if git grep -nE '\.yalc/|file:[^"]*easy-ui/|\.\./easy-ui/platforms/ios' HEAD -- \
@@ -102,11 +102,11 @@ It checks the commit, not the working tree, so an uncommitted link does not bloc
 ## 3. Pull requests and production
 
 > **Not available yet:** the `@nathan115210/*` packages are not published to a registry, and this repo has no publish
-> workflow. Until a registry is chosen, Feature repos can only use local links. The commands below are the target flow.
+> workflow. Until a registry is chosen, Product repos can only use local links. The commands below are the target flow.
 
 ### npm packages
 
-- **Snapshot**, to test an `easy-ui` PR in a Feature PR. Run on the `easy-ui` branch and do not commit the version
+- **Snapshot**, to test an `easy-ui` PR in a Product PR. Run on the `easy-ui` branch and do not commit the version
   changes it makes:
 
   ```bash
@@ -115,10 +115,10 @@ It checks the commit, not the working tree, so an uncommitted link does not bloc
   pnpm changeset publish --tag pr-123 --no-git-tag
   ```
 
-  Install the exact version it prints. Replace it with a release before merging the Feature PR.
+  Install the exact version it prints. Replace it with a release before merging the Product PR.
 
 - **Release**: merge the Changesets version changes, and publish, as described in
-  [GOVERNANCE.md](GOVERNANCE.md) §5. Then bump the packages the Feature repo uses.
+  [GOVERNANCE.md](GOVERNANCE.md) §5. Then bump the packages the Product repo uses.
 
 ### SwiftPM
 

@@ -1,7 +1,7 @@
 # AGENTS.md — Easy Design System
 
-**Code Factory — Core / UI Team.** This repo is a shared platform: Feature repos depend on it, never the other way
-around. Work arriving from a Feature repo follows `docs/ai-rules/easy-ui-consumer.md` §6 and must pass the
+**Code Factory — Core / UI Team.** This repo is a shared platform: Product repos depend on it, never the other way
+around. Work arriving from a Product repo follows `docs/ai-rules/easy-ui-consumer.md` §6 and must pass the
 [Core PR quality gates](#core-pr-quality-gates).
 
 Provider-neutral router for AI agents (Claude Code, Codex, Antigravity, Ollama-driven tools) and humans.
@@ -13,8 +13,8 @@ Read this file, then **only** the scoped file for the area you edit — do not l
 | `platforms/react-native/**`                        | `platforms/react-native/AGENTS.md`       |
 | `platforms/ios/**`                                 | `platforms/ios/AGENTS.md`                |
 | `shared/**`                                        | `DEVELOPMENT-STANDARDS.md` §2, §9        |
-| A **Feature** repo (`easy-order`, `easy-meal*`, …) | `docs/ai-rules/easy-ui-consumer.md` only |
-| Linking or releasing to Feature repos              | `docs/LINKING-GUIDE.md`                  |
+| A **Product** repo (`easy-order`, `easy-meal*`, …) | `docs/ai-rules/easy-ui-consumer.md` only |
+| Linking or releasing to Product repos              | `docs/LINKING-GUIDE.md`                  |
 | Open-ended design work, previews, Penpot           | `docs/DESIGN-WORKFLOW.md`                |
 | Releases, deprecations, breaking changes           | `docs/GOVERNANCE.md`                     |
 
@@ -49,7 +49,7 @@ changelog, and can be opened on its own.
    Never import from one platform into another, and never add a counterpart nobody asked for. When a component does exist
    elsewhere, reuse its names where they fit the platform; nothing enforces it.
 5. **WCAG 2.2 AA in Light and Dark.** New pairings go into `shared/dev-tools/check-contrast.mjs`.
-6. **Core has zero product logic or product names** (Code Factory one-way rule: Feature → Core).
+6. **Core has zero product logic or product names** (Code Factory one-way rule: Product → Core).
 
 ## Core PR quality gates
 
@@ -65,12 +65,12 @@ changelog, and can be opened on its own.
 
 Run these inside `platforms/web/`, `platforms/react-native/` or `platforms/ios/`:
 
-| Task                 | Command                                                                             |
-| -------------------- | ----------------------------------------------------------------------------------- |
-| Preview              | `pnpm dev`                                                                          |
-| New component        | `pnpm gen:component <Name>`                                                         |
-| Everything CI checks | `pnpm check` (iOS: `swift test`)                                                    |
-| One Storybook suite  | `pnpm build:storybook`, then `pnpm test:a11y`, `test:interactions` or `test:visual` |
+| Task                  | Command                                                                                          |
+| --------------------- | ------------------------------------------------------------------------------------------------ |
+| Preview               | `pnpm dev`                                                                                       |
+| New component         | `pnpm gen:component <Name>`                                                                      |
+| Local platform checks | `pnpm check` (iOS runs `swift test`. CI also builds EasyUI and EasyUIGallery for iOS Simulator.) |
+| One Storybook suite   | `pnpm build:storybook`, then `pnpm test:a11y`, `test:interactions` or `test:visual`              |
 
 Run these in the repo root:
 
@@ -82,7 +82,7 @@ Run these in the repo root:
 | Build / test / lint all  | `pnpm build` · `pnpm test` · `pnpm lint`                      |
 | Before pushing `shared/` | `pnpm before-push-check`                                      |
 | Changelog entry          | `pnpm changeset`                                              |
-| Feature repo pointer     | `node scripts/sync-feature-repo-rules.mjs <repo> [--dry-run]` |
+| Product repo pointer     | `node scripts/sync-feature-repo-rules.mjs <repo> [--dry-run]` |
 
 Visual changes: the PR check `Visual` screenshots base and PR in CI and fails on any diff (report in the
 `visual-diff-<platform>` artifact). A human accepts it with the `visual-accepted` label; screenshots are never committed.

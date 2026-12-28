@@ -39,5 +39,5 @@ Apps depend on the lightweight mirror repository `easy-ui-swift` (published from
 `.github/workflows/sync-swift-mirror.yml` on every `ios-v*` tag), not on this monorepo:
 
 ```swift
-.package(url: "https://github.com/<org>/easy-ui-swift.git", from: "0.2.0")
+.package(url: "https://github.com/<org>/easy-ui-swift.git", from: "0.1.0")
 ```

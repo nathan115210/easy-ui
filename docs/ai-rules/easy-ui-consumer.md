@@ -1,12 +1,12 @@
-# Easy Design System Consumer SOP (Feature repos)
+# Easy Design System Consumer SOP (Product repos)
 
-Authoritative rules for any AI agent or human doing UI/UX work in a **Feature** repo of the `easy-*` product line
+Authoritative rules for any AI agent or human doing UI/UX work in a **Product** repo of the `easy-*` product line
 (`~/dev/easy-order`, `~/dev/easy-meal*`, `~/dev/easy-radar`, and every future non-Core `easy-*` repo).
-Read this file before touching UI. It is the only Easy Design System document a Feature task needs up front; open the
+Read this file before touching UI. It is the only Easy Design System document a Product task needs up front; open the
 guides it links to only when a step calls for them.
 
-Dependency direction is one way: **Feature → Core**. Feature repos consume `@nathan115210/*` and `EasyUI`; Core never
-knows about Feature repos.
+Dependency direction is one way: **Product → Core**. Product repos consume `@nathan115210/*` and `EasyUI`; Core never
+knows about Product repos.
 
 ---
 
@@ -17,14 +17,14 @@ knows about Feature repos.
 | **Core**    | UI Team             | `easy-ui`                                   | Tokens, UI components per platform, previews, visual + a11y | Product logic, domain copy, product-named components (`MealCard`)       |
 | **Core**    | API Team (future)   | `easy-api` (reserved)                       | Shared API clients, auth SDKs, schemas                      | Product UI, single-app workflows                                        |
 | **Core**    | Tools Team (future) | `easy-tools` (reserved)                     | Shared CLIs, scaffolds, lint/CI tooling                     | Product logic                                                           |
-| **Feature** | Feature Teams       | `easy-meal*`, `easy-order`, `easy-radar`, … | Product features, domain logic, flows, page compositions    | Forked or copied Core code, raw design values, bypassed Core components |
+| **Product** | Product Teams       | `easy-meal*`, `easy-order`, `easy-radar`, … | Product features, domain logic, flows, page compositions    | Forked or copied Core code, raw design values, bypassed Core components |
 
-Your role follows the repo you are in: in a Feature repo, ship product value by consuming Core; in a Core repo, meet
+Your role follows the repo you are in: in a Product repo, ship product value by consuming Core; in a Core repo, meet
 Core's quality gates. Announce every switch (§6).
 
 **Three-question gate — answer before writing UI code:**
 
-1. Does it contain one product's domain rules, copy or layout? → Keep it in the Feature repo (§6, Case A).
+1. Does it contain one product's domain rules, copy or layout? → Keep it in the Product repo (§6, Case A).
 2. Is it a foundational primitive, or will two or more products reuse it? → Contribute it to Core (§6, Case B or C).
 3. Is the boundary unclear? → Stop and ask the user. Never guess.
 
@@ -32,7 +32,7 @@ If the request itself is vague, converge first (§8).
 
 ---
 
-## 1. Forbidden in Feature repos
+## 1. Forbidden in Product repos
 
 | Forbidden                                                                                                                  | Use instead                                                                                                                     |
 | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
@@ -131,7 +131,7 @@ export default function App() {
 
 ```swift
 // Package.swift of the app
-.package(url: "https://github.com/<org>/easy-ui-swift.git", from: "0.2.0")
+.package(url: "https://github.com/<org>/easy-ui-swift.git", from: "0.1.0")
 // target dependencies: "EasyUI" (re-exports EasyUITokens), optionally "EasyUIIcons"
 
 import EasyUI
@@ -171,7 +171,7 @@ with the concrete palette or sizes.
 
 Run the gate in "Start here" first, then follow the matching case.
 
-### Case A — product-specific composition → stay in the Feature repo
+### Case A — product-specific composition → stay in the Product repo
 
 Compose `@nathan115210/*` components and semantic tokens locally (an order summary layout, a meal tile with business rules).
 Do not add anything to `easy-ui`.
@@ -179,18 +179,16 @@ Do not add anything to `easy-ui`.
 ### Case B — the component exists but lacks a reusable prop, variant or state → Core PR
 
 1. Tell the user which component lacks what, and propose the smallest backwards-compatible API.
-2. Announce `[Role Switch: Feature (<repo>) → Core / UI Team (easy-ui)]` and create the branch
-   `feat/<component>-<capability>` in `~/dev/easy-ui`.
+2. Announce `[Role Switch: Product (<repo>) → Core / UI Team (easy-ui)]`. For a missing or changed component, follow the Draft and sign-off process in Case C. Create the ticket branch in its own worktree from `master`.
 3. Work only in the folder of the platform you came from: `platforms/web/`, `platforms/react-native/` or
    `platforms/ios/` (in Xcode). Read the root `AGENTS.md` and that folder's `AGENTS.md`, and implement to the Core PR
    quality gates.
 4. Run `pnpm check` in that folder, add a changeset (`pnpm changeset`) for that package only and open the PR in `easy-ui`.
-5. Announce `[Role Switch: Core / UI Team (easy-ui) → Feature (<repo>)]`, link the change locally
-   (`docs/LINKING-GUIDE.md`) and finish the feature. Switch to the released version before the Feature PR merges.
+5. Keep dependent Product tickets blocked until Nathan releases the component. Then resume on the existing branch with the released version.
 
 A missing token, icon or label, or a bug in Core, follows Case B too.
 
-### Case C — a reusable component does not exist → spec, preview, Core PR
+### Case C — a reusable component does not exist → Draft, sign-off, Core ticket
 
 1. Propose a **Component Mini-Spec** of at most 15 lines, with a generic name:
 
@@ -205,16 +203,12 @@ A missing token, icon or label, or a bug in Core, follows Case B too.
    Platform:  the one that needs it now (web, react-native or ios)
    ```
 
-2. Announce the role switch, create the branch `feat/add-<component>` in `~/dev/easy-ui`, scaffold with
-   `pnpm gen:component <Name>` **in that platform's folder**, and build an interactive preview (Light + Dark): Storybook,
-   or `#Preview`s and the gallery for iOS. Do not build the other platforms.
-3. **Stop and wait for the user's visual sign-off.**
-4. Complete the implementation and tests to the Core PR quality gates, add a changeset for that package only and
-   open the PR in `easy-ui`.
-5. Switch back and consume it, as in Case B step 5.
+2. The designer agent adds the component as a Draft in Easy UI in Penpot and designs the Product flow. The reviewer agent checks accessibility.
+3. Wait for Nathan to sign off the Product design and component together. The designer agent then opens the easy-ui ticket with the signed-off link and states. Link dependent Product tickets and mark them blocked.
+4. The code agent creates a dedicated worktree from `master`, implements the approved platform, previews and tests, adds a changeset and opens the Core PR for code and design review.
+5. After Nathan merges and releases the component, the designer agent removes Draft status. Follow Case B step 5.
 
-Never vendor the change into the Feature repo while the PR is open. Commits, pushes and PRs need the user's approval
-in every case.
+Follow the global Git rules for ticket authorization. Keep dependent Product tickets blocked until release.
 
 ## 7. Upgrades
 
@@ -227,6 +221,5 @@ The user drives design by prompt and is not a designer. Full guide: `docs/DESIGN
 
 1. **Converge before building.** For an open-ended or ambiguous UI request, do not build a full screen or touch a design
    canvas. First ask at most 3 sharp questions, or show 2–3 layout options in text or ASCII.
-2. **Iterate in the browser** (Storybook or the app's dev server: Light/Dark, mobile/desktop, all states), never on a
-   Penpot or Figma canvas.
-3. **Archive only after sign-off**, if the user asks for it: one sync of the finalized result to Penpot.
+2. The designer agent prepares the official design in Penpot. The reviewer agent checks accessibility and Nathan signs off before implementation.
+3. Verify the implementation against the signed-off design in platform previews, including Light and Dark and all applicable states.
