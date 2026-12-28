@@ -1,10 +1,9 @@
-# Design Workflow — Code First
+# Design Workflow
 
-How a screen or component goes from a prompt to finished UI when the person asking is not a designer. Code (tokens,
-Storybook, the app's local preview) is the source of truth; a design canvas is at most an archive.
+The designer agent prepares the official design in Penpot. Nathan signs it off before implementation. Use platform previews to verify the result.
 
 ```text
-Prompt ─▶ 1. Converge (questions or text options) ─▶ 2. Iterate in the browser ─▶ Sign-off ─▶ 3. Archive (optional)
+Prompt → Converge → Penpot design → Accessibility review → Nathan’s sign-off → Implementation → Design review
 ```
 
 ## 1. Converge before building
@@ -14,7 +13,7 @@ When a UI/UX request is open-ended or ambiguous, do **not** build a full screen 
 - Ask **at most 3** sharp questions whose answers change the layout (main task, content priority, platform).
 - Show **2–3 layout options** in text or ASCII, each with its trade-off, and recommend one.
 
-Start building once a direction is chosen. A request that is already specific skips this step.
+Start the official design once a direction is chosen. A specific request can skip convergence.
 
 Example, for "make a list page":
 
@@ -27,29 +26,24 @@ A. Dense list          B. Card grid           C. List + detail
 Fast scanning          Images sell            Desktop only
 ```
 
-## 2. Iterate in the browser
+## 2. Verify the implementation in platform previews
 
 | Working on               | Iterate in                                                                 |
 | ------------------------ | -------------------------------------------------------------------------- |
 | A web component          | `pnpm dev` in `platforms/web/`, port 6006                                  |
-| A product screen         | The Feature repo's own dev server                                          |
+| A product screen         | The Product repo's own dev server                                          |
 | A React Native component | `pnpm dev` in `platforms/react-native/`, port 6016; device details in Expo |
 | A SwiftUI component      | `platforms/ios/` in Xcode previews, or `pnpm dev` there for the gallery    |
 
 - Check Light and Dark, mobile and desktop widths, and every state: default, hover, focus, disabled, loading, empty,
   error.
-- Change one thing per round and say what changed. Edit the code in place; do not generate a parallel mock-up.
-- Style with semantic tokens from the first draft, so the approved preview is already shippable code.
-- Avoid canvas tools (Penpot, Figma) here: each round trip costs more tokens than a code edit and its result still has
-  to be rebuilt in code.
+- Compare each state with the signed-off Penpot design and use semantic tokens.
 
-The step ends when the user approves the preview explicitly.
+The designer agent reviews the implementation against the signed-off design.
 
-## 3. Archive in Penpot (optional, after sign-off)
+## 3. Penpot design and token sources
 
-Use [Penpot](https://penpot.app) for a bird's-eye view of the design system and the products. Sync **only finalized**
-screens and components, in one pass. The direction is always code → Penpot; never edit tokens in Penpot and export them
-back.
+The designer agent maintains the official design in Penpot. Token values come from `shared/tokens/src/`. Nathan approves token changes separately.
 
 ### Tokens
 
@@ -72,8 +66,6 @@ Know the limits:
 
 ### Screens and components
 
-Penpot has an [official MCP server](https://help.penpot.app/mcp/) that lets an AI tool edit the open file. Use it once
-per finalized screen: give it the approved code and have it build the frame from the imported tokens. If the frame
-needs a design change, go back to step 2 and change the code.
+The designer agent can use the Penpot MCP server to edit the official design. Get Nathan’s sign-off on design changes before implementing them.
 
-Figma stays supported for the same archive role; see [FIGMA-SETUP.md](FIGMA-SETUP.md).
+For Figma exports, see [FIGMA-SETUP.md](FIGMA-SETUP.md).

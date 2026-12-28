@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Layer 3 of the Code Factory rules: writes the pointer to docs/ai-rules/easy-ui-consumer.md into a Feature repo.
+ * Layer 3 of the Code Factory rules: writes the pointer to docs/ai-rules/easy-ui-consumer.md into a Product repo.
  *
  *   node scripts/sync-feature-repo-rules.mjs <repo-path>... [--dry-run] [--tool-files]
  *
@@ -21,7 +21,7 @@ const BLOCK = `${BEGIN}
 
 ## Code Factory
 
-This repo is a **Feature Team** project. Dependencies go one way: \`Feature → Core\`.
+This repo is a **Product Team** project. Dependencies go one way: \`Product → Core\`.
 Before any UI/UX work, read \`~/dev/easy-ui/docs/ai-rules/easy-ui-consumer.md\`
 ([on GitHub](https://github.com/nathan115210/easy-ui/blob/master/docs/ai-rules/easy-ui-consumer.md)).
 Repo-specific additions go outside this block.
@@ -92,7 +92,7 @@ for (const path of repos) {
   const repo = resolve(path);
   const name = basename(repo);
   if (!name.startsWith('easy-') || CORE_REPOS.includes(name)) {
-    fail(`${repo}: not a Feature repo (expected easy-*, not ${CORE_REPOS.join(', ')})`);
+    fail(`${repo}: not a Product repo (expected easy-*, not ${CORE_REPOS.join(', ')})`);
   } else if (!existsSync(join(repo, '.git'))) {
     fail(`${repo}: not a Git repository`);
   } else {
