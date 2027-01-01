@@ -10,3 +10,5 @@ __screenshots__
 .changeset/*.md
 pnpm-lock.yaml
 .turbo
+docs/prds
+docs/handoffs
