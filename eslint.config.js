@@ -3,6 +3,7 @@ import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
+import shared from './lint/base.mjs';
 
 /** Raw color literals are forbidden in native components: use theme tokens instead. */
 const RAW_COLOR = '/^\\s*(#[0-9a-fA-F]{3,8}|(rgb|rgba|hsl|hsla|hwb)\\s*\\()/';
@@ -21,6 +22,7 @@ export default tseslint.config(
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
+  ...shared,
   {
     files: ['**/*.{ts,tsx}'],
     plugins: { 'react-hooks': reactHooks },
